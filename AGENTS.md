@@ -60,6 +60,7 @@ It moved here from `craftorio/horizon-idols` at `8f98a8c` (the native mod, now f
   is built against (`.github/workflows/release.yml`, `scripts/ci-sources.sh`): the releases are for the community,
   and upstream refuses a package that calls our fork's own functions (the owner, 2026-12-10). Use no fork-only call
   here; `horizon-ui` pins the same upstream commit.
+  `.github/workflows/upstream-watch.yml` builds against the newest upstream main every 3 days and fails when it breaks (`scripts/ci-upstream-report.sh` writes the verdict); it never moves the pin.
 - The test client: craftorio-launcher's `scripts/horizon-native-client.sh` with `../horizon-ui` only (never with
   `../horizon-idols`: the same mod id), in a work folder of our own under `../horizon-work/`; the `.hmod` goes into the
   game folder's `horizon-mods/`, with `mod.craftorio_idols:true` in `horizon-mods.txt`.
