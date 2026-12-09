@@ -226,8 +226,8 @@ grey skull.](docs/media/totem-hands.webp)
 
 - **The Totem of Teleportation** (the straw totem) is a cross of sticks with a plain block of wood on top, a head not
   yet carved. Craft it with wheat on top, sticks and an ender pearl below. Hold it and right-click an idol: a screen
-  asks whether to bind the totem to it. A bound totem wears the head of its idol on a cross of the idol's body, with
-  its spots and moss. It leads to that one idol only. In the hand a totem is as big as a torch.
+  asks whether to bind the totem to it. A bound totem wears the head of its idol on a thin cross of the idol's body,
+  with its spots and moss. It leads to that one idol only. In the hand a totem is as big as a torch.
 - **The Wither Totem of Teleportation** is a Totem of Teleportation crafted with a nether star. It wears our own wither
   skull in dark greys, on a cross of soul sand, and starts empty. Its menu is the list of the idols you know, with a
   house beside each row: press a house to make that idol the totem's home, press it again to clear it. It jumps to any
@@ -335,6 +335,7 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
 
 ## What's new
 
+- **0.3.4**: the cross is as thin as two of the head's pixels, so its pixels are as big as the head's.
 - **0.3.3**: the totems are named as vanilla's Totem of Undying: the Totem of Teleportation and the Wither Totem of
   Teleportation (the item ids stay). An empty totem starts by holding the button when its way is free. The wither totem
   has a cross of soul sand and a skull in the dark greys of a wither skeleton's, with a lighter top.

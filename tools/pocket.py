@@ -10,27 +10,23 @@ import math
 import random
 import re
 
+import totem_cross  # noqa: E402
 import wither_art  # noqa: E402
 
 from PIL import Image
 
 M = "craftorio_idols"
 ITEMS = ("straw_totem", "wither_totem")
-# The cross, as big as vanilla's torch (10 px tall in the 16 px box): an upright stick 2 px thick and an arm across it.
-# The head's neck sits on the top of the stick. The owner (0.3.1): the head is at least 30% smaller than the idol's
+# The cross, as big as vanilla's torch (10 px tall in the 16 px box): an upright stick and an arm across it, as thin as
+# two of the head's pixels (totem_cross.py). The head's neck sits on the top of the stick. The owner (0.3.1): the head is at least 30% smaller than the idol's
 # (SHRINK), no wider than HEAD, as a torch's flame; the arm is no longer than the head is wide.
-TOP = 10
-ARM_Y = (6, 7.5)
+TOP = totem_cross.TOP
 HEAD = 5.0
 SHRINK = 0.7
 # the unbound totem's block: as wide as a head made smaller (HEAD)
 BLOCK = 5.0
 
 
-def sticks(arm):
-    """The stick and an arm `arm` px long, across the middle."""
-    return [{"name": "stick", "from": [7, 0, 7], "to": [9, TOP, 9]},
-            {"name": "arm", "from": [8 - arm / 2, ARM_Y[0], 7.25], "to": [8 + arm / 2, ARM_Y[1], 8.75]}]
 # Where a look's own body is on its body texture: the sides of the idol's four pillars, side by side 16 x 10 px, with
 # the body's spots, stripes and moss (0.3.3; a small patch of the band lost them: the cow's cross was plain). The base
 # would be wrong: a creeper idol stands on grey stone, its body is green (the owner, 2026-12-09).
@@ -61,41 +57,6 @@ def box(e, texture, uvs):
     """An element with each face from `uvs` (face: [u1, v1, u2, v2]) on `texture`."""
     return {"name": e["name"], "from": e["from"], "to": e["to"],
             "faces": {face: {"uv": uv, "texture": texture} for face, uv in uvs.items()}}
-
-
-def cross(arm):
-    """The two sticks of wood (the unbound totem). The cross texture has a light and a dark column for the sides and a
-    cut end for the ends."""
-    side = {"north": [0, 0, 2, 10], "south": [2, 0, 4, 10], "east": [4, 0, 6, 10], "west": [6, 0, 8, 10]}
-    ends = {"up": [8, 0, 10, 2], "down": [8, 2, 10, 4]}
-    parts = sticks(arm)
-    stick = box(parts[0], "#cross", {**side, **ends})
-    # the arm lies across: its long faces use the strips turned (rotation 90)
-    arm = box(parts[1], "#cross", {"north": [0, 0, 1.5, arm], "south": [2, 0, 3.5, arm], "up": [4, 0, 5.5, arm],
-                                   "down": [6, 0, 7.5, arm], "east": [8, 0, 9.5, 1.5], "west": [8, 2, 9.5, 3.5]})
-    for face in ("north", "south", "up", "down"):
-        arm["faces"][face]["rotation"] = 90
-    return [stick, arm]
-
-
-def material_cross(uv, arm, texture="#body"):
-    """The two sticks in a look's own body: the region `uv` of its body texture, read as 16 x 10 px (the idol's
-    pillars side by side): the stick's four sides are four strips of 2 x 10 px, as the pillars show them, and the
-    arm's long faces four strips of 1.5 px, turned."""
-    u, v = uv[0], uv[1]
-    k, kv = (uv[2] - uv[0]) / 16, (uv[3] - uv[1]) / 10
-
-    def part(x, y, w, h):
-        return [round(u + x * k, 4), round(v + y * kv, 4), round(u + (x + w) * k, 4), round(v + (y + h) * kv, 4)]
-    parts = sticks(arm)
-    stick = box(parts[0], texture, {"north": part(0, 0, 2, 10), "south": part(2, 0, 2, 10), "east": part(4, 0, 2, 10),
-                                    "west": part(6, 0, 2, 10), "up": part(8, 8, 2, 2), "down": part(10, 8, 2, 2)})
-    arm = box(parts[1], texture, {"north": part(8, 0, 1.5, arm), "south": part(10, 0, 1.5, arm),
-                                  "up": part(12, 0, 1.5, arm), "down": part(14, 0, 1.5, arm),
-                                  "east": part(12, 8, 1.5, 1.5), "west": part(14, 8, 1.5, 1.5)})
-    for face in ("north", "south", "up", "down"):
-        arm["faces"][face]["rotation"] = 90
-    return [stick, arm]
 
 
 def material(model):
@@ -135,13 +96,14 @@ def block_picture():
     """The block: on the left its sides with a grain along the height, on the right its ends with rings; our own
     pixels in the stick's tones."""
     rnd = random.Random(11)
-    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for x in range(5):
-        for y in range(5):
+    image = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    side = round(BLOCK / totem_cross.UNBOUND)  # 32 px: its pixels are as small as the cross's
+    for x in range(side):
+        for y in range(side):
             tone = min(3, max(0, 1 + (x % 2) + rnd.choice((-1, 0, 0, 0, 1))))
             image.putpixel((x, y), STICK[tone] + (255,))
-            ring = max(abs(x - 2), abs(y - 2))
-            image.putpixel((8 + x, y), STICK[(2, 3, 1)[ring]] + (255,))
+            ring = int(max(abs(x - (side - 1) / 2), abs(y - (side - 1) / 2))) // 2
+            image.putpixel((16 + x, y), STICK[(2, 3, 1)[min(2, ring)]] + (255,))
     return image
 
 
@@ -230,14 +192,15 @@ def head_wide(elements):
     return max(e["to"][0] for e in elements) - min(e["from"][0] for e in elements)
 
 
-def model(elements, textures, uv=None, cross_texture="body"):
-    """A totem: the cross (wood, or of the look's material at `uv`) and `elements` on it; the arm is as long as the
-    head is wide."""
+def model(elements, textures, d, uv=None, cross_texture="body", rows=10):
+    """A totem: the cross (wood, or of the look's body at `uv`, read as 16 x `rows` px) and `elements` on it; the arm
+    is as long as the head is wide; `d`: model px a pixel of texture on the head."""
     textures = {"cross": f"{TEX}/cross", "particle": f"{TEX}/cross", **textures}
+    arm = round(head_wide(elements), 4)
     if uv is None:
-        parts = cross(round(head_wide(elements), 4))
+        parts = totem_cross.wooden(arm, d)
     else:
-        parts = material_cross(uv, round(head_wide(elements), 4), f"#{cross_texture}")
+        parts = totem_cross.of_body(uv, arm, d, f"#{cross_texture}", rows)
         textures["particle"] = textures[cross_texture]
     height = max(e["to"][1] for e in parts + elements)
     return {"textures": textures, "elements": parts + elements, "display": display(height)}
@@ -332,14 +295,19 @@ def files(made, made_pictures):
     for name, (light, dark) in HOUSES.items():
         pictures[f"assets/{M}/textures/gui/sprites/{name}.png"] = house(light, dark)
     found = looks(made)
+
+    def width(idol):
+        return lambda key: made_pictures["assets/{}/textures/{}.png".format(*idol["textures"][key].split(":"))].size[0]
     for name, idol in sorted(found.items()):
         elements, used = head(idol)
         keys = {key: idol["textures"][key] for key in sorted(used | {"body"})}
-        out[f"{MODELS}/pocket/{name}.json"] = model(elements, keys, None if name in WOOD_CROSS else material(idol))
-    out[f"{MODELS}/pocket/unbound.json"] = model(block(), {"block": f"{TEX}/block"})
+        d = totem_cross.density(elements, width(idol))
+        out[f"{MODELS}/pocket/{name}.json"] = model(elements, keys, d, None if name in WOOD_CROSS else material(idol))
+    out[f"{MODELS}/pocket/unbound.json"] = model(block(), {"block": f"{TEX}/block"}, totem_cross.UNBOUND)
     skull, _ = head(found[WITHER_FROM])
     dark = {key: f"{TEX}/wither_{key}" for key in ("body", "head", "eye")} | {"soul": wither_art.SOUL}
-    out[f"{MODELS}/pocket/wither.json"] = model(skull, dark, wither_art.SOUL_UV, "soul")
+    d = totem_cross.density(skull, width(found[WITHER_FROM]))
+    out[f"{MODELS}/pocket/wither.json"] = model(skull, dark, d, wither_art.SOUL_UV, "soul", 16)
     source = found[WITHER_FROM]["textures"]
     for key in ("body", "head", "eye"):
         rel = "assets/{}/textures/{}.png".format(*source[key].split(":"))

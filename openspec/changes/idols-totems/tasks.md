@@ -126,3 +126,5 @@ the same build on both sides or a fresh world, and stop with a message that name
 - [x] 6.10 0.3.3: the cross of the pillars' region of the body texture (spots, moss); the names "Totem of
       Teleportation" and "Wither Totem of Teleportation"; README pictures. Check: in game `looks-pairs-*` (every
       look's idol beside its totem), `show-*`.
+- [x] 6.11 0.3.4: the cross as thin as two of the head's pixels, square pixels (`tools/totem_cross.py`, tests in
+      `tools/tests/test_cross.py`). Check: in game `thin-*` (hands, third person, frames, hotbar, every look's pair).
