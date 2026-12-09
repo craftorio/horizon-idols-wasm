@@ -42,17 +42,6 @@ rename_by = "own"
 
 # What a swap in an idol's menu costs: experience levels, 0 is free. Players in creative mode pay nothing.
 swap_levels = 3
-
-# The totems. A jump by totem comes after a channel of so many seconds (1 to 60). Moving more than half a block or a hit
-# cancels it, when these are true.
-totem_channel_seconds = 4
-totem_cancel_on_move = true
-totem_cancel_on_damage = true
-# The wait after a jump, for all totems of a kind of the player (0 to 3600 seconds; 0 is none).
-straw_totem_cooldown_seconds = 30
-wither_totem_cooldown_seconds = 30
-# A jump by wither totem costs the idols' price times this (1 to 100).
-wither_totem_price_factor = 3
 "#;
 
 /// Who may rename an idol.
@@ -129,12 +118,6 @@ pub struct Settings {
     pub swap_levels: u32,
     #[serde(deserialize_with = "rename_by")]
     pub rename_by: RenameBy,
-    pub totem_channel_seconds: u32,
-    pub totem_cancel_on_move: bool,
-    pub totem_cancel_on_damage: bool,
-    pub straw_totem_cooldown_seconds: u32,
-    pub wither_totem_cooldown_seconds: u32,
-    pub wither_totem_price_factor: u32,
 }
 
 impl Settings {
@@ -155,12 +138,6 @@ impl Settings {
         wither_seconds: 30,
         swap_levels: 3,
         rename_by: RenameBy::Own,
-        totem_channel_seconds: 4,
-        totem_cancel_on_move: true,
-        totem_cancel_on_damage: true,
-        straw_totem_cooldown_seconds: 30,
-        wither_totem_cooldown_seconds: 30,
-        wither_totem_price_factor: 3,
     };
 
     /// Whether an idol of the world there is for operators only.
@@ -192,35 +169,8 @@ impl Settings {
         if settings.wither_level > 255 || settings.wither_seconds > 3600 {
             return Err("wither_level goes to 255, wither_seconds to 3600".into());
         }
-        totems(&settings)?;
         Ok(settings)
     }
-}
-
-/// The ranges of the totems' settings.
-fn totems(settings: &Settings) -> Result<(), String> {
-    let checks = [
-        ("totem_channel_seconds", settings.totem_channel_seconds, 1, 60),
-        (
-            "straw_totem_cooldown_seconds",
-            settings.straw_totem_cooldown_seconds,
-            0,
-            3600,
-        ),
-        (
-            "wither_totem_cooldown_seconds",
-            settings.wither_totem_cooldown_seconds,
-            0,
-            3600,
-        ),
-        ("wither_totem_price_factor", settings.wither_totem_price_factor, 1, 100),
-    ];
-    for (key, value, low, high) in checks {
-        if !(low..=high).contains(&value) {
-            return Err(format!("{key} = {value}: from {low} to {high}"));
-        }
-    }
-    Ok(())
 }
 
 impl Default for Settings {

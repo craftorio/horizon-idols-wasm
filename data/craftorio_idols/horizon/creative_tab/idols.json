@@ -2,8 +2,6 @@
   "title": "itemGroup.craftorio_idols",
   "icon": "craftorio_idols:idol",
   "items": [
-    "craftorio_idols:idol",
-    "craftorio_idols:straw_totem",
-    "craftorio_idols:wither_totem"
+    "craftorio_idols:idol"
   ]
 }

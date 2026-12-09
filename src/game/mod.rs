@@ -15,7 +15,6 @@ pub mod known;
 pub mod land;
 pub mod mode;
 pub mod place;
-pub mod pocket;
 pub mod press;
 pub mod row;
 pub mod solid;
@@ -43,7 +42,6 @@ pub fn register(r: &mut dyn Registrar) {
     glow::register(r);
     let _ = travel::PORTAL.set(r.particle_key("minecraft:portal"));
     solid::register(r);
-    pocket::register(r);
     swap::register(r);
     wild::register(r);
     let blocks = Kind::ALL.map(Kind::block);
@@ -93,5 +91,4 @@ pub fn level_tick(host: &mut dyn ServerHost, level: LevelRef) {
     ui::close_left(host, level);
     data::refresh_changed(host, level);
     travel::tick(host, level);
-    pocket::level_tick(host, level);
 }

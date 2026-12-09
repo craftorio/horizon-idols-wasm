@@ -26,7 +26,6 @@ import output  # noqa: E402
 import paint  # noqa: E402
 import particles  # noqa: E402
 import plants  # noqa: E402
-import pocket  # noqa: E402
 import recipe  # noqa: E402
 import spots  # noqa: E402
 import strips  # noqa: E402
@@ -317,8 +316,7 @@ def common():
     """The files of the whole mod: creative tab, tag, recipe, languages."""
     ids = [f"{M}:{block}" for block in BLOCKS]
     return {
-        f"data/{M}/horizon/creative_tab/idols.json": {"title": f"itemGroup.{M}", "icon": ids[0],
-                                                     "items": ids[:1] + [f"{M}:{item}" for item in pocket.ITEMS]},
+        f"data/{M}/horizon/creative_tab/idols.json": {"title": f"itemGroup.{M}", "icon": ids[0], "items": ids[:1]},
         "data/c/tags/block/upper_halves.json": {"values": [f"{M}:{TOP}"]},  # its box is the one of the lower half
         "data/minecraft/tags/block/wither_immune.json": {"values": ids + [f"{M}:{TOP}"]},
         "data/minecraft/tags/block/dragon_immune.json": {"values": ids + [f"{M}:{TOP}"]},
@@ -348,9 +346,6 @@ def everything():
         out.update(o)
         pictures.update(p)
     flow.animate(out, pictures, {f"{look}_idol": strips.STRIPS.get(name, {}).get("moves") for look, name in STRIP.items()})
-    totems, drawn = pocket.files(out, pictures)
-    out.update(totems)
-    pictures.update(drawn)
     return out, pictures
 
 

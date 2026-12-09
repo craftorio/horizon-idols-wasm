@@ -2,7 +2,7 @@
 //! idols, the fuel with its slot and the player's inventory, and in experience mode the chooser of levels (`pour.rs`) on
 //! the list's type. The list has no slots that a player can reach, so no key and no click moves an item there. Without the game: `game::ui` opens the views and sends their widgets.
 
-use crate::card::{Seen, card};
+use crate::card::card;
 use crate::charging::{self, Charging};
 use crate::config::{Mode, Settings};
 use crate::fit::{Language, fit};
@@ -252,8 +252,7 @@ fn list(view: &View) -> Node {
             Align::Start,
         )));
     }
-    let seen = Seen::of(view);
-    let mut parts: Vec<Node> = view.list.iter().map(|entry| card(&seen, entry, INNER)).collect();
+    let mut parts: Vec<Node> = view.list.iter().map(|entry| card(view, entry, INNER)).collect();
     if view.sheet.of > 1 {
         // at the bottom, also under a short page
         parts.push(Node::new(Kind::Spacer).height(Size::Fill(1.0)));
@@ -263,7 +262,7 @@ fn list(view: &View) -> Node {
 }
 
 /// The page before, the number of this one, and the next one.
-pub fn turn(sheet: Sheet) -> Node {
+fn turn(sheet: Sheet) -> Node {
     let button = |id: &str, sign: &str, active: bool| {
         let button = Node::new(Kind::Button {
             label: Label::text(""),

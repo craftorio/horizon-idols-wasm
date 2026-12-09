@@ -1,7 +1,7 @@
 //! The list of an idol's menu (design D8): where a player can go from it.
 
 use crate::config::Settings;
-use crate::cost::{Start, cost_from};
+use crate::cost::cost;
 use crate::fit::Language;
 use crate::registry::{Idol, Kind, Registry};
 use std::collections::BTreeSet;
@@ -50,20 +50,8 @@ impl Known {
 /// global idols first, then the idols of this dimension from the nearest, then the others by dimension and by name in his
 /// language. The distance counts both X and Z (the owner, 2026-12-06).
 pub fn entries(registry: &Registry, settings: &Settings, known: &Known, source: &Idol, lang: Language) -> Vec<Entry> {
-    entries_from(registry, settings, known, &Start::of(source), Some(source.id), lang)
-}
-
-/// The same list from `start`, without the idol `skip` (the idol one stands at). A totem's list skips none.
-pub fn entries_from(
-    registry: &Registry,
-    settings: &Settings,
-    known: &Known,
-    start: &Start,
-    skip: Option<u32>,
-    lang: Language,
-) -> Vec<Entry> {
     let shown = |idol: &&Idol| {
-        Some(idol.id) != skip
+        idol.id != source.id
             && match idol.kind {
                 Kind::Player => known.idols.contains(&idol.id),
                 Kind::Global => true,
@@ -75,23 +63,23 @@ pub fn entries_from(
         .filter(shown)
         .map(|idol| Entry {
             idol: idol.clone(),
-            cost: cost_from(settings, start, idol),
+            cost: cost(settings, source, idol),
             star: known.stars.contains(&idol.id),
         })
         .collect();
     list.sort_by_cached_key(|entry| {
         let idol = &entry.idol;
-        let away = idol.dimension != start.dimension;
+        let away = idol.dimension != source.dimension;
         let dimension = away.then(|| idol.dimension.clone());
         let global = idol.kind == Kind::Global;
-        let near = (!away).then(|| flat(start, idol));
+        let near = (!away).then(|| flat(source, idol));
         (!entry.star, !global, dimension, near, idol.name.sort_key(lang), idol.id)
     });
     list
 }
 
-/// The square of the distance on the ground (X and Z) from a start to an idol.
-fn flat(from: &Start, to: &Idol) -> i64 {
+/// The square of the distance on the ground (X and Z) between two idols.
+fn flat(from: &Idol, to: &Idol) -> i64 {
     let d = |i: usize| i64::from(from.pos[i]) - i64::from(to.pos[i]);
     d(0) * d(0) + d(2) * d(2)
 }

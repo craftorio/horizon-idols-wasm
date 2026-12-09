@@ -2,7 +2,6 @@
 //! the mod (a block that goes, a menu that closes).
 
 use super::guard::Dig;
-use super::pocket::Totems;
 use super::travel::Arrival;
 use super::ui::Session;
 use super::wither::Curse;
@@ -49,8 +48,6 @@ pub struct State {
     pub config_warning: Option<String>,
     /// The log says once that Grief Protection gives no answer.
     pub said_unknown_land: bool,
-    /// The totems' menus, presses and channels.
-    pub totems: Totems,
 }
 
 static STATE: LazyLock<Mutex<State>> = LazyLock::new(Default::default);

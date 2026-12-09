@@ -2,11 +2,9 @@
 //! how many of his levels go into the idol, sees what they give, and confirms. Without the game: `game::experience`
 //! answers its widgets.
 
-use crate::charging::Charging;
-use crate::config::Settings;
 use crate::experience::{self, Pour, Rate};
-use crate::fit::{Language, fit};
-use crate::menu::{Chosen, GAP, INNER, SHORT, View, group, key, label, light, number, row};
+use crate::fit::fit;
+use crate::menu::{GAP, INNER, SHORT, View, group, key, label, light, number, row};
 use craftorio_ui::{Align, Kind, Label, Node, Size, Style};
 
 /// The slider of the levels.
@@ -62,7 +60,7 @@ pub fn sum(pour: Option<Pour>) -> [Label; 2] {
 }
 
 /// A button of the chooser.
-pub fn button(id: &str, text: Label, active: bool) -> Node {
+fn button(id: &str, text: Label, active: bool) -> Node {
     let button = Node::new(Kind::Button {
         label: text,
         style: Style::Normal,
@@ -70,22 +68,17 @@ pub fn button(id: &str, text: Label, active: bool) -> Node {
     button.id(id).active(active).height(Size::Fixed(BUTTON))
 }
 
-/// The chooser's widgets, in the room of the list.
+/// The chooser's widgets, in the room of the list. At a most of 1 it has no slider and no quick buttons: a slider of one
+/// value has no range.
 pub fn chooser(view: &View) -> Node {
-    levels(view.charging, view.pour, view.lang, view.settings, "charge_kept")
-}
-
-/// The chooser of levels for an idol or a totem: `kept` is the line that says where experience stays. At a most of 1
-/// it has no slider and no quick buttons: a slider of one value has no range.
-pub fn levels(charging: Option<Charging>, chosen: Chosen, lang: Language, settings: &Settings, kept: &str) -> Node {
-    let Some(charging) = charging else {
+    let Some(charging) = view.charging else {
         return Node::new(Kind::Spacer);
     };
     let most = charging.most();
-    let levels = chosen.levels.clamp(1, most.max(1));
-    let pour = experience::pour(charging.player, levels, Rate::of(settings));
+    let levels = view.pour.levels.clamp(1, most.max(1));
+    let pour = experience::pour(charging.player, levels, Rate::of(view.settings));
     let [first, second] = sum(pour);
-    let fits = |text: Label| fit(lang, text, INNER);
+    let fits = |text: Label| fit(view.lang, text, INNER);
     let mut parts = vec![label(fits(key("charge_levels", vec![number(charging.player.level)])))];
     if most > 1 {
         let slider = Node::new(Kind::Slider {
@@ -111,13 +104,13 @@ pub fn levels(charging: Option<Charging>, chosen: Chosen, lang: Language, settin
     parts.push(label(first).id(SUM));
     parts.push(label(second).id(SUM_ENERGY));
     let kept = Node::new(Kind::Label {
-        text: fits(key(kept, Vec::new())),
+        text: fits(key("charge_kept", Vec::new())),
         color: KEPT,
         shadow: false,
         scale: 1.0,
     });
     parts.push(kept);
-    let why = chosen.why.map_or(Label::text(""), |why| fits(Label::key(why)));
+    let why = view.pour.why.map_or(Label::text(""), |why| fits(Label::key(why)));
     parts.push(light(why, SHORT).id("why"));
     parts.push(Node::new(Kind::Spacer).height(Size::Fill(1.0)));
     parts.push(button(GO, key("pour_go", Vec::new()), most > 0).width(Size::Fill(1.0)));
