@@ -128,3 +128,5 @@ the same build on both sides or a fresh world, and stop with a message that name
       look's idol beside its totem), `show-*`.
 - [x] 6.11 0.3.4: the cross as thin as two of the head's pixels, square pixels (`tools/totem_cross.py`, tests in
       `tools/tests/test_cross.py`). Check: in game `thin-*` (hands, third person, frames, hotbar, every look's pair).
+- [x] 6.12 0.3.5: the cross four of the head's pixels thick, four whole pixels across (`totem_cross.ACROSS`). Check: in
+      game `cmp4-*`, the comparison `compare-*` of 2, 3 and 4 (hands, third person, frames, hotbar, every look's pair).

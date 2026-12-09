@@ -1,5 +1,5 @@
-"""The totem's cross (totem_cross.py): as thin as two of the head's pixels, with square pixels, the arm as long as the
-head is wide (the owner, 0.3.4)."""
+"""The totem's cross (totem_cross.py): ACROSS (4) of the head's pixels thick, with square pixels, the arm as long as the
+head is wide (the owner, 0.3.4, 0.3.5)."""
 import os
 import sys
 import unittest
@@ -21,11 +21,13 @@ def texels(face):
 
 
 class Thin(unittest.TestCase):
-    def test_two_head_pixels_thick(self):
+    def test_four_head_pixels_thick(self):
         for d in (0.3125, 0.5, 0.625):
             for e in totem_cross.of_body(COW, 5, d, "#body"):
-                across = sorted(size(e))[:2]
-                self.assertEqual([round(x, 4) for x in across], [round(2 * d, 4)] * 2, (d, e["name"]))
+                along = 1 if e["name"].startswith("stick") else 0
+                across = [x for axis, x in enumerate(size(e)) if axis != along]
+                for x in across:
+                    self.assertAlmostEqual(x, totem_cross.ACROSS * d, 3, (d, e["name"]))
 
     def test_pixels_are_square(self):
         d = 0.5
@@ -35,9 +37,9 @@ class Thin(unittest.TestCase):
                 w, h = texels(face)
                 if name in ("up", "down") and e["name"].startswith("stick") or name in ("east", "west") and \
                         e["name"].startswith("arm"):
-                    self.assertEqual((w, h), (2, 2), (e["name"], name))
+                    self.assertEqual((w, h), (totem_cross.ACROSS,) * 2, (e["name"], name))
                 else:
-                    self.assertEqual(w, 2, (e["name"], name))
+                    self.assertEqual(w, totem_cross.ACROSS, (e["name"], name))
                     self.assertAlmostEqual(h * d, long, 4, (e["name"], name))
 
     def test_pieces_cover_the_stick_and_the_arm(self):

@@ -71,15 +71,19 @@ def cross_picture():
     """The stick: a grain along its length, our own pixels; the ends are a cut with rings."""
     rnd = random.Random(7)
     image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for x in range(8):
-        base = 1 + (x % 2)  # each strip has a lighter and a darker column
-        for y in range(16):
+    rows = totem_cross.WOOD_ROWS
+    for x in range(16):
+        base = 1 + (x % 2)  # each strip has lighter and darker columns
+        for y in range(rows):
             tone = min(3, max(0, base + rnd.choice((-1, 0, 0, 0, 1))))
             image.putpixel((x, y), STICK[tone] + (255,))
-    for x in range(8, 10):
-        for y in range(4):
-            ring = (x + y) % 2
-            image.putpixel((x, y), STICK[2 + ring] + (255,))
+    # two cut ends, ACROSS square: a light middle in a darker ring
+    middle = (totem_cross.ACROSS - 1) / 2
+    for end in range(2):
+        for x in range(4):
+            for y in range(4):
+                inner = max(abs(x - middle), abs(y - middle)) < 1
+                image.putpixel((4 * end + x, rows + y), STICK[(3 if inner else 1) - end] + (255,))
     return image
 
 

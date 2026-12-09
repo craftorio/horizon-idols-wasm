@@ -259,10 +259,10 @@ with "Free" and the distance, each with a house button; the house of Silk Tent i
   a cancel costs nothing. The price is the idols' price from where you stand; the wither totem pays three times as
   much. After a jump the totem rests for 30 seconds.
 
-![First person during a cast: the view is narrowed, the bar "To Silk Tent" is half full in purple, and purple particles
-rise; the totem is in the right hand.](docs/media/totem-cast.webp)
+![First person during a cast: the view is narrowed, the bar "To Flying Carpet" is half full in purple, and purple
+particles rise; the totem is in the right hand.](docs/media/totem-cast.webp)
 
-*Holding the button: the cast to the idol Silk Tent, half done.*
+*Holding the button: the cast to the idol Flying Carpet, half done.*
 
 - **Give it away**: a totem takes anyone who holds it to its idol or home, even one he never learned. Arriving teaches
   it to him.
@@ -335,6 +335,7 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
 
 ## What's new
 
+- **0.3.5**: the cross is four of the head's pixels thick (0.3.4 was far too thin).
 - **0.3.4**: the cross is as thin as two of the head's pixels, so its pixels are as big as the head's.
 - **0.3.3**: the totems are named as vanilla's Totem of Undying: the Totem of Teleportation and the Wither Totem of
   Teleportation (the item ids stay). An empty totem starts by holding the button when its way is free. The wither totem

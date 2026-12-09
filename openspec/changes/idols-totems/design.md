@@ -267,12 +267,14 @@ Nothing went into `craftorio-launcher/docs/horizon-fork.md`: no Horizon change w
   at the top. The head is the idol's head made smaller by `min(0.7, 5 / its width)`; the arm is as long as the head is
   wide (the unbound block: 5 px). In the hands the whole doll (stick and head) is made 11 px tall in first person, with
   its foot where the torch's foot is (`tools/pocket.py`, `gripped`).
-- The cross is as thin as two of the head's pixels (0.3.4, the owner: a 2 px stick showed 2 pixels of texture,
-  as wide as about 4 of the shrunk head's). One pixel of the cross is one pixel of the head: `d`, the model px of a
-  pixel on the head's front faces (0.31 to 0.63), makes the bars 2 d thick, and each face shows 2 pixels across and
-  length / d along, square. A bar longer than its strip (10 px of the body, 16 of wood or soul sand) is cut into pieces
-  that show the strip again (`tools/totem_cross.py`). The unbound totem takes d = 0.5, and its block's picture is 32 px
-  so that the block's pixels match. The arm stays as long as the head is wide.
+- The cross is four of the head's pixels thick and shows four whole pixels across (0.3.5, the owner: two were far too
+  thin; he chose four from 2, 3 and 4 side by side, `TOTEM_ACROSS` makes the others for a comparison). Before, as
+  thin as two of the head's pixels (0.3.4, the owner: a 2 px stick showed 2 pixels of texture, as wide as about 4 of the
+  shrunk head's). One pixel of the cross is one pixel of the head: `d`, the model px of a pixel on the head's front
+  faces (0.31 to 0.63), makes the bars ACROSS d thick (4 d since 0.3.5), and each face shows ACROSS pixels across and
+  length / d along, square. A bar longer than its strip (10 px of the body, 12 of wood, 16 of soul sand) is cut into
+  pieces that show the strip again (`tools/totem_cross.py`). The unbound totem takes d = 0.5, and its block's picture is
+  32 px so that the block's pixels match. The arm stays as long as the head is wide.
 - The cross of a bound straw totem is of its look's body: its sides are the sides of the idol's four pillars, side by
   side 16 x 10 px of the body texture, as the idol shows them, with the body's spots, stripes and moss (0.3.3, the
   owner: a 6 x 6 patch of the band under the neck made the cow's cross plain). Not the base: a creeper idol stands on

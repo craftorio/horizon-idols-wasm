@@ -1,23 +1,27 @@
 """The totem's cross (pocket.py): an upright stick and an arm across it, as thin as two of the head's pixels.
 
-The owner (0.3.4): one pixel of the cross is as big as one pixel of the shrunk head, so the cross is no thicker than
-two of the head's pixels and shows two pixels across, with square pixels. A bar longer than its strip of texture is
+The owner (0.3.4): one pixel of the cross is as big as one pixel of the shrunk head, with square pixels; 0.3.5: the
+cross is four of the head's pixels thick and shows four whole pixels across (two were far too thin; the owner chose
+four from 2, 3 and 4 side by side). A bar longer than its strip of texture is
 cut into pieces, and each piece shows the strip again.
 """
+import os
 import statistics
 
 # the top of the stick, where the head's neck sits; the middle of the arm (the height of the old arm, 6 to 7.5)
 TOP = 10
 ARM_MID = 6.75
 # pixels of texture across a bar
-ACROSS = 2
+ACROSS = int(os.environ.get("TOTEM_ACROSS", "4"))  # TOTEM_ACROSS=2 or 3: to compare
 # the unbound totem has no head: its block shows 2 pixels of texture a model pixel (block.png is 32 px)
 UNBOUND = 0.5
-# the strips on a texture: the first column of each long face (2 columns each) and where the 2 x 2 ends are
-WOOD = {"stick": {"north": 0, "south": 2, "east": 4, "west": 6}, "arm": {"north": 0, "south": 2, "up": 4, "down": 6},
-        "stick_ends": ((8, 0), (8, 2)), "arm_ends": ((8, 0), (8, 2))}
-BODY = {"stick": {"north": 0, "south": 2, "east": 4, "west": 6}, "arm": {"north": 8, "south": 10, "up": 12, "down": 14},
-        "stick_ends": ((10, 8), (8, 8)), "arm_ends": ((14, 8), (12, 8))}
+# the strips on a texture: the first column of each long face (4 columns) and where the ends are (ACROSS
+# square); the arm shows the stick's strips. cross.png: the grain in its top WOOD_ROWS rows, the two cut ends below.
+WOOD_ROWS = 12
+WOOD = {"stick": {"north": 0, "south": 4, "east": 8, "west": 12}, "arm": {"north": 0, "south": 4, "up": 8, "down": 12},
+        "stick_ends": ((4, 12), (0, 12)), "arm_ends": ((4, 12), (0, 12))}
+BODY = {"stick": {"north": 0, "south": 4, "east": 8, "west": 12}, "arm": {"north": 8, "south": 12, "up": 0, "down": 4},
+        "stick_ends": ((4, 6), (0, 6)), "arm_ends": ((12, 6), (8, 6))}
 
 
 def density(elements, width):
@@ -77,7 +81,7 @@ def cross(arm, d, part, rows, strips, texture):
 
 def wooden(arm, d):
     """The cross of wood (cross.png, 16 x 16 px): the unbound totem's and the straw look's."""
-    return cross(arm, d, region([0, 0, 16, 16], 16, 16), 16, WOOD, "#cross")
+    return cross(arm, d, region([0, 0, 16, 16], 16, 16), WOOD_ROWS, WOOD, "#cross")
 
 
 def of_body(uv, arm, d, texture, rows=10):
