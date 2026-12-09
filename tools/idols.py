@@ -325,6 +325,8 @@ def common():
     return {
         f"data/{M}/horizon/creative_tab/idols.json": {"title": f"itemGroup.{M}", "icon": ids[0],
                                                      "items": ids[:1] + [f"{M}:{item}" for item in pocket.ITEMS]},
+        # the two admin idols have no recipe: recipe viewers (JEI) leave them out; the creative tab keeps them
+        "data/c/tags/item/hidden_from_recipe_viewers.json": {"values": [f"{M}:global_idol", f"{M}:departure_idol"]},
         "data/c/tags/block/upper_halves.json": {"values": [f"{M}:{TOP}"]},  # its box is the one of the lower half
         "data/minecraft/tags/block/wither_immune.json": {"values": ids + [f"{M}:{TOP}"]},
         "data/minecraft/tags/block/dragon_immune.json": {"values": ids + [f"{M}:{TOP}"]},

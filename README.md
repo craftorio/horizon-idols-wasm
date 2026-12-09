@@ -348,6 +348,8 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
   side is where its face looks). An operator puts an idol into an old village with
   `/idols place player <x> <y> <z> <side> village`.
 - `/idols list` lists every idol of the world; `/idols rename <id> <name>` renames one, whatever `rename_by` says.
+- The admin idols have no recipe, so they are in the item tag `c:hidden_from_recipe_viewers`: JEI and other recipe
+  viewers that read it leave them out. They stay in the creative tab "Idols" for operators.
 - The list of all idols is in `<world>/horizon-mod-data/craftorio_idols/idols.json`.
 - A data pack can replace the structure sets `craftorio_idols:wild_overworld`, `wild_swamp`, `wild_nether`,
   `wild_end` and `wild_deep`.
@@ -357,6 +359,7 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
 - **0.4.0**: altars of the deep: the creeper and the skeleton idols in big caves, with 38 new names of the depths.
   Only new chunks get them. Also in the world now: the oak, stone, sandstone and terracotta villagers and smiths
   (rare, about one village altar in ten), the witch in swamps (one in four) and the netherrack piglin in the Nether.
+  The admin idols are hidden from JEI (tag `c:hidden_from_recipe_viewers`).
 - **0.3.6**: the wooden cross and the unbound totem's block are light oak.
 - **0.3.5**: the cross is four of the head's pixels thick (0.3.4 was far too thin).
 - **0.3.4**: the cross is as thin as two of the head's pixels, so its pixels are as big as the head's.
