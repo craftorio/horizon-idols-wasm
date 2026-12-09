@@ -83,7 +83,9 @@ An idol is two blocks tall: a head on a body with a glowing heart, on a base.
   iron, and a rare diamond villager. A hat of wood is one tone lighter than the head. There are also piglins of nether
   brick and blackstone, dragons of purpur and obsidian, skeletons, an iron golem and a witch.
 - **Craft** a Straw Idol: an ender pearl, two emeralds, four wheat and two planks give one. All other looks
-  come from the world. An idol keeps its look when its owner breaks it and places it again.
+  come from the world: the villages, the old altars of the wild and the altars deep in the caves. A few are for
+  operators only (`/idols place`): the witch, the plain cow and sheep, the Nether piglin, and the oak, stone,
+  sandstone and terracotta villagers and smiths. An idol keeps its look when its owner breaks it and places it again.
 
 ![The crafting table with the Straw Idol's recipe: wheat in the four side cells, an ender pearl on top, an emerald in the
 middle and below it, a plank in each bottom corner, and two Straw Idols as the result.](docs/media/recipe.webp)
@@ -130,6 +132,12 @@ netherrack floor above a sea of lava.](docs/media/wild-nether.webp)
 *A Nether altar on the floor of a great cave, with soul lanterns and a soul torch. Nether altars stand in open caves,
 never buried in rock, and not in the basalt deltas.*
 
+![A stone creeper idol with green eyes and heart on a block of chiseled deepslate, in a ruin of deepslate bricks on the
+floor of a dark cave, between a hanging lantern and a lantern on the floor, with cobwebs.](docs/media/wild-deep.webp)
+
+*An altar of the deep: a stone creeper in a ruin of deepslate, deep in a cave, lit by its two lanterns. Only these
+altars have the creeper and the skeleton idols.*
+
 <p>
 <img src="docs/media/village.webp" width="49%" alt="A small roofed altar of oak planks at sunset, with a smooth stone villager idol on a chiseled stone brick block between two lanterns.">
 <img src="docs/media/wild-end.webp" width="49%" alt="A purpur dragon idol with pink eyes and a pink heart on a ruin of purpur and end stone in the grey End fog.">
@@ -143,10 +151,14 @@ End.*
 - **Old altars in the wild** are rare, and each land has its own: pigs, cows and sheep in the plains, a fox or a wolf
   in the forests and taigas, a frog in the swamps, a goat in the mountains, a polar bear in the snow, a desert idol in
   the sand, piglins in the Nether and dragons in the End. Overworld altars keep away from the spawn and from villages.
+- **Altars of the deep** stand on the floor of big caves, from y −40 to y 24, with two lanterns, and only there you
+  find the creeper and the skeleton: a skeleton or a creeper of stone (the most common), a bone skeleton, and the rare
+  plain skeleton and green creeper. Above y 0 the ruin is of cobblestone, below it of deepslate. They are rarer than
+  the altars of the surface, never in water or lava, and not near the deep dark or the dripstone caves.
 - **Swamp altars** come after the trees grow, so a mangrove never stands in their yard. They have their own spacing,
   so a swamp is not left without one.
 - **Idols of the world belong to nobody.** Everyone may use them, and they start with the energy of three emeralds.
-- **Every idol has the name of a place**, picked from about 660 names for its kind of land. No name repeats in a
+- **Every idol has the name of a place**, picked from about 700 names for its kind of land. No name repeats in a
   world, and each player reads the names in his own language.
 
 ## The menu
@@ -336,11 +348,13 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
   `/idols place player <x> <y> <z> <side> village`.
 - `/idols list` lists every idol of the world; `/idols rename <id> <name>` renames one, whatever `rename_by` says.
 - The list of all idols is in `<world>/horizon-mod-data/craftorio_idols/idols.json`.
-- A data pack can replace the structure sets `craftorio_idols:wild_overworld`, `wild_swamp`, `wild_nether` and
-  `wild_end`.
+- A data pack can replace the structure sets `craftorio_idols:wild_overworld`, `wild_swamp`, `wild_nether`,
+  `wild_end` and `wild_deep`.
 
 ## What's new
 
+- **0.4.0**: altars of the deep: the creeper and the skeleton idols in big caves, with 38 new names of the depths.
+  Only new chunks get them.
 - **0.3.6**: the wooden cross and the unbound totem's block are light oak.
 - **0.3.5**: the cross is four of the head's pixels thick (0.3.4 was far too thin).
 - **0.3.4**: the cross is as thin as two of the head's pixels, so its pixels are as big as the head's.

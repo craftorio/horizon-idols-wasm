@@ -2,7 +2,7 @@
 # core is built in (Cargo.toml), so the mod needs no other mod.
 id = "craftorio_idols"
 name = "Craftorio Idols"
-version = "0.3.6"
+version = "0.4.0"
 description = "Stone idols with a glowing core, one look for each biome. Place them, learn them, and travel between them. Emeralds are their fuel."
 authors = ["Craftorio"]
 credits = "Concept art, geometry and colours by the Craftorio owner (art-source/). See NOTICE.md."
