@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "craftorio_idols:straw_totem",
+    "minecraft:nether_star"
+  ],
+  "result": {
+    "id": "craftorio_idols:wither_totem",
+    "count": 1
+  }
+}

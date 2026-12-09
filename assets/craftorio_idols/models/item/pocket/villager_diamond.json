@@ -1,0 +1,552 @@
+{
+  "textures": {
+    "cross": "craftorio_idols:item/pocket/cross",
+    "particle": "craftorio_idols:item/pocket/cross",
+    "body": "craftorio_idols:block/villager_diamond_idol/body",
+    "head": "craftorio_idols:block/villager_diamond_idol/head"
+  },
+  "elements": [
+    {
+      "name": "stick",
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ],
+          "texture": "#cross"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            16
+          ],
+          "texture": "#cross"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            6,
+            16
+          ],
+          "texture": "#cross"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            8,
+            16
+          ],
+          "texture": "#cross"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#cross"
+        },
+        "down": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#cross"
+        }
+      }
+    },
+    {
+      "name": "arm",
+      "from": [
+        2,
+        8,
+        7
+      ],
+      "to": [
+        14,
+        10,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ],
+          "texture": "#cross",
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            12
+          ],
+          "texture": "#cross",
+          "rotation": 90
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            6,
+            12
+          ],
+          "texture": "#cross",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            8,
+            12
+          ],
+          "texture": "#cross",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#cross"
+        },
+        "west": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#cross"
+        }
+      }
+    },
+    {
+      "name": "neck",
+      "from": [
+        6,
+        13,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4.25,
+            2,
+            4.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2,
+            4.25,
+            3,
+            4.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0,
+            4.25,
+            1,
+            4.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3,
+            4.25,
+            4,
+            4.5
+          ],
+          "texture": "#body"
+        }
+      },
+      "light_emission": 7
+    },
+    {
+      "name": "face",
+      "from": [
+        4,
+        14,
+        4
+      ],
+      "to": [
+        12,
+        24,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            4,
+            11
+          ],
+          "texture": "#head"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            11
+          ],
+          "texture": "#head"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            5
+          ],
+          "texture": "#head"
+        },
+        "west": {
+          "uv": [
+            8,
+            6,
+            12,
+            11
+          ],
+          "texture": "#head"
+        },
+        "up": {
+          "uv": [
+            0,
+            11,
+            4,
+            15
+          ],
+          "texture": "#head"
+        },
+        "down": {
+          "uv": [
+            12,
+            6,
+            16,
+            10
+          ],
+          "texture": "#head"
+        }
+      },
+      "light_emission": 7
+    },
+    {
+      "name": "muzzle",
+      "from": [
+        7,
+        13,
+        2
+      ],
+      "to": [
+        9,
+        17,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            11,
+            6,
+            13
+          ],
+          "texture": "#head"
+        },
+        "south": {
+          "uv": [
+            6,
+            11,
+            7,
+            13
+          ],
+          "texture": "#head"
+        },
+        "east": {
+          "uv": [
+            4,
+            11,
+            5,
+            13
+          ],
+          "texture": "#head"
+        },
+        "west": {
+          "uv": [
+            7,
+            11,
+            8,
+            13
+          ],
+          "texture": "#head"
+        },
+        "up": {
+          "uv": [
+            9,
+            11,
+            10,
+            12
+          ],
+          "texture": "#head"
+        },
+        "down": {
+          "uv": [
+            8,
+            11,
+            9,
+            12
+          ],
+          "texture": "#head"
+        }
+      },
+      "light_emission": 7
+    },
+    {
+      "name": "brow",
+      "from": [
+        2,
+        21,
+        2
+      ],
+      "to": [
+        14,
+        22,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            15,
+            6,
+            15.5
+          ],
+          "texture": "#head"
+        },
+        "south": {
+          "uv": [
+            6,
+            15,
+            12,
+            15.5
+          ],
+          "texture": "#head"
+        },
+        "east": {
+          "uv": [
+            10,
+            11,
+            16,
+            11.5
+          ],
+          "texture": "#head"
+        },
+        "west": {
+          "uv": [
+            0,
+            15.5,
+            6,
+            16
+          ],
+          "texture": "#head"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            12,
+            6
+          ],
+          "texture": "#head"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#head"
+        }
+      },
+      "light_emission": 7
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        200,
+        0
+      ],
+      "translation": [
+        0,
+        -2.8,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        -2.8,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        10,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        160,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        200,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

@@ -18,7 +18,7 @@ const SOUND: &str = "minecraft:block.portal.travel";
 /// That sound is loud and long: this is as quiet as it should be at a jump.
 const VOLUME: f32 = 0.05;
 /// A player who is this far from the idol cannot leave from it (his reach, with a margin).
-const REACH: f64 = 10.0;
+pub const REACH: f64 = 10.0;
 /// How long the mod waits for the target's chunks.
 const WAIT_TICKS: u32 = 600;
 
@@ -99,11 +99,7 @@ pub fn go(host: &mut dyn ServerHost, player: u128, session: &Session, target: u3
         };
         return text::tell(host, handle, why);
     };
-    let left = handle.entity().position(&*host);
-    let spot = spot(&*host, &to).unwrap_or_else(|| arrive::in_front(to.pos, &to.front));
-    let rotation = Some([arrive::yaw(&to.front), 0.0]);
-    let entity = handle.entity();
-    if !entity.teleport_to_level(host, &to.dimension, spot, rotation) {
+    if !jump(host, handle, &to) {
         return;
     }
     // the list is a menu without a block: the game does not close it
@@ -111,21 +107,35 @@ pub fn go(host: &mut dyn ServerHost, player: u128, session: &Session, target: u3
     if fuel != placed.fuel {
         placed.write_fuel(host, fuel);
     }
-    if let Some(at) = left {
-        effects(host, session.level, at);
+}
+
+/// The jump itself, from an idol or by totem: to a free spot in front of `to`, with the effects at both ends, and the
+/// fix-up when the player arrives. False when the teleport failed.
+pub fn jump(host: &mut dyn ServerHost, handle: PlayerRef, to: &Idol) -> bool {
+    let entity = handle.entity();
+    let left = entity.position(&*host).zip(handle.level(&*host));
+    let spot = spot(&*host, to).unwrap_or_else(|| arrive::in_front(to.pos, &to.front));
+    let rotation = Some([arrive::yaw(&to.front), 0.0]);
+    if !entity.teleport_to_level(host, &to.dimension, spot, rotation) {
+        return false;
     }
+    if let Some((at, level)) = left {
+        effects(host, level, at);
+    }
+    let player = handle.uuid();
     with(|state| {
         state.arrivals.retain(|arrival| arrival.player != player);
         state.arrivals.push(Arrival {
             player,
-            idol: to,
+            idol: to.clone(),
             ticks: 0,
         });
     });
+    true
 }
 
 /// Whether the block of `idol` is there, as far as its chunk is loaded. An entry without a block leaves the registry.
-fn stands(host: &dyn Host, idol: &Idol) -> bool {
+pub fn stands(host: &dyn Host, idol: &Idol) -> bool {
     let level = host
         .level(&idol.dimension)
         .filter(|level| level.is_loaded(host, idol.pos));

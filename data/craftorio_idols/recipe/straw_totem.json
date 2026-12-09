@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "SPS",
+    " S "
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "S": "minecraft:stick",
+    "P": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "craftorio_idols:straw_totem",
+    "count": 1
+  }
+}

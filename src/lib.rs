@@ -26,6 +26,7 @@ pub mod menu;
 pub mod name;
 pub mod particles;
 pub mod place_name;
+pub mod pocket;
 pub mod points;
 pub mod pour;
 pub mod registry;
@@ -57,12 +58,17 @@ use mod_api::{
     ScreenMouseButtonReleasedPreEvent, ScreenMouseDraggedPreEvent, ScreenMouseScrolledPreEvent,
     ScreenRenderForegroundEvent, ScreenRenderPostEvent, ScreenRoomEvent,
 };
+use mod_api::{
+    ComputeFovModifierEvent, GuiLayerDrawEvent, LevelRandomHost, LivingDamagePostEvent, LivingEntityUseItemStopEvent,
+    RegisterGuiLayersEvent,
+};
 
 pub const NAMESPACE: &str = "craftorio_idols";
 
-/// The ids of the CUI core in this mod: `craftorio_idols:cui_s2c`, `craftorio_idols:cui_c2s`; no command, no HUD.
+/// The ids of the CUI core in this mod: `craftorio_idols:cui_s2c`, `craftorio_idols:cui_c2s`, and the HUD layer
+/// `craftorio_idols:cui_hud` (the totems' bar); no command.
 pub fn cui_ids() -> cui::Ids {
-    cui::Ids::of(NAMESPACE)
+    cui::Ids::of(NAMESPACE).with_hud()
 }
 
 #[derive(Default)]
@@ -157,6 +163,25 @@ impl Hooks for Mod {
     fn menu_closed(&self, host: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
         cui::hooks::menu_closed(host, event);
         game::ui::closed(host, event.uuid, Some(event.window));
+        game::pocket::menu::closed(host, event.uuid, event.window);
+    }
+
+    /// A held totem let go (`idols-totems`): a click opens its menu, a held channel is cancelled.
+    fn living_entity_use_item_stop(&self, host: HostSide, event: &mut LivingEntityUseItemStopEvent<'_>) -> Flow {
+        if let HostSide::Server(host) = host {
+            game::pocket::item::stopped(host, event);
+        }
+        Flow::Continue
+    }
+
+    /// A hit cancels a totem's channel.
+    fn living_damage_post(&self, _level: &mut dyn LevelRandomHost, event: &mut LivingDamagePostEvent<'_>) {
+        game::pocket::cast::hurt(event.entity as u32);
+    }
+
+    /// The view narrows during a totem's channel.
+    fn compute_fov_modifier(&self, _host: &dyn ClientHost, event: &mut ComputeFovModifierEvent<'_>) {
+        game::pocket::fov::modifier(event);
     }
 
     fn register_model_loaders(&self, _context: &RegistrationContext, event: &mut RegisterModelLoadersEvent<'_>) {
@@ -211,6 +236,7 @@ impl Hooks for Mod {
             state.langs.remove(&event.player);
             state.digs.remove(&event.player);
         });
+        game::pocket::left(event.player);
     }
 
     fn level_tick_post(&self, host: HostSide, event: &mut LevelTickPostEvent) {
@@ -229,12 +255,22 @@ impl Hooks for Mod {
         if matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             game::wither::tick(host);
             game::state::save(host);
+            game::pocket::server_tick();
         }
     }
 
     // The rest of CUI's hooks: only the core uses them.
     fn client_tick_post(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
         cui::hooks::client_tick_post(host);
+        game::pocket::fov::client_tick(host);
+    }
+
+    fn register_gui_layers(&self, _context: &RegistrationContext, event: &mut RegisterGuiLayersEvent<'_>) {
+        cui::hooks::register_gui_layers(event);
+    }
+
+    fn gui_layer_draw(&self, host: &dyn ClientHost, event: &mut GuiLayerDrawEvent<'_>) {
+        cui::hooks::gui_layer_draw(host, event);
     }
 
     fn screen_render_post(&self, host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {

@@ -2,7 +2,8 @@
 //! and the place (the owner, 2026-12-04). The numbers are told apart by their marks, colours and sides.
 
 use crate::charging;
-use crate::cost::blocks;
+use crate::config::Settings;
+use crate::cost::{Start, blocks_from};
 use crate::fit::{Language, fit, width};
 use crate::list::Entry;
 use crate::look::name_key;
@@ -22,6 +23,30 @@ const SPACE: f32 = 3.0;
 const COST: u32 = 0xFFFF_D65A;
 const WAY: u32 = 0xFFBF_BFBF;
 const PLACE: u32 = 0xFFE0_E0E0;
+
+/// What the rows of a list are seen from.
+pub struct Seen<'a> {
+    pub start: Start,
+    pub lang: Language,
+    /// The energy that pays: an idol's, or a totem's charge.
+    pub total: u32,
+    pub settings: &'a Settings,
+    /// The wither totem's list: a house in each row, yellow at its home.
+    pub home: Option<Option<u32>>,
+}
+
+impl<'a> Seen<'a> {
+    /// The rows of an idol's menu.
+    pub fn of(view: &View<'a>) -> Seen<'a> {
+        Seen {
+            start: Start::of(view.source),
+            lang: view.lang,
+            total: view.total,
+            settings: view.settings,
+            home: None,
+        }
+    }
+}
 
 /// The widget of an idol in the list: `go_<id>`.
 pub fn go(id: u32) -> String {
@@ -48,6 +73,8 @@ pub enum Press {
     Go,
     Star,
     Cross,
+    /// The wither totem's house.
+    Home,
 }
 
 pub fn pressed(node: &str) -> Option<(Press, u32)> {
@@ -56,6 +83,7 @@ pub fn pressed(node: &str) -> Option<(Press, u32)> {
         "go" => Press::Go,
         "star" => Press::Star,
         "cross" => Press::Cross,
+        "home" => Press::Home,
         _ => return None,
     };
     Some((press, id.parse().ok()?))
@@ -71,6 +99,8 @@ pub enum Order {
     Forget,
     /// The answer is no.
     Keep,
+    /// The wither totem's home moves here, or goes.
+    Home,
 }
 
 /// `asked`: the row asks whether to forget its idol. Then the star is the yes, and all else the no, so that a double
@@ -82,10 +112,12 @@ pub fn order(press: Press, asked: bool) -> Order {
         (Press::Go, false) => Order::Go,
         (Press::Star, false) => Order::Star,
         (Press::Cross, false) => Order::Ask,
+        (Press::Home, false) => Order::Home,
     }
 }
 
-/// The texts of an idol's row that change when the row asks, and when it does not any more.
+/// The texts of an idol's row that change when the row asks, and when it does not any more. `wide` is the row's width
+/// without the house.
 pub fn texts(view_lang: Language, entry: &Entry, asks: bool, wide: f32) -> [(String, Label); 2] {
     let id = entry.idol.id;
     let star = match (asks, entry.star) {
@@ -180,7 +212,7 @@ fn column(children: Vec<Node>) -> Node {
 }
 
 /// The second line: the cost, the distance or the dimension, and at the right side x and z.
-fn second(view: &View, entry: &Entry, room: f32, [cost, way, place]: [&str; 3]) -> Node {
+fn second(view: &Seen, entry: &Entry, room: f32, [cost, way, place]: [&str; 3]) -> Node {
     let idol = &entry.idol;
     let measured = |text: &str| width(text) as f32;
     let price = entry.cost.to_string();
@@ -195,8 +227,8 @@ fn second(view: &View, entry: &Entry, room: f32, [cost, way, place]: [&str; 3]) 
         light(Label::text(&price), COST).id(cost),
         Node::new(Kind::Spacer).width(Size::Fixed(SPACE - 1.0)),
     ];
-    if idol.dimension == view.source.dimension {
-        line.extend(distance(view.lang, blocks(view.source, idol), left).map(|text| light(text, WAY).id(way)));
+    if idol.dimension == view.start.dimension {
+        line.extend(distance(view.lang, blocks_from(&view.start, idol), left).map(|text| light(text, WAY).id(way)));
     } else if let Some(name) = vanilla(&idol.dimension) {
         line.push(sprite(&format!("dimension/{name}"), MARK));
     } else {
@@ -208,10 +240,12 @@ fn second(view: &View, entry: &Entry, room: f32, [cost, way, place]: [&str; 3]) 
 }
 
 /// An idol of the list, `wide` pixels wide.
-pub fn card(view: &View, entry: &Entry, wide: f32) -> Node {
+pub fn card(view: &Seen, entry: &Entry, wide: f32) -> Node {
     let idol = &entry.idol;
-    let way = if idol.dimension == view.source.dimension {
-        key("blocks", vec![number(blocks(view.source, idol))])
+    // the wither totem's house takes a column of its own
+    let wide = if view.home.is_some() { wide - SIDE } else { wide };
+    let way = if idol.dimension == view.start.dimension {
+        key("blocks", vec![number(blocks_from(&view.start, idol))])
     } else {
         dimension(&idol.dimension)
     };
@@ -261,5 +295,32 @@ pub fn card(view: &View, entry: &Entry, wide: f32) -> Node {
         blank(&format!("none_{}", idol.id))
     });
     let sides = Node::new(Kind::Column(group(sides, 0.0, Align::Start)));
-    Node::new(Kind::Row(group(vec![card, sides], 0.0, Align::Start)))
+    let mut parts = vec![card, sides];
+    parts.extend(view.home.map(|home| house(idol.id, home == Some(idol.id))));
+    Node::new(Kind::Row(group(parts, 0.0, Align::Start)))
+}
+
+/// The house of a row of the wither totem's list: a whole row high, yellow at the home (design D10).
+fn house(id: u32, home: bool) -> Node {
+    let (picture, tip) = if home {
+        ("home_set", "home_clear")
+    } else {
+        ("home", "home_set")
+    };
+    let button = Node::new(Kind::Button {
+        label: Label::text(""),
+        style: Style::Normal,
+    });
+    let button = button
+        .id(&format!("home_{id}"))
+        .width(Size::Fill(1.0))
+        .height(Size::Fill(1.0));
+    let button = button.tooltip(vec![key(tip, Vec::new())]);
+    Node::new(Kind::Stack(group(
+        vec![button, sprite(picture, MARK)],
+        0.0,
+        Align::Center,
+    )))
+    .width(Size::Fixed(SIDE))
+    .height(Size::Fixed(HEIGHT))
 }

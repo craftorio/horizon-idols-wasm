@@ -203,8 +203,9 @@ fn only_the_player_idol_has_a_recipe() {
         ["O", "E", "H", "P"].map(key),
         ["ender_pearl", "emerald", "wheat", "#minecraft:planks"]
     );
+    // and the two totems (`idols-totems`)
     let dir = std::path::Path::new(super::ROOT).join("data/craftorio_idols/recipe");
-    assert_eq!(std::fs::read_dir(dir).unwrap().count(), 1);
+    assert_eq!(std::fs::read_dir(dir).unwrap().count(), 3);
 }
 
 #[test]
@@ -244,9 +245,14 @@ fn the_tab_and_the_tag_list_every_idol() {
             "{idol} in the pickaxe tag"
         );
     }
-    // the creative tab: the crafted idol, each other look once, the admin idols last
+    // the creative tab: the crafted idol and the totems, each other look once, the admin idols last
     let tab = json("data/craftorio_idols/horizon/creative_tab/idols.json");
-    assert_eq!(tab["items"], serde_json::json!(["craftorio_idols:idol"]));
+    let first = [
+        "craftorio_idols:idol",
+        "craftorio_idols:straw_totem",
+        "craftorio_idols:wither_totem",
+    ];
+    assert_eq!(tab["items"], serde_json::json!(first));
     let rest = rest();
     let looks: BTreeSet<Style> = rest
         .iter()

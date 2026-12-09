@@ -1,0 +1,363 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "alex",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/alex"
+        }
+      },
+      {
+        "when": "cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/cow"
+        }
+      },
+      {
+        "when": "creeper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/creeper"
+        }
+      },
+      {
+        "when": "creeper_deepslate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/creeper_deepslate"
+        }
+      },
+      {
+        "when": "desert",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/desert"
+        }
+      },
+      {
+        "when": "dragon_obsidian",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/dragon_obsidian"
+        }
+      },
+      {
+        "when": "end",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/end"
+        }
+      },
+      {
+        "when": "fox",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/fox"
+        }
+      },
+      {
+        "when": "frog",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/frog"
+        }
+      },
+      {
+        "when": "goat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/goat"
+        }
+      },
+      {
+        "when": "iron_golem",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/iron_golem"
+        }
+      },
+      {
+        "when": "mossy_cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/mossy_cow"
+        }
+      },
+      {
+        "when": "mossy_sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/mossy_sheep"
+        }
+      },
+      {
+        "when": "nether",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/nether"
+        }
+      },
+      {
+        "when": "pig",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/pig"
+        }
+      },
+      {
+        "when": "piglin_blackstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/piglin_blackstone"
+        }
+      },
+      {
+        "when": "polar_bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/polar_bear"
+        }
+      },
+      {
+        "when": "sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/sheep"
+        }
+      },
+      {
+        "when": "skeleton",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/skeleton"
+        }
+      },
+      {
+        "when": "skeleton_bone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/skeleton_bone"
+        }
+      },
+      {
+        "when": "skeleton_deepslate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/skeleton_deepslate"
+        }
+      },
+      {
+        "when": "steve",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/steve"
+        }
+      },
+      {
+        "when": "straw",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/straw"
+        }
+      },
+      {
+        "when": "village",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/village"
+        }
+      },
+      {
+        "when": "villager_copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_copper"
+        }
+      },
+      {
+        "when": "villager_diamond",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_diamond"
+        }
+      },
+      {
+        "when": "villager_iron",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_iron"
+        }
+      },
+      {
+        "when": "villager_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_oak"
+        }
+      },
+      {
+        "when": "villager_oxidized_copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_oxidized_copper"
+        }
+      },
+      {
+        "when": "villager_pale_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_pale_oak"
+        }
+      },
+      {
+        "when": "villager_sandstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_sandstone"
+        }
+      },
+      {
+        "when": "villager_smooth_sandstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_smooth_sandstone"
+        }
+      },
+      {
+        "when": "villager_smooth_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_smooth_stone"
+        }
+      },
+      {
+        "when": "villager_spruce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_spruce"
+        }
+      },
+      {
+        "when": "villager_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_stone"
+        }
+      },
+      {
+        "when": "villager_terracotta",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/villager_terracotta"
+        }
+      },
+      {
+        "when": "weaponsmith",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith"
+        }
+      },
+      {
+        "when": "weaponsmith_copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_copper"
+        }
+      },
+      {
+        "when": "weaponsmith_iron",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_iron"
+        }
+      },
+      {
+        "when": "weaponsmith_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_oak"
+        }
+      },
+      {
+        "when": "weaponsmith_oxidized_copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_oxidized_copper"
+        }
+      },
+      {
+        "when": "weaponsmith_pale_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_pale_oak"
+        }
+      },
+      {
+        "when": "weaponsmith_sandstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_sandstone"
+        }
+      },
+      {
+        "when": "weaponsmith_smooth_sandstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_smooth_sandstone"
+        }
+      },
+      {
+        "when": "weaponsmith_smooth_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_smooth_stone"
+        }
+      },
+      {
+        "when": "weaponsmith_spruce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_spruce"
+        }
+      },
+      {
+        "when": "weaponsmith_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_stone"
+        }
+      },
+      {
+        "when": "weaponsmith_terracotta",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/weaponsmith_terracotta"
+        }
+      },
+      {
+        "when": "witch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/witch"
+        }
+      },
+      {
+        "when": "wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pocket/wolf"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "craftorio_idols:item/pocket/unbound"
+    }
+  }
+}

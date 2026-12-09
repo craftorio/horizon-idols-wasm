@@ -1,0 +1,88 @@
+//! What a totem's stack keeps (design D1): its charge, the straw totem's idol and the wither totem's home, in
+//! `minecraft:custom_data` under the mod's key; and the look of the bound idol in `minecraft:custom_model_data`.
+
+use mod_api::{Compound, Tag};
+
+pub const CUSTOM_DATA: &str = "minecraft:custom_data";
+pub const MODEL: &str = "minecraft:custom_model_data";
+pub const LORE: &str = "minecraft:lore";
+const KEY: &str = crate::NAMESPACE;
+const CHARGE: &str = "charge";
+const BOUND: &str = "bound";
+const HOME: &str = "home";
+
+/// A totem's state. A missing or wrong key reads as none.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Held {
+    /// Energy, in the idols' unit.
+    pub charge: u32,
+    /// The straw totem's idol, by its registry id.
+    pub bound: Option<u32>,
+    /// The wither totem's home, by its registry id.
+    pub home: Option<u32>,
+}
+
+fn int(data: &Compound, key: &str) -> Option<u32> {
+    match data.get(&key.into())? {
+        Tag::Int(n) => u32::try_from(*n).ok(),
+        Tag::Long(n) => u32::try_from(*n).ok(),
+        _ => None,
+    }
+}
+
+/// The state that a stack's components keep.
+pub fn read(components: Option<&Compound>) -> Held {
+    let Some(Tag::Compound(custom)) = components.and_then(|all| all.get(&CUSTOM_DATA.into())) else {
+        return Held::default();
+    };
+    let Some(Tag::Compound(ours)) = custom.get(&KEY.into()) else {
+        return Held::default();
+    };
+    Held {
+        charge: int(ours, CHARGE).unwrap_or(0),
+        bound: int(ours, BOUND),
+        home: int(ours, HOME),
+    }
+}
+
+/// The components to apply to a stack with `components` so that it keeps `held`, shows `look` (none: the unbound or
+/// wither model) and has the lore `lore`. Other keys of `minecraft:custom_data` stay.
+pub fn patch(components: Option<&Compound>, held: Held, look: Option<&str>, lore: Vec<Tag>) -> Compound {
+    let mut custom = match components.and_then(|all| all.get(&CUSTOM_DATA.into())) {
+        Some(Tag::Compound(custom)) => custom.clone(),
+        _ => Compound::new(),
+    };
+    let mut ours = Compound::new();
+    ours.insert(CHARGE.into(), Tag::Int(held.charge.min(i32::MAX as u32) as i32));
+    for (key, id) in [(BOUND, held.bound), (HOME, held.home)] {
+        if let Some(id) = id {
+            ours.insert(key.into(), Tag::Int(id as i32));
+        }
+    }
+    custom.insert(KEY.into(), Tag::Compound(ours));
+    let mut out = Compound::new();
+    out.insert(CUSTOM_DATA.into(), Tag::Compound(custom));
+    match look {
+        Some(look) => {
+            let mut model = Compound::new();
+            model.insert("strings".into(), Tag::List(vec![Tag::String(look.into())]));
+            out.insert(MODEL.into(), Tag::Compound(model));
+        }
+        None => {
+            out.insert(format!("!{MODEL}").as_str().into(), Tag::Compound(Compound::new()));
+        }
+    }
+    out.insert(LORE.into(), Tag::List(lore));
+    out
+}
+
+/// Whether `components` already keep what `patch` would write: then the stack is not written again.
+pub fn same(components: Option<&Compound>, patch: &Compound) -> bool {
+    patch.iter().all(|(key, value)| {
+        let key = key.to_string_lossy();
+        match key.strip_prefix('!') {
+            Some(gone) => components.is_none_or(|all| all.get(&gone.into()).is_none()),
+            None => components.and_then(|all| all.get(&key.as_str().into())) == Some(value),
+        }
+    })
+}

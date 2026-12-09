@@ -1,5 +1,6 @@
 """The text that players see, in en_us, ru_ru and uk_ua."""
 import places
+import pocket_lang
 
 LANGS = ["en_us", "ru_ru", "uk_ua"]
 M = "craftorio_idols"
@@ -79,6 +80,8 @@ TEXT = {
         "%1$s зруйнував ідола і поплатився за це, борючись із %2$s"),
     # the names of places
     **places.TEXT,
+    # the totems
+    **pocket_lang.TEXT,
 }
 
 # The texts of CUI's core, built into this mod (craftorio_ui::lang::core() of ../horizon-ui; a Rust test keeps them the
