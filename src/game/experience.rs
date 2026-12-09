@@ -23,7 +23,7 @@ const VOLUME: f32 = 0.3;
 const CHANGED: &str = "craftorio_idols.menu.pour_changed";
 
 /// The player's level and bar.
-fn player_of(host: &dyn ServerHost, player: PlayerRef) -> Player {
+pub fn player_of(host: &dyn ServerHost, player: PlayerRef) -> Player {
     let experience = player.experience(host);
     experience.map_or(Player::default(), |experience| Player {
         level: experience.level.max(0) as u32,
@@ -57,7 +57,7 @@ pub fn page(host: &dyn ServerHost, player: PlayerRef, placed: &Placed, page: Pag
 }
 
 /// Gives the player a level and the points in its bar.
-fn set(host: &mut dyn ServerHost, player: PlayerRef, level: u32, bar: u32) -> bool {
+pub fn set_experience(host: &mut dyn ServerHost, player: PlayerRef, level: u32, bar: u32) -> bool {
     let level = i32::try_from(level).unwrap_or(i32::MAX);
     player.set_experience_levels(host, level) && player.set_experience_points(host, bar as i32)
 }
@@ -164,11 +164,11 @@ fn confirm(host: &mut dyn ServerHost, uuid: u128, session: &Session) {
     let Some((after, bar)) = points::take(now.level, now.progress, pour.points) else {
         return;
     };
-    if !set(host, player, after, bar) {
+    if !set_experience(host, player, after, bar) {
         return;
     }
     if !add(host, &placed, pour.energy) {
-        set(host, player, now.level, points::in_bar(now.level, now.progress));
+        set_experience(host, player, now.level, points::in_bar(now.level, now.progress));
         return;
     }
     ui::open(uuid, session.level, session.pos, Page::List);

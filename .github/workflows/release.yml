@@ -62,6 +62,10 @@ jobs:
           key: wasm-${{ runner.os }}-${{ hashFiles('*/HORIZON*_COMMIT') }}-${{ hashFiles('*/Cargo.lock') }}
           restore-keys: wasm-${{ runner.os }}-${{ hashFiles('*/HORIZON*_COMMIT') }}-
 
+      - name: Python tools
+        # tools/idols.py --check reads the art with Pillow
+        run: python3 -m pip install --user pillow
+
       - name: Checks
         run: make check
 

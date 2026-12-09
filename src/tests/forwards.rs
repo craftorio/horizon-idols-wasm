@@ -9,7 +9,7 @@ fn every_cui_hook_is_forwarded() {
         missing.is_empty(),
         "src/lib.rs does not forward the CUI hooks {missing:?}"
     );
-    assert_eq!(craftorio_ui::hooks::forwards(&ids).len(), 14);
+    assert_eq!(craftorio_ui::hooks::forwards(&ids).len(), 16);
 }
 
 /// CUI's own texts are in this mod's lang files (`tools/lang.py`), the same as in the core.

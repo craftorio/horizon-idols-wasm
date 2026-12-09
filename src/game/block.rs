@@ -55,8 +55,12 @@ pub fn click(host: &mut dyn ServerHost, click: &BlockClick<'_>, hand: bool) -> O
     Some(InteractionResult::Success)
 }
 
-/// A right-click with an item: emeralds go in, any other item acts as an empty hand.
+/// A right-click with an item: emeralds go in, a straw totem asks to bind (`idols-totems`), any other item acts as an
+/// empty hand.
 pub fn use_item(host: &mut dyn ServerHost, at: &BlockClick<'_>) -> Option<InteractionResult> {
+    if let Some(result) = super::pocket::bind::click(host, at) {
+        return Some(result);
+    }
     if !at.stack.is_some_and(is_emerald) {
         return Some(InteractionResult::TryWithEmptyHand);
     }
