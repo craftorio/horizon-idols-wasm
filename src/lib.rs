@@ -3,6 +3,9 @@
 //!
 //! Without the game, and tested in `tests`: `style`, `charge`, `fuel`, `points`, `experience`, `config`, `cost`, `name`,
 //! `registry`, `list`, `taker`, `land`, `arrive`, `menu`. `game` is the hooks' way to them; the hooks here only call it.
+//!
+//! A WebAssembly mod: CUI's core is built in (`../horizon-ui`), with ids in this mod's namespace. Each hook of
+//! `craftorio_ui::hooks::forwards` is called here first, then this mod's own code (`tests/forwards.rs` checks it).
 
 pub mod arrive;
 pub mod card;
@@ -36,6 +39,9 @@ pub mod tint;
 pub mod wild;
 pub mod world;
 
+// Not `use craftorio_ui::hooks`: on a native target it also brings CUI's native `hooks()`, which collides with the one
+// that `#[horizon_mod]` writes here.
+use craftorio_ui as cui;
 use mod_api::{
     BakeModelLoaderEvent, BlockBreakProgressUpdateEvent, BlockDropsEvent, BreakBlockEvent,
     BuildCreativeModeTabContentsEvent, ClientHost, ClientInformationUpdatedEvent, ClientPlayerLoggingOutEvent, Config,
@@ -46,8 +52,18 @@ use mod_api::{
     RegistrationContext, RightClickBlockEvent, RunModCommandEvent, ScreenRenderBackgroundEvent, ServerHost,
     ServerStartedEvent, ServerStoppedEvent, ServerTickEvent, ServerTickPhase, UseItemOnBlockEvent,
 };
+use mod_api::{
+    ClientTickPostEvent, ScreenCharTypedPreEvent, ScreenKeyPressedPreEvent, ScreenMouseButtonPressedPreEvent,
+    ScreenMouseButtonReleasedPreEvent, ScreenMouseDraggedPreEvent, ScreenMouseScrolledPreEvent,
+    ScreenRenderForegroundEvent, ScreenRenderPostEvent, ScreenRoomEvent,
+};
 
 pub const NAMESPACE: &str = "craftorio_idols";
+
+/// The ids of the CUI core in this mod: `craftorio_idols:cui_s2c`, `craftorio_idols:cui_c2s`; no command, no HUD.
+pub fn cui_ids() -> cui::Ids {
+    cui::Ids::of(NAMESPACE)
+}
 
 #[derive(Default)]
 pub struct Mod;
@@ -55,6 +71,7 @@ pub struct Mod;
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
     fn register(&self, registrar: &mut dyn Registrar, _context: &RegistrationContext) {
+        cui::hooks::register(registrar, cui_ids());
         game::register(registrar);
     }
 
@@ -138,6 +155,7 @@ impl Hooks for Mod {
     }
 
     fn menu_closed(&self, host: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
+        cui::hooks::menu_closed(host, event);
         game::ui::closed(host, event.uuid, Some(event.window));
     }
 
@@ -188,6 +206,7 @@ impl Hooks for Mod {
     }
 
     fn player_logged_out(&self, _host: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
+        cui::hooks::player_logged_out(event);
         game::state::with(|state| {
             state.langs.remove(&event.player);
             state.digs.remove(&event.player);
@@ -201,6 +220,7 @@ impl Hooks for Mod {
     }
 
     fn client_player_logging_out(&self, _host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingOutEvent) {
+        cui::hooks::client_player_logging_out();
         game::glow::forget();
         game::mode::forget();
     }
@@ -210,5 +230,54 @@ impl Hooks for Mod {
             game::wither::tick(host);
             game::state::save(host);
         }
+    }
+
+    // The rest of CUI's hooks: only the core uses them.
+    fn client_tick_post(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
+        cui::hooks::client_tick_post(host);
+    }
+
+    fn screen_render_post(&self, host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
+        cui::hooks::screen_render_post(host, event);
+    }
+
+    fn screen_render_foreground(&self, host: &dyn ClientHost, event: &mut ScreenRenderForegroundEvent<'_>) {
+        cui::hooks::screen_render_foreground(host, event);
+    }
+
+    fn screen_room(&self, _host: &dyn ClientHost, event: &mut ScreenRoomEvent<'_>) {
+        cui::hooks::screen_room(event);
+    }
+
+    fn screen_mouse_button_pressed_pre(
+        &self,
+        host: &dyn ClientHost,
+        e: &mut ScreenMouseButtonPressedPreEvent<'_>,
+    ) -> Flow {
+        cui::hooks::screen_mouse_button_pressed_pre(host, e)
+    }
+
+    fn screen_mouse_button_released_pre(
+        &self,
+        host: &dyn ClientHost,
+        e: &mut ScreenMouseButtonReleasedPreEvent<'_>,
+    ) -> Flow {
+        cui::hooks::screen_mouse_button_released_pre(host, e)
+    }
+
+    fn screen_mouse_dragged_pre(&self, host: &dyn ClientHost, e: &mut ScreenMouseDraggedPreEvent<'_>) -> Flow {
+        cui::hooks::screen_mouse_dragged_pre(host, e)
+    }
+
+    fn screen_mouse_scrolled_pre(&self, host: &dyn ClientHost, e: &mut ScreenMouseScrolledPreEvent<'_>) -> Flow {
+        cui::hooks::screen_mouse_scrolled_pre(host, e)
+    }
+
+    fn screen_key_pressed_pre(&self, host: &dyn ClientHost, e: &mut ScreenKeyPressedPreEvent<'_>) -> Flow {
+        cui::hooks::screen_key_pressed_pre(host, e)
+    }
+
+    fn screen_char_typed_pre(&self, host: &dyn ClientHost, e: &mut ScreenCharTypedPreEvent<'_>) -> Flow {
+        cui::hooks::screen_char_typed_pre(host, e)
     }
 }
