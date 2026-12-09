@@ -1,7 +1,7 @@
 """The totems (the OpenSpec change idols-totems): a doll of two sticks with a head on top, held in the hand.
 
 The straw totem shows the head of the idol it is bound to: the head's own boxes and textures from that idol's item model,
-moved down onto the cross, so a new look brings its totem with no new art. Unbound, it has a tuft of wheat. The wither
+moved down onto the cross, so a new look brings its totem with no new art. Unbound, it has a plain block of wood, a head not yet carved. The wither
 totem has a black skull: the bone skeleton idol's skull, in dark tones (the owner, 2026-12-09). "pocket" in the names:
 the art files call the idols themselves "totems".
 """
@@ -21,26 +21,30 @@ TOP = 10
 ARM_Y = (6, 7.5)
 HEAD = 5.0
 SHRINK = 0.7
-# the unbound tuft's spread across
-TUFT_WIDE = 4.0
+# the unbound totem's block: as wide as a head made smaller (HEAD)
+BLOCK = 5.0
 
 
 def sticks(arm):
     """The stick and an arm `arm` px long, across the middle."""
     return [{"name": "stick", "from": [7, 0, 7], "to": [9, TOP, 9]},
             {"name": "arm", "from": [8 - arm / 2, ARM_Y[0], 7.25], "to": [8 + arm / 2, ARM_Y[1], 8.75]}]
-# Where a look's own material is on its body texture: the top of its base, 10 x 10 px (`uv` in 16ths).
-MATERIAL = "base"
+# Where a look's own material is on its body texture: the top of the band under the neck, 6 x 6 px (`uv` in 16ths).
+# The base would be wrong: a creeper idol stands on grey stone, its body is green (the owner, 2026-12-09).
+MATERIAL = "band_high"
 # vanilla's torch: (rotation x, y, z) in each view, with the doll turned by TURN first (see display())
 TURN = [0, 0, 0]
 # in the hands the whole doll is as tall as this (a torch is 10 px)
 GRIP_HEIGHT = 11.0
-FIRST = [0, -90, 25]
-THIRD = [0, 0, 0]
+# first person: turned as the idol item is, so the face looks at the player (idols.FACE_TO_PLAYER; the engine mirrors
+# the left hand). Third person: the doll lies along the hand's forward, and its face turns inward, to the body's middle
+# (the owner, 2026-12-09); 90 turns it to the player's left in the right hand.
+FIRST = [0, 145, 0]
+THIRD = [0, 90, 0]
+# in a slot the doll is at most this tall, in the middle, with a margin at the top
+GUI_HEIGHT = 13.0
 # The stick's tones, darkest first: our own, near vanilla's stick.
 STICK = [(0x4A, 0x35, 0x12), (0x68, 0x4E, 0x1E), (0x89, 0x67, 0x27), (0x9C, 0x7A, 0x36)]
-# The wheat's tones, darkest first.
-WHEAT = [(0x8A, 0x6F, 0x2A), (0xB4, 0x97, 0x4A), (0xD5, 0xB8, 0x6B), (0xE6, 0xCF, 0x8A)]
 # The wither skull's tones, darkest first: a soft charcoal with the grain of the bone skull, never pure black.
 DARK = [(0x14, 0x14, 0x16), (0x1F, 0x1F, 0x22), (0x2C, 0x2C, 0x30), (0x3A, 0x3A, 0x3F), (0x48, 0x48, 0x4E)]
 WITHER_FROM = "skeleton_bone"
@@ -109,29 +113,26 @@ def cross_picture():
     return image
 
 
-def tuft():
-    """The unbound totem: two crossed planes of wheat stalks over the stick, and a band that ties them on."""
-    planes = []
-    for n, angle in enumerate((45, -45)):
-        planes.append({"name": f"tuft_{n}", "from": [5.5, TOP - 0.5, 8], "to": [10.5, TOP + 5, 8],
-                       "rotation": {"angle": angle, "axis": "y", "origin": [8, TOP, 8]},
-                       "faces": {"north": {"uv": [0, 0, 8, 8], "texture": "#tuft"},
-                                 "south": {"uv": [8, 0, 0, 8], "texture": "#tuft"}}})
-    band = box({"name": "band", "from": [6.75, TOP - 1.5, 6.75], "to": [9.25, TOP, 9.25]}, "#tuft",
-               {face: [8, 8, 11, 10] for face in ("north", "south", "east", "west", "up", "down")})
-    return planes + [band]
+def block():
+    """The unbound totem: a plain block of wood on the stick, as big as a head; the head is not carved yet."""
+    low, high = 8 - BLOCK / 2, 8 + BLOCK / 2
+    side = [0, 0, BLOCK, BLOCK]
+    end = [8, 0, 8 + BLOCK, BLOCK]
+    return [box({"name": "block", "from": [low, TOP, low], "to": [high, TOP + BLOCK, high]}, "#block",
+                {"north": side, "south": side, "east": side, "west": side, "up": end, "down": end})]
 
 
-def tuft_picture():
-    """8 stalks that fan out from the band, each with an ear at its top; the band's own tones below them."""
+def block_picture():
+    """The block: on the left its sides with a grain along the height, on the right its ends with rings; our own
+    pixels in the stick's tones."""
+    rnd = random.Random(11)
     image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for n, top in enumerate((3, 1, 0, 2, 0, 1, 3, 2)):
-        for y in range(top, 8):
-            tone = 3 if y < top + 3 else (2 if (y + n) % 3 else 1)
-            image.putpixel((n, y), WHEAT[tone] + (255,))
-    for x in range(8, 11):
-        for y in range(8, 10):
-            image.putpixel((x, y), WHEAT[(x + y) % 2] + (255,))
+    for x in range(5):
+        for y in range(5):
+            tone = min(3, max(0, 1 + (x % 2) + rnd.choice((-1, 0, 0, 0, 1))))
+            image.putpixel((x, y), STICK[tone] + (255,))
+            ring = max(abs(x - 2), abs(y - 2))
+            image.putpixel((8 + x, y), STICK[(2, 3, 1)[ring]] + (255,))
     return image
 
 
@@ -174,11 +175,11 @@ def head(model):
     return moved, used
 
 
-def gripped(rotation, translation, scale, height):
+def gripped(rotation, translation, scale, height, grip=GRIP_HEIGHT):
     """A hand's transform of the torch for a doll `height` px tall: made smaller to GRIP_HEIGHT, as tall as a torch, and
     moved so that the foot of the stick stays where the torch's foot is. Vanilla turns X, then Y, then Z, about the
     model's middle, after the translation."""
-    size = min(1.0, GRIP_HEIGHT / height)
+    size = min(1.0, grip / height)
     a, b, c = (math.radians(v) for v in rotation)
     rx = [[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]
     ry = [[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]]
@@ -194,14 +195,19 @@ def gripped(rotation, translation, scale, height):
 
 
 def display(height):
-    """Vanilla's torch (`item/generated`): the same place, angle and size in both hands, on the ground and in a frame;
-    in the hands the doll is made as tall as the torch (`gripped`)."""
+    """Vanilla's torch (`item/generated`): its place and size in both hands, on the ground and in a frame. In first
+    person the doll is turned as the idol item, with its face to the player, and made as tall as the torch
+    (`gripped`); in a slot it is at most GUI_HEIGHT tall, in the middle."""
     first = gripped(FIRST, [1.13, 3.2, 1.13], 0.68, height)
-    third = gripped(THIRD, [0, 3, 1], 0.55, height)
+    # third person: the whole doll at the torch's size, so that it reads above the fist
+    third = gripped(THIRD, [0, 3, 1], 0.55, height, height)
+    size = min(1.0, GUI_HEIGHT / height)
     return {
-        "gui": {"rotation": [15, 200, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
+        "gui": {"rotation": [15, 200, 0], "translation": [0, round(-(height / 2 - 8) * size, 4), 0],
+                "scale": [round(size, 4)] * 3},
         "ground": {"rotation": TURN, "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
-        "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
+        # a frame shows the face, as it shows an idol's (the torch's 180 is for a flat picture)
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
         "head": {"rotation": [0, 180, 0], "translation": [0, 13, 7], "scale": [1, 1, 1]},
         "thirdperson_righthand": third,
         "thirdperson_lefthand": third,
@@ -220,7 +226,7 @@ def model(elements, textures, uv=None):
     head is wide."""
     textures = {"cross": f"{TEX}/cross", "particle": f"{TEX}/cross", **textures}
     if uv is None:
-        parts = cross(TUFT_WIDE)
+        parts = cross(BLOCK)
     else:
         parts = material_cross(uv, round(head_wide(elements), 4))
         textures["particle"] = textures["body"]
@@ -325,7 +331,7 @@ def declarations():
 
 def files(made, made_pictures):
     """{path: JSON} and {path: image} of the totems, from the idols' own files that idols.py made."""
-    out, pictures = declarations(), {f"{PICTURES}/cross.png": cross_picture(), f"{PICTURES}/tuft.png": tuft_picture()}
+    out, pictures = declarations(), {f"{PICTURES}/cross.png": cross_picture(), f"{PICTURES}/block.png": block_picture()}
     for name, (light, dark) in HOUSES.items():
         pictures[f"assets/{M}/textures/gui/sprites/{name}.png"] = house(light, dark)
     found = looks(made)
@@ -333,7 +339,7 @@ def files(made, made_pictures):
         elements, used = head(idol)
         keys = {key: idol["textures"][key] for key in sorted(used | {"body"})}
         out[f"{MODELS}/pocket/{name}.json"] = model(elements, keys, material(idol))
-    out[f"{MODELS}/pocket/unbound.json"] = model(tuft(), {"tuft": f"{TEX}/tuft"})
+    out[f"{MODELS}/pocket/unbound.json"] = model(block(), {"block": f"{TEX}/block"})
     skull, _ = head(found[WITHER_FROM])
     dark = {key: f"{TEX}/wither_{key}" for key in ("body", "head", "eye")}
     out[f"{MODELS}/pocket/wither.json"] = model(skull, dark, material(found[WITHER_FROM]))

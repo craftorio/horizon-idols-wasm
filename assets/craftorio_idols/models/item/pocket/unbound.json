@@ -2,7 +2,7 @@
   "textures": {
     "cross": "craftorio_idols:item/pocket/cross",
     "particle": "craftorio_idols:item/pocket/cross",
-    "tuft": "craftorio_idols:item/pocket/tuft"
+    "block": "craftorio_idols:item/pocket/block"
   },
   "elements": [
     {
@@ -77,12 +77,12 @@
     {
       "name": "arm",
       "from": [
-        6.0,
+        5.5,
         6,
         7.25
       ],
       "to": [
-        10.0,
+        10.5,
         7.5,
         8.75
       ],
@@ -92,7 +92,7 @@
             0,
             0,
             1.5,
-            4.0
+            5.0
           ],
           "texture": "#cross",
           "rotation": 90
@@ -102,7 +102,7 @@
             2,
             0,
             3.5,
-            4.0
+            5.0
           ],
           "texture": "#cross",
           "rotation": 90
@@ -112,7 +112,7 @@
             4,
             0,
             5.5,
-            4.0
+            5.0
           ],
           "texture": "#cross",
           "rotation": 90
@@ -122,7 +122,7 @@
             6,
             0,
             7.5,
-            4.0
+            5.0
           ],
           "texture": "#cross",
           "rotation": 90
@@ -148,155 +148,71 @@
       }
     },
     {
-      "name": "tuft_0",
+      "name": "block",
       "from": [
         5.5,
-        9.5,
-        8
-      ],
-      "to": [
-        10.5,
-        15,
-        8
-      ],
-      "rotation": {
-        "angle": 45,
-        "axis": "y",
-        "origin": [
-          8,
-          10,
-          8
-        ]
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            8,
-            8
-          ],
-          "texture": "#tuft"
-        },
-        "south": {
-          "uv": [
-            8,
-            0,
-            0,
-            8
-          ],
-          "texture": "#tuft"
-        }
-      }
-    },
-    {
-      "name": "tuft_1",
-      "from": [
-        5.5,
-        9.5,
-        8
-      ],
-      "to": [
-        10.5,
-        15,
-        8
-      ],
-      "rotation": {
-        "angle": -45,
-        "axis": "y",
-        "origin": [
-          8,
-          10,
-          8
-        ]
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            8,
-            8
-          ],
-          "texture": "#tuft"
-        },
-        "south": {
-          "uv": [
-            8,
-            0,
-            0,
-            8
-          ],
-          "texture": "#tuft"
-        }
-      }
-    },
-    {
-      "name": "band",
-      "from": [
-        6.75,
-        8.5,
-        6.75
-      ],
-      "to": [
-        9.25,
         10,
-        9.25
+        5.5
+      ],
+      "to": [
+        10.5,
+        15.0,
+        10.5
       ],
       "faces": {
         "north": {
           "uv": [
-            8,
-            8,
-            11,
-            10
+            0,
+            0,
+            5.0,
+            5.0
           ],
-          "texture": "#tuft"
+          "texture": "#block"
         },
         "south": {
           "uv": [
-            8,
-            8,
-            11,
-            10
+            0,
+            0,
+            5.0,
+            5.0
           ],
-          "texture": "#tuft"
+          "texture": "#block"
         },
         "east": {
           "uv": [
-            8,
-            8,
-            11,
-            10
+            0,
+            0,
+            5.0,
+            5.0
           ],
-          "texture": "#tuft"
+          "texture": "#block"
         },
         "west": {
           "uv": [
-            8,
-            8,
-            11,
-            10
+            0,
+            0,
+            5.0,
+            5.0
           ],
-          "texture": "#tuft"
+          "texture": "#block"
         },
         "up": {
           "uv": [
             8,
-            8,
-            11,
-            10
+            0,
+            13.0,
+            5.0
           ],
-          "texture": "#tuft"
+          "texture": "#block"
         },
         "down": {
           "uv": [
             8,
-            8,
-            11,
-            10
+            0,
+            13.0,
+            5.0
           ],
-          "texture": "#tuft"
+          "texture": "#block"
         }
       }
     }
@@ -310,13 +226,13 @@
       ],
       "translation": [
         0,
-        0,
+        0.4333,
         0
       ],
       "scale": [
-        1,
-        1,
-        1
+        0.8667,
+        0.8667,
+        0.8667
       ]
     },
     "ground": {
@@ -339,7 +255,7 @@
     "fixed": {
       "rotation": [
         0,
-        180,
+        0,
         0
       ],
       "translation": [
@@ -373,47 +289,47 @@
     "thirdperson_righthand": {
       "rotation": [
         0,
-        0,
+        90,
         0
       ],
       "translation": [
         0.0,
-        1.8267,
+        3.0,
         1.0
       ],
       "scale": [
-        0.4033,
-        0.4033,
-        0.4033
+        0.55,
+        0.55,
+        0.55
       ]
     },
     "thirdperson_lefthand": {
       "rotation": [
         0,
-        0,
+        90,
         0
       ],
       "translation": [
         0.0,
-        1.8267,
+        3.0,
         1.0
       ],
       "scale": [
-        0.4033,
-        0.4033,
-        0.4033
+        0.55,
+        0.55,
+        0.55
       ]
     },
     "firstperson_righthand": {
       "rotation": [
         0,
-        -90,
-        25
+        145,
+        0
       ],
       "translation": [
         1.13,
-        1.8852,
-        1.7431
+        1.7493,
+        1.13
       ],
       "scale": [
         0.4987,
@@ -424,13 +340,13 @@
     "firstperson_lefthand": {
       "rotation": [
         0,
-        -90,
-        25
+        145,
+        0
       ],
       "translation": [
         1.13,
-        1.8852,
-        1.7431
+        1.7493,
+        1.13
       ],
       "scale": [
         0.4987,

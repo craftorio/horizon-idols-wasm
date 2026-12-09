@@ -300,3 +300,21 @@ fn a_channel_shivers_harder_toward_its_end_and_then_stills() {
     };
     assert!(model.get(&"floats".into()).is_none());
 }
+
+#[test]
+fn a_charged_totem_glints_and_an_empty_one_does_not() {
+    let charged = Held {
+        charge: 1,
+        ..Held::default()
+    };
+    let lit = data::patch(None, charged, None, 0, Vec::new());
+    assert_eq!(lit.get(&data::GLINT.into()), Some(&Tag::Byte(1)));
+    let empty = data::patch(Some(&lit), Held::default(), None, 0, Vec::new());
+    assert!(!empty.contains_key(&data::GLINT.into()));
+    assert!(empty.contains_key(&format!("!{}", data::GLINT).as_str().into()));
+    // an old charged stack without the glint is written again
+    let mut old = lit.clone();
+    old.remove(&data::GLINT.into());
+    assert!(!data::same(Some(&old), &lit));
+    assert!(data::same(Some(&lit), &lit));
+}

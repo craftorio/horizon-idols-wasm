@@ -80,6 +80,12 @@ TOP = "idol_top"
 TURN = {"north": 0, "east": 90, "south": 180, "west": 270}
 
 
+# The turn about y in first person that points a head's face (its north side) at the camera: an item in the right hand
+# is right of and below the eye, so the face turns back and a little inward. The engine mirrors the left hand
+# (rotation y and z, translation x), so the same number serves both hands. 225 and 45 (before 0.3.1) turned the face
+# aside in the right hand and away in the left.
+FACE_TO_PLAYER = 145
+
 def art(rel):
     with open(os.path.join(ART, rel)) as f:
         return json.load(f)
@@ -186,9 +192,9 @@ def item_model(idol, elements, places, sides, textures, found):
         "ground": {"rotation": [0, 0, 0], "translation": [0, 1, 0], "scale": [0.25, 0.25, 0.25]},
         "fixed": {"rotation": [0, 0, 0], "translation": [0, down, 0], "scale": [scale, scale, scale]},
         "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 1, 0], "scale": [0.3, 0.3, 0.3]},
-        # in first person the face looks at the player (the owner, 2026-12-06)
-        "firstperson_righthand": {"rotation": [0, 225, 0], "translation": [0, -3, 0], "scale": [0.4, 0.4, 0.4]},
-        "firstperson_lefthand": {"rotation": [0, 45, 0], "translation": [0, -3, 0], "scale": [0.4, 0.4, 0.4]},
+        # in first person the face looks at the player (the owner, 2026-12-06 and 2026-12-09): FACE_TO_PLAYER
+        "firstperson_righthand": {"rotation": [0, FACE_TO_PLAYER, 0], "translation": [0, -3, 0], "scale": [0.4] * 3},
+        "firstperson_lefthand": {"rotation": [0, FACE_TO_PLAYER, 0], "translation": [0, -3, 0], "scale": [0.4] * 3},
     }
     return item
 

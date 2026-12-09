@@ -215,17 +215,18 @@ stay. A swap costs 3 experience levels (a setting). Who may take the fuel out of
 
 Two items take you to an idol from anywhere, with no idol under your feet. Each one carries its own charge.
 
-- **The Straw Totem** is a cross of sticks with a tuft of wheat: wheat on top, sticks and an ender pearl below. Hold it
-  and right-click an idol: a screen asks whether to bind the totem to it. A bound totem wears the head of its idol on a cross of
-  the idol's material. It leads to that one idol only. In the hand a totem is as big as a torch.
+- **The Straw Totem** is a cross of sticks with a plain block of wood on top, a head not yet carved. Craft it with
+  wheat on top, sticks and an ender pearl below. Hold it and right-click an idol: a screen asks whether to bind the
+  totem to it. A bound totem wears the head of its idol on a cross of the idol's material. It leads to that one idol
+  only. In the hand a totem is as big as a torch.
 - **The Wither Totem** is a straw totem crafted with a nether star. It wears our own black skull and starts empty. Its
   menu is the list of the idols you know, with a house beside each row: press a house to make that idol the totem's
   home, press it again to clear it. It jumps to any idol of the list, and into other dimensions too.
 - **Charge** a totem in its menu: right-click in the air. The emerald button takes emeralds from your inventory (or, on
-  experience servers, levels). The charge never comes out again.
-- **Go**: press "Go home" in the menu, or hold the right button for four seconds. The view narrows, a bar fills and the totem shivers;
-  a step, a hit or letting go cancels the jump, and a cancel costs nothing. The price is the idols' price from where you
-  stand; the Wither Totem pays three times as much. After a jump the totem rests for 30 seconds.
+  experience servers, levels). The charge never comes out again. A charged totem glints.
+- **Go**: press "Go home" in the menu, or hold the right button for four seconds. The view narrows, a bar fills and
+  the totem shivers; a step, a hit or letting go cancels the jump, and a cancel costs nothing. The price is the idols'
+  price from where you stand; the Wither Totem pays three times as much. After a jump the totem rests for 30 seconds.
 - **Give it away**: a totem takes anyone who holds it to its idol or home, even one he never learned. Arriving teaches
   it to him.
 - **A broken idol**: when the bound idol is broken, the straw totem is unbound and keeps its charge.

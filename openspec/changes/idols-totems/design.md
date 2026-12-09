@@ -35,6 +35,9 @@ in:
 - The tooltip: `minecraft:lore` lines, written by the server with each change of the stack: the bound idol's name (or
   "Not bound"), and the charge ("Charge: 2.5 emeralds" or "... experience", `W/src/charging.rs:120`). Lore needs no
   client hook, and it is translated on each client (`Text::translate`).
+- The glint (0.3.1, the owner): a charged totem has `minecraft:enchantment_glint_override` true, an empty one has
+  none. `data::patch` writes it with every write of the stack (charging, a paid jump); the inventory tick writes it
+  on an old stack. A crafted totem is empty and has no glint.
 - The idol's name in the lore follows a rename: the check of D3 writes it anew.
 
 ## D2. The recipes and the models
@@ -54,7 +57,8 @@ in:
     from the neck up (`W/assets/craftorio_idols/models/item/<look>_idol.json`: `neck`, `face` and the head's own boxes),
     moved down onto the cross, with the idol's own head texture (`block/<look>_idol/head`). A new row of
     `looks.json` brings its totem model with no new art.
-  - `models/item/pocket/unbound.json`: the cross with a tuft of wheat (our own 16 x 16 texture, in wheat's tones).
+  - `models/item/pocket/unbound.json`: the cross with a plain block of wood, 5 px, as big as a head (our own
+    texture `block.png`, in the stick's tones; 0.3.1, the owner: it was a tuft of wheat).
   - `items/wither_totem.json` and `models/item/pocket/wither.json`: the cross with our own wither head (answer 12):
     a black skull of 8 x 8 x 8 pixels like a wither skeleton's, made as the idol heads are (`W/art-source/models/heads/`,
     the same scale and texture style: whole pixels, a face of vanilla's 8 x 8 layout, the grain of its material), with
@@ -242,14 +246,19 @@ Nothing went into `craftorio-launcher/docs/horizon-fork.md`: no Horizon change w
 
 ## 0.3.1: torch size, the look's material, the shiver (the owner, 2026-12-09)
 
-- The cross is as tall as vanilla's torch (10 px) and is held with the torch's display transforms
-  (`item/generated`): first person `[0, -90, 25]`, `[1.13, 3.2, 1.13]`, 0.68; third person `[0, 3, 1]`, 0.55; the
-  ground 0.5; a frame as the torch. The head is the idol's head made smaller by `min(0.7, 5 / its width)`; the arm is
-  as long as the head is wide (the wooden cross: 4 px). In the hands the whole doll (stick and head) is made 11 px
-  tall, with its foot where the torch's foot is (`tools/pocket.py`, `gripped`).
-- The cross of a bound straw totem is of its look's material: strips of the 10 x 10 px patch on the top of the idol's
-  base (the `up` face of `base`), in the body texture. The wither totem's cross is of its dark body texture; the
-  unbound one stays wood.
+- The cross is as tall as vanilla's torch (10 px) and is held with the torch's display transforms (`item/generated`):
+  first person at `[1.13, 3.2, 1.13]`, 0.68; third person `[0, 3, 1]`, 0.55; the ground 0.5; a frame as the torch. In
+  first person the doll and the idol item are turned by y 145 in both hands (the engine mirrors the left hand), so the
+  head's face looks at the player; the idol item's 225 and 45 turned it aside and away (`tools/idols.py`,
+  `FACE_TO_PLAYER`). In third person the whole doll is at the torch's 0.55, so it shows above the fist, and turned by y
+  90: its face looks inward, to the body's middle. In a slot it is at most 13 px tall and in the middle, with a margin
+  at the top. The head is the idol's head made smaller by `min(0.7, 5 / its width)`; the arm is as long as the head is
+  wide (the unbound block: 5 px). In the hands the whole doll (stick and head) is made 11 px tall in first person, with
+  its foot where the torch's foot is (`tools/pocket.py`, `gripped`).
+- The cross of a bound straw totem is of its look's body material: strips of the 6 x 6 px patch on the top of the idol's
+  band under the neck (the `up` face of `band_high`), in the body texture. Not the base: a creeper idol stands on grey
+  stone, and its body is green. Every look has that patch, and it is opaque (checked for all 48). The wither totem's
+  cross is of its dark body texture; the unbound one stays wood.
 - The shiver during a cast, with no Horizon change. The server writes a level into the held totem's
   `custom_model_data` floats while the channel runs: 1 at the start, 2 after a third, 3 after two thirds
   (`cast::shiver`), and takes it away when the channel ends in any way (`cast::clear`, `stack::still_slot`). Horizon

@@ -25,8 +25,9 @@ three times the price, for the late game.
 ### Requirement: The look of a totem
 
 A totem SHALL be a cross of sticks with a head on top. A bound straw totem SHALL show the head of its idol's look, for
-every look of the idols, without art of its own. An unbound straw totem SHALL show a tuft of wheat in place of a
-head. A wither totem SHALL always show our own black wither skull, drawn as the idol heads are.
+every look of the idols, without art of its own, on a cross of that look's body material. An unbound straw totem SHALL
+show a plain block of wood, as big as a head and with no face, on a wooden cross: a head not yet carved. A wither totem
+SHALL always show our own black wither skull, drawn as the idol heads are.
 
 #### Scenario: Bound to a desert idol
 

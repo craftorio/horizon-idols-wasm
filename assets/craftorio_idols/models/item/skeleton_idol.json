@@ -1791,7 +1791,7 @@
     "firstperson_righthand": {
       "rotation": [
         0,
-        225,
+        145,
         0
       ],
       "translation": [
@@ -1808,7 +1808,7 @@
     "firstperson_lefthand": {
       "rotation": [
         0,
-        45,
+        145,
         0
       ],
       "translation": [

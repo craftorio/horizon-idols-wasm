@@ -90,7 +90,7 @@ The open questions of the first draft, answered by the owner. The design follows
 2. **A totem can be given to another player.** Whoever holds a straw totem goes to its idol, also a player who never
    learned it. The wither totem's home goes with the totem (item 14), and a held cast takes the holder there too.
 3. **Arriving teaches the idol**: it goes into the holder's list, as if he had clicked it.
-4. **An unbound straw totem** is the cross of sticks with a tuft of wheat on top, no head.
+4. **An unbound straw totem** is the cross of sticks with a plain block of wood on top: a head not yet carved.
 5. **The bound idol is broken**: the totem becomes unbound and keeps its charge. The holder reads "The idol of this
    totem is gone". Forgetting the idol from one's list does nothing.
 6. **The charge cannot be taken back out.** The menu says so before the confirm.

@@ -30,12 +30,12 @@ the same build on both sides or a fresh world, and stop with a message that name
 - [x] 2.2 The two items, their recipes, the texts in en, ru, uk (`tools/lang.py`). Check: a test finds each key in the
       three files; in game: both crafts; a totem does not stack and does not burn in a furnace.
       Done: both crafts in game. Not shown in game: the stack and the furnace (the item data say `max 1`, `!cooking_fuel`).
-- [x] 2.3 `W/tools/pocket.py` (and its tests in `tools/tests/`): the cross, the unbound tuft, a model for each look, the
-      wither totem, `items/*.json`. Check: a test that each row of `looks.json` has its case and model and that the
-      output is committed; in game: screenshots of the unbound totem, three bound looks and the wither totem in the
-      slot, in both hands, in third person and on the ground.
-      Done: the unbound, the desert and the creeper looks and the wither totem, in first and third person and on the
-      ground; the display transforms were tuned in game. Not shown: a third bound look.
+- [x] 2.3 `W/tools/pocket.py` (and its tests in `tools/tests/`): the cross, the unbound block (0.3.1; it was a tuft), a
+      model for each look, the wither totem, `items/*.json`. Check: a test that each row of `looks.json` has its case
+      and model and that the output is committed; in game: screenshots of the unbound totem, three bound looks and the
+      wither totem in the slot, in both hands, in third person and on the ground. Done: the unbound, the desert and the
+      creeper looks and the wither totem, in first and third person and on the ground; the display transforms were tuned
+      in game. Not shown: a third bound look.
 - [x] 2.4 The wither head: our own black skull in the idol heads' style (design D2, answer 12). Check: a preview
       beside two idol heads; in game a crafted wither totem is empty and has no home.
       Done: a crafted wither totem from a straw totem with 5802 charge came out with no charge and no home. Not made: a
@@ -105,3 +105,10 @@ the same build on both sides or a fresh world, and stop with a message that name
 - [x] 6.3 The shiver during a cast (design: 0.3.1). Check: `src/tests/pocket.rs`
       (`a_channel_shivers_harder_toward_its_end_and_then_stills`); in game: `torch-shiver-*` and the floats during
       and after a cast.
+- [x] 6.4 A charged totem glints (design D1). Check: `src/tests/pocket.rs`
+      (`a_charged_totem_glints_and_an_empty_one_does_not`); in game: `torch-glint-*`, a charged and an empty totem.
+- [x] 6.5 The owner's second look at 0.3.1: the cross of the body material (`band_high`, not the base: the creeper's
+      cross was grey); the unbound block of wood; the face to the player in first person for the totems and the idol
+      items (y 145 in both hands); the face inward in third person (y 90); the slot icon 13 px with a margin; a frame
+      shows the face. Check: in game `face-idol-*`, `face-totem-*` (before, after), `inward-*`, `torch2-*` (every look
+      on one wall, the hotbar), `torch-glint-*`.

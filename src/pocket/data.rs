@@ -5,6 +5,8 @@ use mod_api::{Compound, Tag};
 
 pub const CUSTOM_DATA: &str = "minecraft:custom_data";
 pub const MODEL: &str = "minecraft:custom_model_data";
+/// Vanilla's glint of an enchanted item: a charged totem shows it.
+pub const GLINT: &str = "minecraft:enchantment_glint_override";
 pub const LORE: &str = "minecraft:lore";
 const KEY: &str = crate::NAMESPACE;
 const CHARGE: &str = "charge";
@@ -47,7 +49,7 @@ pub fn read(components: Option<&Compound>) -> Held {
 
 /// The components to apply to a stack with `components` so that it keeps `held`, shows `look` (none: the unbound or
 /// wither model), shivers at `shiver` (0 is still; 1 to 3 during a channel, the item model's first float) and has
-/// the lore `lore`. Other keys of `minecraft:custom_data` stay.
+/// the lore `lore`. A charged totem glints. Other keys of `minecraft:custom_data` stay.
 pub fn patch(components: Option<&Compound>, held: Held, look: Option<&str>, shiver: u8, lore: Vec<Tag>) -> Compound {
     let mut custom = match components.and_then(|all| all.get(&CUSTOM_DATA.into())) {
         Some(Tag::Compound(custom)) => custom.clone(),
@@ -77,6 +79,11 @@ pub fn patch(components: Option<&Compound>, held: Held, look: Option<&str>, shiv
             );
         }
         out.insert(MODEL.into(), Tag::Compound(model));
+    }
+    if held.charge > 0 {
+        out.insert(GLINT.into(), Tag::Byte(1));
+    } else {
+        out.insert(format!("!{GLINT}").as_str().into(), Tag::Compound(Compound::new()));
     }
     out.insert(LORE.into(), Tag::List(lore));
     out
