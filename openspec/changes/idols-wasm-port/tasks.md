@@ -37,12 +37,14 @@ and never waits silently. Screenshots go to `../horizon-work/screenshots/<NN>-id
 
 ## 3. The repository
 
-- [ ] 3.1 Copy `horizon-idols` at one commit into this repository, as design decision 3 says. Write `HORIZON_COMMIT`
+- [x] 3.1 Copy `horizon-idols` at one commit into this repository, as design decision 3 says. Write `HORIZON_COMMIT`
       (the commit `../horizon` is on). Check: `diff -r` against the source shows only the files left out; the commit
       message names the source commit.
-- [ ] 3.2 `NOTICE.md` and `assets/craftorio_idols/notice.md`: a line "Moved from craftorio/horizon-idols at `<sha>`".
+- [x] 3.2 `NOTICE.md` and `assets/craftorio_idols/notice.md`: a line "Moved from craftorio/horizon-idols at `<sha>`".
       Check: `scripts/license-copies.sh` passes.
-- [ ] 3.3 `make hooks`; `make check` as it is (still the native manifest). Check: it passes here as in the source.
+- [x] 3.3 `make hooks`; `make check` as it is (still the native manifest). Check: it passes here as in the source.
+      Note: macOS make does not take the `PATH` of the Makefile for the commands it runs itself; run it with
+      `~/.cargo/bin` on `PATH` (the same in the source).
 
 ## 4. CUI core and the build (other repositories)
 

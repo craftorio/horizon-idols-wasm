@@ -2,6 +2,8 @@
 
 Craftorio Idols is LGPL-3.0-or-later (`LICENSE`). The code is our own.
 
+Moved from craftorio/horizon-idols at `8f98a8c89043d4bc51ed1800f68862fdc41bb029` (the native mod, 2026-12-09).
+
 ## Art
 
 The concept art, the box geometry of the body and the heads, the light colours of the biomes and the first body
