@@ -6,8 +6,9 @@ This page is written so that a person or an AI agent can follow it step by step.
 ## What you need
 
 - **Horizon**, the Minecraft Java Edition 26.3 client and server written in Rust
-  ([horizon-rust/horizon](https://github.com/horizon-rust/horizon)). The mod does not run on Fabric, NeoForge or
-  Forge.
+  ([horizon-rust/horizon](https://gitlab.com/horizon-rust/horizon)). The mod does not run on Fabric, NeoForge or
+  Forge. Each release of the mod is built for one commit of upstream Horizon `main`: the release notes name it
+  ("Built for Horizon 7fc2a3d3f2b (upstream main, 2026-12-09)"). A newer Horizon may need a new build.
 - **One file**, `craftorio_idols.hmod` (mod id `craftorio_idols`). It is a WebAssembly mod: the same file works on
   every system, nothing is compiled on your machine, and the launcher asks no trust for native code. The menu's
   library, Craftorio UI, is built into it: install no other mod. The server and every client need the same file.
@@ -39,17 +40,19 @@ A LAN guest needs the same file in his own game folder, turned on the same way.
 ## C. Building from source, for developers
 
 The build needs two more checkouts beside this one: `horizon` (the game the mod is built for) and `horizon-ui`
-(Craftorio UI, whose core is built in). craftorio-launcher's `scripts/horizon-wasm-mod.sh` makes the file:
+(Craftorio UI, whose core is built in). `scripts/ci-sources.sh` fetches both at their pins: upstream Horizon at
+`HORIZON_UPSTREAM_COMMIT` and Craftorio UI at `HORIZON_UI_COMMIT`. The release workflow runs the same steps:
 
 ```sh
-git clone https://github.com/craftorio/horizon
-git clone https://github.com/craftorio/horizon-ui
 git clone https://github.com/craftorio/horizon-idols-wasm
-git clone https://github.com/craftorio/craftorio-launcher
 cd horizon-idols-wasm
+scripts/ci-sources.sh   # fetches ../horizon and ../horizon-ui
 make check
 make wasm OUT=../out    # writes ../out/craftorio_idols.hmod
 ```
+
+For another Horizon commit, check out `../horizon` at that commit yourself (the script then stops: it never changes
+a checkout it did not make) and run `make check` and `make wasm`.
 
 `make check` needs Rust (the Makefile picks the version) and Python 3. More in [DEVELOPING.md](DEVELOPING.md).
 

@@ -28,7 +28,8 @@ preview:
 # The WebAssembly package: OUT/craftorio_idols.hmod, built against ../horizon with CUI's core from ../horizon-ui
 # (scripts/wasm-build.sh, a copy of craftorio-launcher's scripts/horizon-wasm-mod.sh, copies both into
 # ../horizon/target/craftorio-mods/; this checkout stays as it is). scripts/ci-sources.sh fetches both at their pins
-# (HORIZON_COMMIT, HORIZON_UI_COMMIT); a tag v<version> publishes the package (.github/workflows/release.yml).
+# (upstream Horizon at HORIZON_UPSTREAM_COMMIT, HORIZON_UI_COMMIT); a tag v<version> publishes the package
+# (.github/workflows/release.yml). Our own server builds the mod from our fork (HORIZON_COMMIT) instead.
 wasm:
 	@test -n "$(OUT)" || { echo "usage: make wasm OUT=<folder>"; exit 2; }
 	scripts/wasm-build.sh ../horizon . $(OUT)
