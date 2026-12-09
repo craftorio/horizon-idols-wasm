@@ -14,7 +14,7 @@ the same build on both sides or a fresh world, and stop with a message that name
 
 ## 1. Probes (before everything else)
 
-- [ ] 1.1 A throwaway branch with a test item and no menus. Check each in game, with a remote client, and write the
+- [x] 1.1 A throwaway branch with a test item and no menus. Check each in game, with a remote client, and write the
       answers into `design.md` ("Horizon"):
       a) `use_duration` > 0 on our item: the remote client holds it for 80 ticks, `living_entity_use_item_tick` runs on
       the server, `living_entity_use_item_stop` comes at a release, with the ticks left;

@@ -132,14 +132,15 @@ in:
   position, held or from the menu, and a hurt flag.
 - **From the menu**: "Go" (straw) or an idol's card (wither) checks the charge, closes the menu and starts the channel.
 - **By holding the button**: a totem that can cast (straw: bound and some charge; wither: a home and some charge)
-  answers `use_duration` (`V/hooks/use_duration.rs:4-24`) with the channel's ticks + 20, so the game makes it an item used
+  answers `use_duration` (`V/hooks/use_duration.rs:4-24`) with 72000, as a bow, so the game makes it an item used
   over time; `use_duration` is asked from the stack alone, which is why the binding, the home and the charge live on
   the stack. Its `use_item` part answers none, so vanilla's use starts. Any other totem answers 0, and its `use_item`
   opens the menu at once.
 - **Click or hold**: `living_entity_use_item_stop` (`V/hooks/living_entity_use_item_stop.rs:5-12`) tells when the
   button is let go. Under 6 ticks (answer 10) it is a click: the menu opens. From tick 6 a channel runs; letting
-  go cancels it. `living_entity_use_item_tick` (`V/hooks/living_entity_use_item_tick.rs`) drives the held channel. At the
-  end the server ends the use with `living_release_using_item` (`V/host/living.rs:672-681`) after the jump.
+  go cancels it. The level's tick drives the held channel (the probe: the item's tick has no entity on the server). The
+  mod never ends the use itself: the server's `living_release_using_item` does not reach a remote client (task 1.1), so
+  the use lasts until the player lets go, and a channel that ended does nothing more.
 - **Each tick** (the level's tick, where the player is): cancel when `totem_cancel_on_move` and the player is more than
   0.5 blocks from where he started (a knockback counts); when `totem_cancel_on_damage` and a hit came
   (`living_damage_post`, `V/hooks/living_damage_post.rs:4-13`, sets the flag; also a hit that took no health, as a hit
@@ -216,14 +217,14 @@ checks each of them alone and the mod without them.
 
 ## Horizon
 
-No change is needed. Each risk has a test first (task 1.1) and a way out in the mod:
+No change is needed. The probes of task 1.1 (2026-12-09, a throwaway branch, a host and a remote client over LAN,
+screenshots in `horizon-work/screenshots/183-idols-totems/probe/`) answered each risk:
 
-| Risk | Way out in the mod |
-|---|---|
-| A mod item used over time, seen by a remote client (the old plan left it unproven) | Drop the held cast; the menu's cast stays |
-| `living_release_using_item` on the server ends the client's use too | The use runs to its own end (`use_duration` is the channel's length) |
-| `minecraft:custom_model_data` select on our item | `minecraft:block_state` `style`, as the idol item |
-| `compute_fov_modifier` reaches a WebAssembly mod | The bar alone, and vanilla's slower walk while an item is used |
+| Risk | Probe | What the mod does |
+|---|---|---|
+| A mod item used over time, seen by a remote client | Works. `use_duration` 72000 on our item: the remote client used it as long as the button was down (`horizon-ctl state`: `using` 31 ticks); the server's `use_item`, the item's `on_use_tick` each tick, and at the release `living_entity_use_item_stop` with the ticks left and `release_using` | The held cast as planned. The item's `on_use_tick` has no entity on the server (`entity` is None), so the mod drives the channel from the level's tick and finds the player by the acting player at the start and the stop |
+| `living_release_using_item` on the server ends the client's use too | Fails. From the item's tick it changes nothing (no entity there); from the level's tick it returns true and ends the server's use, but the remote client still used the item 20 ticks later, until the button went up (as vanilla's local player, which keeps its own use) | The mod never ends a use. `use_duration` is 72000; the channel is the server's own state; a held use whose channel ended (a jump or a cancel) does nothing more until the player lets go. So after a cancel he must let go and press again |
+| `minecraft:custom_model_data` select on our item | Works: a stack with `strings: ["release"]` drew its case's model, a plain one the fallback | As planned |
+| `compute_fov_modifier` reaches a WebAssembly mod | Works: the remote client's `fov_modifier` was 0.7 while the hook asked for it | As planned, from the synced attachment |
 
-If one of them needs Horizon after all, it is written into `craftorio-launcher/docs/horizon-fork.md` (made or put off)
-and the owner decides before the code.
+Nothing went into `craftorio-launcher/docs/horizon-fork.md`: no Horizon change was made or put off.
