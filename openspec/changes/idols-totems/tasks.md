@@ -1,6 +1,6 @@
 # Tasks: the straw totem and the wither totem
 
-Start after the owner answers the open questions of `proposal.md`; change the plan first where an answer changes it.
+The owner answered the open questions of `proposal.md` (2026-12-09); the plan follows the answers.
 Each task ends with its check. `make check` passes after each task; files stay at most 400 lines; `cargo fmt`,
 `cargo clippy --all-targets -- -D warnings` and the tests stay clean. Long shell work goes into a script in your own
 scratchpad subfolder, run with a short `bash <file>`. `../horizon` stays clean.
@@ -20,9 +20,7 @@ the same build on both sides or a fresh world, and stop with a message that name
       the server, `living_entity_use_item_stop` comes at a release, with the ticks left;
       b) `living_release_using_item` on the server ends the use on the remote client too;
       c) `minecraft:custom_model_data` select shows two models on our item;
-      d) `minecraft:composite` with a `minecraft:special` wither skeleton head draws in the hand, slot and on the ground;
-      e) `compute_fov_modifier` reaches the WebAssembly mod and changes the view;
-      f) `prepare_item_craft` can read the grid's straw totem.
+      d) `compute_fov_modifier` reaches the WebAssembly mod and changes the view.
       Each failure: take the way out of the table in design.md, or stop and report if it needs Horizon.
 
 ## 2. The items (spec `totem-item`)
@@ -35,8 +33,8 @@ the same build on both sides or a fresh world, and stop with a message that name
       wither totem, `items/*.json`. Check: a test that each row of `looks.json` has its case and model and that the
       output is committed; in game: screenshots of the unbound totem, three bound looks and the wither totem in the
       slot, in both hands, in third person and on the ground.
-- [ ] 2.4 The wither recipe keeps the charge (`W/src/game/pocket/craft.rs`), or the note of design D2 if probe 1.1f
-      failed. Check in game: a charged straw totem gives a wither totem with that charge.
+- [ ] 2.4 The wither head: our own black skull in the idol heads' style (design D2, answer 12). Check: a preview
+      beside two idol heads; in game a crafted wither totem is empty and has no home.
 
 ## 3. Binding and the menu (specs `totem-binding`, `totem-charge`)
 

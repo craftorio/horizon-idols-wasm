@@ -15,7 +15,7 @@ three times the price, for the late game.
 #### Scenario: Craft a wither totem
 
 - **WHEN** he puts a straw totem with a charge of 5000 and a nether star into a crafting grid
-- **THEN** he gets one wither totem with a charge of 5000 and no home
+- **THEN** he gets one wither totem with no charge and no home
 
 #### Scenario: Totems do not stack
 
@@ -26,7 +26,7 @@ three times the price, for the late game.
 
 A totem SHALL be a cross of sticks with a head on top. A bound straw totem SHALL show the head of its idol's look, for
 every look of the idols, without art of its own. An unbound straw totem SHALL show a tuft of wheat in place of a
-head. A wither totem SHALL always show a wither head.
+head. A wither totem SHALL always show our own black wither skull, drawn as the idol heads are.
 
 #### Scenario: Bound to a desert idol
 

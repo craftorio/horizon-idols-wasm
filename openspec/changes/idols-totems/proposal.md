@@ -74,56 +74,36 @@ code would mix the two up. Players see "totem".
 ## Non-goals
 
 - A totem with more than one binding; a list in the straw totem; marks or names of its own.
-- Taking the charge back out of a totem (open question 6 below).
+- Taking the charge back out of a totem (answer 6).
+- Carrying a straw totem's charge into the wither totem crafted from it (answer 8).
 - Teleporting others, pets or a mount; a combat timer for the server.
 - A cooldown that outlives a relog (vanilla's item cooldown is not saved; at 30 seconds this does not matter).
 - New art for each look: a bound straw totem reuses the idol's head model and texture.
 - Changes to Horizon (none are needed; the risks and their workarounds are in design.md, "Horizon").
 
-## Open questions for the owner
+## The owner's answers (2026-12-09, second round)
 
-Each with the recommended answer first.
+The open questions of the first draft, answered by the owner. The design follows them.
 
-1. **The straw totem's price.** *Recommended: the idols' formula from the player's spot to the idol* (`W/src/cost.rs:7-22`:
-   50 + 1 per block, at most 1000 in one dimension, 3000 from another one). A far trip costs more, as by idol. The
-   other choice: a flat price (for example 1000 = one emerald) that does not depend on the distance.
-2. **Can a totem be given to another player?** *Recommended: yes.* Whoever holds a straw totem goes to its idol, also a
-   player who never learned it (the owner's rule of 2026-12-06 in the old plan). A wither totem's list is its holder's;
-   its home goes with the totem (question 14), and a held cast takes the holder there too.
-3. **Does arriving teach the idol?** *Recommended: yes*, as in the old plan: the idol goes into the holder's list, as if
-   he had clicked it. It matters only for a given straw totem; a wither totem goes only to idols the holder knows.
-4. **The look of an unbound straw totem.** *Recommended: the cross of sticks with a tuft of wheat on top, no head.* The
-   straw head is the look of the straw idol, the idol every player crafts, so a blank with the straw head would look
-   the same as a totem bound to a straw idol.
-5. **The bound idol is broken.** *Recommended: the totem becomes unbound and keeps its charge.* The holder reads "The
-   idol of this totem is gone" when he tries it, and binds it again. Forgetting the idol from one's list changes
-   nothing: the totem does not need the list.
-6. **Can the charge be taken back out?** *Recommended: no*, as the experience put into an idol stays there
-   (`W/src/pour.rs:106-112`, the line "charge_kept"). The menu says so before the confirm.
-7. **The wither totem across dimensions.** *Recommended: yes*, as the idols: the list shows idols of all dimensions,
-   and a jump into another one costs `other_dimension` x 3 (9000, nine emeralds).
-8. **The recipes.** *Recommended:* straw totem, shaped: ` W ` / `SPS` / ` S ` (W wheat on top as the head, S a stick,
-   P an ender pearl at the heart): a cross of sticks. Wither totem, shapeless: a straw totem and a nether star. The
-   wither totem gets the straw totem's charge (design D2; when the game cannot read the grid, the charge is lost and
-   the straw totem's menu says so).
-9. **One in a stack.** *Recommended: yes.* Each totem keeps its own charge and binding.
-10. **Short click and hold.** *Recommended: a use shorter than 6 ticks (0.3 s) is a click and opens the menu on
-    release; 6 ticks or more is a cast.* The channel time counts from the press, so a held cast also takes 4 seconds.
-    The bar and the view change start at tick 6, so a click shows nothing.
-11. **Holding a wither totem without a home** (none set, or its idol is gone). *Recommended: it is not a use over time
-    then: the click opens the list at once, with the hint "Press the house beside an idol to make it home".*
-12. **The wither head.** *Recommended: vanilla's wither skeleton skull on the cross* (an item model of vanilla's own
-    parts, no new art). The other choice: our own wither head after `docs/art-from-reference.md`, with a reference
-    from the owner.
-13. **The menu during the cooldown.** *Recommended: it does not open*, as vanilla greys every item in cooldown (the
-    game skips a use of an item in cooldown, `V/hooks/use_item.rs:15`). Thirty seconds is short. The other choice is a
-    cooldown of our own, which needs more code.
-14. **Where the wither totem's home is kept.** *Recommended: on the totem* (its `minecraft:custom_data`, as the straw
-    totem's binding), so it moves with the item. A held use must know from the stack alone whether it is a cast: the
-    game asks `use_duration` with no player (`V/hooks/use_duration.rs:12-14`), so a home kept for the player could not
-    be read there. "One home" then means one home for each wither totem; a player has one in practice. The other
-    choice: one home for each player (an attachment), the same for all his wither totems; a hold then always starts,
-    and the server ends it at once when he has no home.
-15. **A press on the house of the idol that is home now.** *Recommended: it clears the home* (the house goes grey). A
-    press on another idol's house moves the home there, with no question: the list shows the new home at once, and
-    the old one is one press away.
+1. **The straw totem's price**: the idols' formula from the player's spot to the idol (`W/src/cost.rs:7-22`: 50 + 1
+   per block, at most 1000 in one dimension, 3000 from another one), as an idol.
+2. **A totem can be given to another player.** Whoever holds a straw totem goes to its idol, also a player who never
+   learned it. The wither totem's home goes with the totem (item 14), and a held cast takes the holder there too.
+3. **Arriving teaches the idol**: it goes into the holder's list, as if he had clicked it.
+4. **An unbound straw totem** is the cross of sticks with a tuft of wheat on top, no head.
+5. **The bound idol is broken**: the totem becomes unbound and keeps its charge. The holder reads "The idol of this
+   totem is gone". Forgetting the idol from one's list does nothing.
+6. **The charge cannot be taken back out.** The menu says so before the confirm.
+7. **The wither totem crosses dimensions**, as the idols: a jump into another one costs `other_dimension` x 3 (9000).
+8. **The recipes**: straw totem, shaped ` W ` / `SPS` / ` S `; wither totem, shapeless: a straw totem and a nether
+   star. **The wither totem starts empty**: the straw totem's charge does not go on. No code reads the crafting grid,
+   and no menu warns about it.
+9. **One in a stack.**
+10. **Short click and hold**: a use shorter than 6 ticks is a click and opens the menu; 6 ticks or more is a cast.
+11. **Holding a wither totem without a home** opens the list at once, with the hint "Press the house beside an idol to
+    make it home".
+12. **The wither head is our own**: a simple black skull like a wither skeleton's, drawn in the same style, model
+    scale and texture style as the idol heads of `W/art-source/models/heads/`. Not vanilla's skull item.
+13. **The menu does not open during the cooldown**, as vanilla skips the use of an item in cooldown.
+14. **The wither totem's home is kept on the totem** (its `minecraft:custom_data`), so it moves with the item.
+15. **A press on the house of the home** clears it; a press on another idol's house moves the home there.
