@@ -267,6 +267,8 @@ Nothing went into `craftorio-launcher/docs/horizon-fork.md`: no Horizon change w
   at the top. The head is the idol's head made smaller by `min(0.7, 5 / its width)`; the arm is as long as the head is
   wide (the unbound block: 5 px). In the hands the whole doll (stick and head) is made 11 px tall in first person, with
   its foot where the torch's foot is (`tools/pocket.py`, `gripped`).
+- The wood of the unbound totem and of the straw look's cross is light oak: our own pixels in four tones of vanilla's
+  oak planks, #967441 to #C29D62 (0.3.6, the owner: the old tones near vanilla's stick were too dark).
 - The cross is four of the head's pixels thick and shows four whole pixels across (0.3.5, the owner: two were far too
   thin; he chose four from 2, 3 and 4 side by side, `TOTEM_ACROSS` makes the others for a comparison). Before, as
   thin as two of the head's pixels (0.3.4, the owner: a 2 px stick showed 2 pixels of texture, as wide as about 4 of the

@@ -44,8 +44,9 @@ FIRST = [0, 145, 0]
 THIRD = [0, 90, 0]
 # in a slot the doll is at most this tall, in the middle, with a margin at the top
 GUI_HEIGHT = 13.0
-# The stick's tones, darkest first: our own, near vanilla's stick.
-STICK = [(0x4A, 0x35, 0x12), (0x68, 0x4E, 0x1E), (0x89, 0x67, 0x27), (0x9C, 0x7A, 0x36)]
+# The wood's tones, darkest first: light oak, as vanilla's oak planks (#967441, #AF8F55, #B8945F, #C29D62), so the
+# cross and the unbound block read as oak (the owner, 0.3.6: the old stick tones were too dark).
+STICK = [(0x96, 0x74, 0x41), (0xAF, 0x8F, 0x55), (0xB8, 0x94, 0x5F), (0xC2, 0x9D, 0x62)]
 WITHER_FROM = "skeleton_bone"
 TEX = f"{M}:item/pocket"
 MODELS = f"assets/{M}/models/item"

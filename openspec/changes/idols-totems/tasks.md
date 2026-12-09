@@ -130,3 +130,5 @@ the same build on both sides or a fresh world, and stop with a message that name
       `tools/tests/test_cross.py`). Check: in game `thin-*` (hands, third person, frames, hotbar, every look's pair).
 - [x] 6.12 0.3.5: the cross four of the head's pixels thick, four whole pixels across (`totem_cross.ACROSS`). Check: in
       game `cmp4-*`, the comparison `compare-*` of 2, 3 and 4 (hands, third person, frames, hotbar, every look's pair).
+- [x] 6.13 0.3.6: the wooden cross and the unbound block in light oak tones (`pocket.STICK`). Check: in game
+      `oak-compare-*` (old and new side by side).

@@ -335,6 +335,7 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
 
 ## What's new
 
+- **0.3.6**: the wooden cross and the unbound totem's block are light oak.
 - **0.3.5**: the cross is four of the head's pixels thick (0.3.4 was far too thin).
 - **0.3.4**: the cross is as thin as two of the head's pixels, so its pixels are as big as the head's.
 - **0.3.3**: the totems are named as vanilla's Totem of Undying: the Totem of Teleportation and the Wither Totem of
