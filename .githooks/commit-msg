@@ -1,0 +1,7 @@
+#!/bin/sh
+# Rejects commit messages with an AI attribution line: a Co-authored-by trailer or a "Generated with" line
+# (agent rules: commits carry one author). Enable once per clone: make hooks
+if grep -v '^#' "$1" | grep -qiE '^[[:space:]]*(co-authored-by:|.*generated with)'; then
+    echo "commit-msg: remove the attribution line; this repository does not use it (AGENTS.md)." >&2
+    exit 1
+fi

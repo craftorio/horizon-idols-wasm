@@ -1,0 +1,21 @@
+# The manifest. A native mod with side "both": the rules run on the server, the menu is drawn on the client.
+id = "craftorio_idols"
+name = "Craftorio Idols"
+version = "0.1.0"
+description = "Stone idols with a glowing core, one look for each biome. Place them, learn them, and travel between them. Emeralds are their fuel."
+authors = ["Craftorio"]
+credits = "Concept art, geometry and colours by the Craftorio owner (art-source/). See NOTICE.md."
+license = "LGPL-3.0-or-later"
+license_url = "https://www.gnu.org/licenses/lgpl-3.0.html"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+# CUI: the widgets of the menu.
+[dependencies]
+craftorio_ui = "^0.1"
+
+[native]
+game = "26.3"
+horizon = "18bf2b72bef8f0702de224a9d71c93bf6983b183"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

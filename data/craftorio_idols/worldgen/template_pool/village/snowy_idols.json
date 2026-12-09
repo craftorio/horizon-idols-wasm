@@ -1,0 +1,71 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 139,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_pale_oak_on_stripped_pale_oak_wood",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 139,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/weaponsmith_pale_oak_on_stripped_pale_oak_wood",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 40,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_iron_on_stone_bricks",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 40,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/weaponsmith_iron_on_stone_bricks",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_diamond_on_stone_bricks",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 40,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/iron_golem_on_chiseled_stone_bricks",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    }
+  ]
+}

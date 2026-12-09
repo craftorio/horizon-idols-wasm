@@ -1,0 +1,21 @@
+{
+  "textures": [
+    "craftorio_idols:petal_0",
+    "craftorio_idols:petal_1"
+  ],
+  "horizon:behaviour": {
+    "animation": "random",
+    "friction": 0.96,
+    "gravity": 0.025,
+    "lifetime": 40,
+    "size": [
+      0.08,
+      0.08
+    ],
+    "velocity_jitter": [
+      0.014,
+      0.002,
+      0.014
+    ]
+  }
+}

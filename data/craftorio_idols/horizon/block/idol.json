@@ -1,0 +1,121 @@
+{
+  "template": "minecraft:stonecutter",
+  "state_properties": {
+    "charge": {
+      "type": "enum",
+      "values": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "style": {
+      "type": "enum",
+      "values": [
+        "straw",
+        "desert",
+        "nether",
+        "end",
+        "village",
+        "weaponsmith",
+        "creeper",
+        "skeleton",
+        "villager_oak",
+        "villager_sandstone",
+        "villager_spruce",
+        "villager_pale_oak",
+        "villager_stone",
+        "weaponsmith_oak",
+        "weaponsmith_sandstone",
+        "weaponsmith_spruce",
+        "weaponsmith_pale_oak",
+        "weaponsmith_stone",
+        "piglin_blackstone",
+        "villager_smooth_stone",
+        "villager_smooth_sandstone",
+        "weaponsmith_smooth_stone",
+        "weaponsmith_smooth_sandstone",
+        "villager_terracotta",
+        "weaponsmith_terracotta",
+        "villager_copper",
+        "villager_oxidized_copper",
+        "villager_iron",
+        "weaponsmith_copper",
+        "weaponsmith_oxidized_copper",
+        "weaponsmith_iron",
+        "villager_diamond",
+        "cow",
+        "mossy_cow",
+        "pig",
+        "sheep",
+        "mossy_sheep",
+        "goat",
+        "polar_bear",
+        "iron_golem",
+        "dragon_obsidian",
+        "witch",
+        "creeper_deepslate",
+        "skeleton_deepslate",
+        "skeleton_bone",
+        "fox",
+        "frog",
+        "wolf"
+      ]
+    }
+  },
+  "default_state": {
+    "charge": "c0",
+    "style": "straw"
+  },
+  "properties": {
+    "hardness": 1.5,
+    "explosion_resistance": 3600000.0,
+    "requires_tool": true,
+    "sounds": "minecraft:stone",
+    "map_color": 11,
+    "push_reaction": "IMMOVEABLE",
+    "occludes": false
+  },
+  "state_light": {
+    "properties": [
+      "charge"
+    ],
+    "values": {
+      "c0": 0,
+      "c1": 3,
+      "c2": 5,
+      "c3": 7,
+      "c4": 10
+    }
+  },
+  "shapes": {
+    "default": [
+      [
+        0.1875,
+        0,
+        0.1875,
+        0.8125,
+        0.25,
+        0.8125
+      ],
+      [
+        0.25,
+        0.25,
+        0.25,
+        0.75,
+        0.4375,
+        0.75
+      ],
+      [
+        0.3125,
+        0.4375,
+        0.3125,
+        0.6875,
+        1,
+        0.6875
+      ]
+    ]
+  }
+}

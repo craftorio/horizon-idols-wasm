@@ -1,0 +1,21 @@
+{
+  "textures": [
+    "craftorio_idols:sand_0",
+    "craftorio_idols:sand_1"
+  ],
+  "horizon:behaviour": {
+    "animation": "random",
+    "friction": 0.96,
+    "gravity": 0.12,
+    "lifetime": 30,
+    "size": [
+      0.08,
+      0.08
+    ],
+    "velocity_jitter": [
+      0.012,
+      0.0,
+      0.012
+    ]
+  }
+}

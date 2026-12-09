@@ -1,0 +1,92 @@
+{
+  "name": "CRAFTORIO Totem Shared Body",
+  "texture": "textures/totem_body.png",
+  "bounds": [
+    4,
+    0,
+    4,
+    12,
+    24,
+    12
+  ],
+  "head_socket": {
+    "origin": [
+      8,
+      24,
+      8
+    ],
+    "size": [
+      8,
+      8,
+      8
+    ]
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ]
+    },
+    {
+      "name": "foot_lip",
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ]
+    },
+    {
+      "name": "shaft",
+      "from": [
+        4,
+        6,
+        4
+      ],
+      "to": [
+        12,
+        22,
+        12
+      ]
+    },
+    {
+      "name": "neck_mount",
+      "from": [
+        4,
+        20,
+        4
+      ],
+      "to": [
+        12,
+        24,
+        12
+      ]
+    },
+    {
+      "name": "recessed_light_channel",
+      "from": [
+        6,
+        8,
+        3.8
+      ],
+      "to": [
+        10,
+        19,
+        4.2
+      ],
+      "texture": "emissive"
+    }
+  ]
+}

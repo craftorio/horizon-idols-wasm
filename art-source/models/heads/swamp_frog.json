@@ -1,0 +1,57 @@
+{
+  "name": "Swamp Frog",
+  "bounds": [
+    0,
+    24,
+    0,
+    16,
+    32,
+    16
+  ],
+  "socket_origin": [
+    8,
+    24,
+    8
+  ],
+  "elements": [
+    {
+      "name": "head_core",
+      "from": [
+        4,
+        24,
+        4
+      ],
+      "to": [
+        12,
+        32,
+        12
+      ]
+    },
+    {
+      "name": "left_eye_ridge",
+      "from": [
+        4,
+        30,
+        5
+      ],
+      "to": [
+        7,
+        32,
+        8
+      ]
+    },
+    {
+      "name": "right_eye_ridge",
+      "from": [
+        9,
+        30,
+        5
+      ],
+      "to": [
+        12,
+        32,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1405330130,
+    "spacing": 12,
+    "separation": 5,
+    "horizon:exclusion_zone": {
+      "other_sets": [
+        "minecraft:villages"
+      ],
+      "chunk_count": 8
+    },
+    "horizon:min_distance_from_world_origin": 512
+  },
+  "structures": [
+    {
+      "structure": "craftorio_idols:wild_swamp",
+      "weight": 1
+    }
+  ]
+}

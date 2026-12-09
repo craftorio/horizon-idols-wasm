@@ -1,0 +1,408 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "style",
+    "cases": [
+      {
+        "when": "desert",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/desert_idol"
+        }
+      },
+      {
+        "when": "nether",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/nether_idol"
+        }
+      },
+      {
+        "when": "end",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/end_idol"
+        }
+      },
+      {
+        "when": "village",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/village_idol"
+        }
+      },
+      {
+        "when": "weaponsmith",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_idol"
+        }
+      },
+      {
+        "when": "creeper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/creeper_idol",
+          "tints": [
+            {
+              "type": "minecraft:grass",
+              "temperature": 0.8,
+              "downfall": 0.4
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 7842607
+            }
+          ]
+        }
+      },
+      {
+        "when": "skeleton",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/skeleton_idol",
+          "tints": [
+            {
+              "type": "minecraft:grass",
+              "temperature": 0.8,
+              "downfall": 0.4
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 7842607
+            }
+          ]
+        }
+      },
+      {
+        "when": "villager_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_oak_idol"
+        }
+      },
+      {
+        "when": "villager_sandstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_sandstone_idol"
+        }
+      },
+      {
+        "when": "villager_spruce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_spruce_idol"
+        }
+      },
+      {
+        "when": "villager_pale_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_pale_oak_idol"
+        }
+      },
+      {
+        "when": "villager_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_stone_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_oak_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_sandstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_sandstone_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_spruce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_spruce_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_pale_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_pale_oak_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_stone_idol"
+        }
+      },
+      {
+        "when": "piglin_blackstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/piglin_blackstone_idol"
+        }
+      },
+      {
+        "when": "villager_smooth_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_smooth_stone_idol"
+        }
+      },
+      {
+        "when": "villager_smooth_sandstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_smooth_sandstone_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_smooth_stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_smooth_stone_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_smooth_sandstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_smooth_sandstone_idol"
+        }
+      },
+      {
+        "when": "villager_terracotta",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_terracotta_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_terracotta",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_terracotta_idol"
+        }
+      },
+      {
+        "when": "villager_copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_copper_idol"
+        }
+      },
+      {
+        "when": "villager_oxidized_copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_oxidized_copper_idol"
+        }
+      },
+      {
+        "when": "villager_iron",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_iron_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_copper_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_oxidized_copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_oxidized_copper_idol"
+        }
+      },
+      {
+        "when": "weaponsmith_iron",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/weaponsmith_iron_idol"
+        }
+      },
+      {
+        "when": "villager_diamond",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/villager_diamond_idol"
+        }
+      },
+      {
+        "when": "cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/cow_idol"
+        }
+      },
+      {
+        "when": "mossy_cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/mossy_cow_idol",
+          "tints": [
+            {
+              "type": "minecraft:grass",
+              "temperature": 0.8,
+              "downfall": 0.4
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 7842607
+            }
+          ]
+        }
+      },
+      {
+        "when": "pig",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/pig_idol",
+          "tints": [
+            {
+              "type": "minecraft:grass",
+              "temperature": 0.8,
+              "downfall": 0.4
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 7842607
+            }
+          ]
+        }
+      },
+      {
+        "when": "sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/sheep_idol"
+        }
+      },
+      {
+        "when": "mossy_sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/mossy_sheep_idol",
+          "tints": [
+            {
+              "type": "minecraft:grass",
+              "temperature": 0.8,
+              "downfall": 0.4
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 7842607
+            }
+          ]
+        }
+      },
+      {
+        "when": "goat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/goat_idol"
+        }
+      },
+      {
+        "when": "polar_bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/polar_bear_idol"
+        }
+      },
+      {
+        "when": "iron_golem",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/iron_golem_idol",
+          "tints": [
+            {
+              "type": "minecraft:grass",
+              "temperature": 0.8,
+              "downfall": 0.4
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 7842607
+            }
+          ]
+        }
+      },
+      {
+        "when": "dragon_obsidian",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/dragon_obsidian_idol"
+        }
+      },
+      {
+        "when": "witch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/witch_idol"
+        }
+      },
+      {
+        "when": "creeper_deepslate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/creeper_deepslate_idol"
+        }
+      },
+      {
+        "when": "skeleton_deepslate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/skeleton_deepslate_idol"
+        }
+      },
+      {
+        "when": "skeleton_bone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/skeleton_bone_idol"
+        }
+      },
+      {
+        "when": "fox",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/fox_idol"
+        }
+      },
+      {
+        "when": "frog",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/frog_idol"
+        }
+      },
+      {
+        "when": "wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "craftorio_idols:item/wolf_idol"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "craftorio_idols:item/straw_idol"
+    }
+  }
+}

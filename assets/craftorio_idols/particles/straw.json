@@ -1,0 +1,26 @@
+{
+  "textures": [
+    "craftorio_idols:straw_0",
+    "craftorio_idols:straw_1"
+  ],
+  "horizon:behaviour": {
+    "animation": "random",
+    "friction": 0.96,
+    "gravity": 0.02,
+    "lifetime": 34,
+    "size": [
+      0.08,
+      0.08
+    ],
+    "velocity": [
+      0.0,
+      0.012,
+      0.0
+    ],
+    "velocity_jitter": [
+      0.014,
+      0.004,
+      0.014
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "values": [
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:cherry_grove",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:pale_garden",
+    "minecraft:beach",
+    "minecraft:mushroom_fields",
+    {
+      "id": "craftorio_biomes:jacaranda_glade",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:lavender_field",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:mediterranean_forest",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:orchard",
+      "required": false
+    }
+  ]
+}

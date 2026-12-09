@@ -1,0 +1,3604 @@
+{
+  "variants": {
+    "charge=c0,facing=north,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c0"
+    },
+    "charge=c1,facing=north,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c1"
+    },
+    "charge=c2,facing=north,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c2"
+    },
+    "charge=c3,facing=north,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c3"
+    },
+    "charge=c4,facing=north,style=straw": {
+      "model": "craftorio_idols:block/straw_idol"
+    },
+    "charge=c0,facing=north,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c0"
+    },
+    "charge=c1,facing=north,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c1"
+    },
+    "charge=c2,facing=north,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c2"
+    },
+    "charge=c3,facing=north,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c3"
+    },
+    "charge=c4,facing=north,style=desert": {
+      "model": "craftorio_idols:block/desert_idol"
+    },
+    "charge=c0,facing=north,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c0"
+    },
+    "charge=c1,facing=north,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c1"
+    },
+    "charge=c2,facing=north,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c2"
+    },
+    "charge=c3,facing=north,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c3"
+    },
+    "charge=c4,facing=north,style=nether": {
+      "model": "craftorio_idols:block/nether_idol"
+    },
+    "charge=c0,facing=north,style=end": {
+      "model": "craftorio_idols:block/end_idol_c0"
+    },
+    "charge=c1,facing=north,style=end": {
+      "model": "craftorio_idols:block/end_idol_c1"
+    },
+    "charge=c2,facing=north,style=end": {
+      "model": "craftorio_idols:block/end_idol_c2"
+    },
+    "charge=c3,facing=north,style=end": {
+      "model": "craftorio_idols:block/end_idol_c3"
+    },
+    "charge=c4,facing=north,style=end": {
+      "model": "craftorio_idols:block/end_idol"
+    },
+    "charge=c0,facing=north,style=village": {
+      "model": "craftorio_idols:block/village_idol_c0"
+    },
+    "charge=c1,facing=north,style=village": {
+      "model": "craftorio_idols:block/village_idol_c1"
+    },
+    "charge=c2,facing=north,style=village": {
+      "model": "craftorio_idols:block/village_idol_c2"
+    },
+    "charge=c3,facing=north,style=village": {
+      "model": "craftorio_idols:block/village_idol_c3"
+    },
+    "charge=c4,facing=north,style=village": {
+      "model": "craftorio_idols:block/village_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol"
+    },
+    "charge=c0,facing=north,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c0"
+    },
+    "charge=c1,facing=north,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c1"
+    },
+    "charge=c2,facing=north,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c2"
+    },
+    "charge=c3,facing=north,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c3"
+    },
+    "charge=c4,facing=north,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol"
+    },
+    "charge=c0,facing=north,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c0"
+    },
+    "charge=c1,facing=north,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c1"
+    },
+    "charge=c2,facing=north,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c2"
+    },
+    "charge=c3,facing=north,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c3"
+    },
+    "charge=c4,facing=north,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol"
+    },
+    "charge=c0,facing=north,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol"
+    },
+    "charge=c0,facing=north,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol"
+    },
+    "charge=c0,facing=north,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol"
+    },
+    "charge=c0,facing=north,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol"
+    },
+    "charge=c0,facing=north,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol"
+    },
+    "charge=c0,facing=north,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c0"
+    },
+    "charge=c1,facing=north,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c1"
+    },
+    "charge=c2,facing=north,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c2"
+    },
+    "charge=c3,facing=north,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c3"
+    },
+    "charge=c4,facing=north,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol"
+    },
+    "charge=c0,facing=north,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol"
+    },
+    "charge=c0,facing=north,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol"
+    },
+    "charge=c0,facing=north,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol"
+    },
+    "charge=c0,facing=north,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol"
+    },
+    "charge=c0,facing=north,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol"
+    },
+    "charge=c0,facing=north,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol"
+    },
+    "charge=c0,facing=north,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c0"
+    },
+    "charge=c1,facing=north,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c1"
+    },
+    "charge=c2,facing=north,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c2"
+    },
+    "charge=c3,facing=north,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c3"
+    },
+    "charge=c4,facing=north,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol"
+    },
+    "charge=c0,facing=north,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c0"
+    },
+    "charge=c1,facing=north,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c1"
+    },
+    "charge=c2,facing=north,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c2"
+    },
+    "charge=c3,facing=north,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c3"
+    },
+    "charge=c4,facing=north,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol"
+    },
+    "charge=c0,facing=north,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c0"
+    },
+    "charge=c1,facing=north,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c1"
+    },
+    "charge=c2,facing=north,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c2"
+    },
+    "charge=c3,facing=north,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c3"
+    },
+    "charge=c4,facing=north,style=cow": {
+      "model": "craftorio_idols:block/cow_idol"
+    },
+    "charge=c0,facing=north,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c0"
+    },
+    "charge=c1,facing=north,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c1"
+    },
+    "charge=c2,facing=north,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c2"
+    },
+    "charge=c3,facing=north,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c3"
+    },
+    "charge=c4,facing=north,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol"
+    },
+    "charge=c0,facing=north,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c0"
+    },
+    "charge=c1,facing=north,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c1"
+    },
+    "charge=c2,facing=north,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c2"
+    },
+    "charge=c3,facing=north,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c3"
+    },
+    "charge=c4,facing=north,style=pig": {
+      "model": "craftorio_idols:block/pig_idol"
+    },
+    "charge=c0,facing=north,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c0"
+    },
+    "charge=c1,facing=north,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c1"
+    },
+    "charge=c2,facing=north,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c2"
+    },
+    "charge=c3,facing=north,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c3"
+    },
+    "charge=c4,facing=north,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol"
+    },
+    "charge=c0,facing=north,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c0"
+    },
+    "charge=c1,facing=north,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c1"
+    },
+    "charge=c2,facing=north,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c2"
+    },
+    "charge=c3,facing=north,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c3"
+    },
+    "charge=c4,facing=north,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol"
+    },
+    "charge=c0,facing=north,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c0"
+    },
+    "charge=c1,facing=north,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c1"
+    },
+    "charge=c2,facing=north,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c2"
+    },
+    "charge=c3,facing=north,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c3"
+    },
+    "charge=c4,facing=north,style=goat": {
+      "model": "craftorio_idols:block/goat_idol"
+    },
+    "charge=c0,facing=north,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c0"
+    },
+    "charge=c1,facing=north,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c1"
+    },
+    "charge=c2,facing=north,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c2"
+    },
+    "charge=c3,facing=north,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c3"
+    },
+    "charge=c4,facing=north,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol"
+    },
+    "charge=c0,facing=north,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c0"
+    },
+    "charge=c1,facing=north,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c1"
+    },
+    "charge=c2,facing=north,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c2"
+    },
+    "charge=c3,facing=north,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c3"
+    },
+    "charge=c4,facing=north,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol"
+    },
+    "charge=c0,facing=north,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c0"
+    },
+    "charge=c1,facing=north,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c1"
+    },
+    "charge=c2,facing=north,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c2"
+    },
+    "charge=c3,facing=north,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c3"
+    },
+    "charge=c4,facing=north,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol"
+    },
+    "charge=c0,facing=north,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c0"
+    },
+    "charge=c1,facing=north,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c1"
+    },
+    "charge=c2,facing=north,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c2"
+    },
+    "charge=c3,facing=north,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c3"
+    },
+    "charge=c4,facing=north,style=witch": {
+      "model": "craftorio_idols:block/witch_idol"
+    },
+    "charge=c0,facing=north,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c0"
+    },
+    "charge=c1,facing=north,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c1"
+    },
+    "charge=c2,facing=north,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c2"
+    },
+    "charge=c3,facing=north,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c3"
+    },
+    "charge=c4,facing=north,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol"
+    },
+    "charge=c0,facing=north,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c0"
+    },
+    "charge=c1,facing=north,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c1"
+    },
+    "charge=c2,facing=north,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c2"
+    },
+    "charge=c3,facing=north,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c3"
+    },
+    "charge=c4,facing=north,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol"
+    },
+    "charge=c0,facing=north,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c0"
+    },
+    "charge=c1,facing=north,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c1"
+    },
+    "charge=c2,facing=north,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c2"
+    },
+    "charge=c3,facing=north,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c3"
+    },
+    "charge=c4,facing=north,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol"
+    },
+    "charge=c0,facing=north,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c0"
+    },
+    "charge=c1,facing=north,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c1"
+    },
+    "charge=c2,facing=north,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c2"
+    },
+    "charge=c3,facing=north,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c3"
+    },
+    "charge=c4,facing=north,style=fox": {
+      "model": "craftorio_idols:block/fox_idol"
+    },
+    "charge=c0,facing=north,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c0"
+    },
+    "charge=c1,facing=north,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c1"
+    },
+    "charge=c2,facing=north,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c2"
+    },
+    "charge=c3,facing=north,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c3"
+    },
+    "charge=c4,facing=north,style=frog": {
+      "model": "craftorio_idols:block/frog_idol"
+    },
+    "charge=c0,facing=north,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c0"
+    },
+    "charge=c1,facing=north,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c1"
+    },
+    "charge=c2,facing=north,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c2"
+    },
+    "charge=c3,facing=north,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c3"
+    },
+    "charge=c4,facing=north,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol"
+    },
+    "charge=c0,facing=east,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=straw": {
+      "model": "craftorio_idols:block/straw_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=desert": {
+      "model": "craftorio_idols:block/desert_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=nether": {
+      "model": "craftorio_idols:block/nether_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=end": {
+      "model": "craftorio_idols:block/end_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=end": {
+      "model": "craftorio_idols:block/end_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=end": {
+      "model": "craftorio_idols:block/end_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=end": {
+      "model": "craftorio_idols:block/end_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=end": {
+      "model": "craftorio_idols:block/end_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=village": {
+      "model": "craftorio_idols:block/village_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=village": {
+      "model": "craftorio_idols:block/village_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=village": {
+      "model": "craftorio_idols:block/village_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=village": {
+      "model": "craftorio_idols:block/village_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=village": {
+      "model": "craftorio_idols:block/village_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=cow": {
+      "model": "craftorio_idols:block/cow_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=pig": {
+      "model": "craftorio_idols:block/pig_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=goat": {
+      "model": "craftorio_idols:block/goat_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=witch": {
+      "model": "craftorio_idols:block/witch_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=fox": {
+      "model": "craftorio_idols:block/fox_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=frog": {
+      "model": "craftorio_idols:block/frog_idol",
+      "y": 90
+    },
+    "charge=c0,facing=east,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol",
+      "y": 90
+    },
+    "charge=c0,facing=south,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=straw": {
+      "model": "craftorio_idols:block/straw_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=desert": {
+      "model": "craftorio_idols:block/desert_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=nether": {
+      "model": "craftorio_idols:block/nether_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=end": {
+      "model": "craftorio_idols:block/end_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=end": {
+      "model": "craftorio_idols:block/end_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=end": {
+      "model": "craftorio_idols:block/end_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=end": {
+      "model": "craftorio_idols:block/end_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=end": {
+      "model": "craftorio_idols:block/end_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=village": {
+      "model": "craftorio_idols:block/village_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=village": {
+      "model": "craftorio_idols:block/village_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=village": {
+      "model": "craftorio_idols:block/village_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=village": {
+      "model": "craftorio_idols:block/village_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=village": {
+      "model": "craftorio_idols:block/village_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=cow": {
+      "model": "craftorio_idols:block/cow_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=pig": {
+      "model": "craftorio_idols:block/pig_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=goat": {
+      "model": "craftorio_idols:block/goat_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=witch": {
+      "model": "craftorio_idols:block/witch_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=fox": {
+      "model": "craftorio_idols:block/fox_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=frog": {
+      "model": "craftorio_idols:block/frog_idol",
+      "y": 180
+    },
+    "charge=c0,facing=south,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol",
+      "y": 180
+    },
+    "charge=c0,facing=west,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=straw": {
+      "model": "craftorio_idols:block/straw_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=straw": {
+      "model": "craftorio_idols:block/straw_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=desert": {
+      "model": "craftorio_idols:block/desert_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=desert": {
+      "model": "craftorio_idols:block/desert_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=nether": {
+      "model": "craftorio_idols:block/nether_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=nether": {
+      "model": "craftorio_idols:block/nether_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=end": {
+      "model": "craftorio_idols:block/end_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=end": {
+      "model": "craftorio_idols:block/end_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=end": {
+      "model": "craftorio_idols:block/end_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=end": {
+      "model": "craftorio_idols:block/end_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=end": {
+      "model": "craftorio_idols:block/end_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=village": {
+      "model": "craftorio_idols:block/village_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=village": {
+      "model": "craftorio_idols:block/village_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=village": {
+      "model": "craftorio_idols:block/village_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=village": {
+      "model": "craftorio_idols:block/village_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=village": {
+      "model": "craftorio_idols:block/village_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith": {
+      "model": "craftorio_idols:block/weaponsmith_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=creeper": {
+      "model": "craftorio_idols:block/creeper_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=skeleton": {
+      "model": "craftorio_idols:block/skeleton_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_oak": {
+      "model": "craftorio_idols:block/villager_oak_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_sandstone": {
+      "model": "craftorio_idols:block/villager_sandstone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_spruce": {
+      "model": "craftorio_idols:block/villager_spruce_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_pale_oak": {
+      "model": "craftorio_idols:block/villager_pale_oak_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_stone": {
+      "model": "craftorio_idols:block/villager_stone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_oak": {
+      "model": "craftorio_idols:block/weaponsmith_oak_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_sandstone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_spruce": {
+      "model": "craftorio_idols:block/weaponsmith_spruce_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_pale_oak": {
+      "model": "craftorio_idols:block/weaponsmith_pale_oak_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_stone": {
+      "model": "craftorio_idols:block/weaponsmith_stone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=piglin_blackstone": {
+      "model": "craftorio_idols:block/piglin_blackstone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_smooth_stone": {
+      "model": "craftorio_idols:block/villager_smooth_stone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_smooth_sandstone": {
+      "model": "craftorio_idols:block/villager_smooth_sandstone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_smooth_stone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_stone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_smooth_sandstone": {
+      "model": "craftorio_idols:block/weaponsmith_smooth_sandstone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_terracotta": {
+      "model": "craftorio_idols:block/villager_terracotta_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_terracotta": {
+      "model": "craftorio_idols:block/weaponsmith_terracotta_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_copper": {
+      "model": "craftorio_idols:block/villager_copper_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_oxidized_copper": {
+      "model": "craftorio_idols:block/villager_oxidized_copper_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_iron": {
+      "model": "craftorio_idols:block/villager_iron_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_copper": {
+      "model": "craftorio_idols:block/weaponsmith_copper_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_oxidized_copper": {
+      "model": "craftorio_idols:block/weaponsmith_oxidized_copper_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=weaponsmith_iron": {
+      "model": "craftorio_idols:block/weaponsmith_iron_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=villager_diamond": {
+      "model": "craftorio_idols:block/villager_diamond_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=cow": {
+      "model": "craftorio_idols:block/cow_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=cow": {
+      "model": "craftorio_idols:block/cow_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=mossy_cow": {
+      "model": "craftorio_idols:block/mossy_cow_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=pig": {
+      "model": "craftorio_idols:block/pig_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=pig": {
+      "model": "craftorio_idols:block/pig_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=sheep": {
+      "model": "craftorio_idols:block/sheep_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=mossy_sheep": {
+      "model": "craftorio_idols:block/mossy_sheep_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=goat": {
+      "model": "craftorio_idols:block/goat_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=goat": {
+      "model": "craftorio_idols:block/goat_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=polar_bear": {
+      "model": "craftorio_idols:block/polar_bear_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=iron_golem": {
+      "model": "craftorio_idols:block/iron_golem_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=dragon_obsidian": {
+      "model": "craftorio_idols:block/dragon_obsidian_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=witch": {
+      "model": "craftorio_idols:block/witch_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=witch": {
+      "model": "craftorio_idols:block/witch_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=creeper_deepslate": {
+      "model": "craftorio_idols:block/creeper_deepslate_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=skeleton_deepslate": {
+      "model": "craftorio_idols:block/skeleton_deepslate_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=skeleton_bone": {
+      "model": "craftorio_idols:block/skeleton_bone_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=fox": {
+      "model": "craftorio_idols:block/fox_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=fox": {
+      "model": "craftorio_idols:block/fox_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=frog": {
+      "model": "craftorio_idols:block/frog_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=frog": {
+      "model": "craftorio_idols:block/frog_idol",
+      "y": 270
+    },
+    "charge=c0,facing=west,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west,style=wolf": {
+      "model": "craftorio_idols:block/wolf_idol",
+      "y": 270
+    }
+  }
+}

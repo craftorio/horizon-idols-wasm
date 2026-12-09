@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1405330129,
+    "spacing": 24,
+    "separation": 8
+  },
+  "structures": [
+    {
+      "structure": "craftorio_idols:wild_end",
+      "weight": 1
+    },
+    {
+      "structure": "craftorio_idols:wild_end_dark",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "textures": [
+    "craftorio_idols:spark_0",
+    "craftorio_idols:spark_1"
+  ],
+  "horizon:behaviour": {
+    "animation": "random",
+    "friction": 0.96,
+    "gravity": -0.02,
+    "lifetime": 24,
+    "size": [
+      0.07,
+      0.03
+    ],
+    "velocity_jitter": [
+      0.012,
+      0.012,
+      0.012
+    ]
+  }
+}

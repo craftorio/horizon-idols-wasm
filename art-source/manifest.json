@@ -1,0 +1,230 @@
+{
+  "pack": "CRAFTORIO Modular Totems v0.3 \u2014 Nether Piglin",
+  "body": "models/totem_body.json",
+  "head_count": 20,
+  "heads": [
+    {
+      "id": "plains_golem",
+      "name": "Stone Golem",
+      "file": "models/heads/plains_golem.json"
+    },
+    {
+      "id": "forest_deer",
+      "name": "Forest Deer",
+      "file": "models/heads/forest_deer.json"
+    },
+    {
+      "id": "birch_owl",
+      "name": "Birch Owl",
+      "file": "models/heads/birch_owl.json"
+    },
+    {
+      "id": "taiga_wolf",
+      "name": "Taiga Wolf",
+      "file": "models/heads/taiga_wolf.json"
+    },
+    {
+      "id": "snowy_bear",
+      "name": "Snow Bear",
+      "file": "models/heads/snowy_bear.json"
+    },
+    {
+      "id": "desert_jackal",
+      "name": "Desert Jackal",
+      "file": "models/heads/desert_jackal.json"
+    },
+    {
+      "id": "savanna_lion",
+      "name": "Savanna Lion",
+      "file": "models/heads/savanna_lion.json"
+    },
+    {
+      "id": "jungle_jaguar",
+      "name": "Jungle Jaguar",
+      "file": "models/heads/jungle_jaguar.json"
+    },
+    {
+      "id": "swamp_frog",
+      "name": "Swamp Frog",
+      "file": "models/heads/swamp_frog.json"
+    },
+    {
+      "id": "badlands_bull",
+      "name": "Badlands Bull",
+      "file": "models/heads/badlands_bull.json"
+    },
+    {
+      "id": "mountain_ram",
+      "name": "Mountain Ram",
+      "file": "models/heads/mountain_ram.json"
+    },
+    {
+      "id": "cave_idol",
+      "name": "Cave Idol",
+      "file": "models/heads/cave_idol.json"
+    },
+    {
+      "id": "dripstone_goat",
+      "name": "Dripstone Goat",
+      "file": "models/heads/dripstone_goat.json"
+    },
+    {
+      "id": "deepdark_warden",
+      "name": "Deep Dark Warden",
+      "file": "models/heads/deepdark_warden.json"
+    },
+    {
+      "id": "nether_ghast",
+      "name": "Nether Ghast",
+      "file": "models/heads/nether_ghast.json"
+    },
+    {
+      "id": "crimson_mushroom",
+      "name": "Crimson Idol",
+      "file": "models/heads/crimson_mushroom.json"
+    },
+    {
+      "id": "warped_spirit",
+      "name": "Warped Spirit",
+      "file": "models/heads/warped_spirit.json"
+    },
+    {
+      "id": "end_idol",
+      "name": "End Idol",
+      "file": "models/heads/end_idol.json"
+    },
+    {
+      "id": "village_villager",
+      "name": "Village Villager",
+      "file": "models/heads/village_villager.json"
+    },
+    {
+      "id": "nether_piglin",
+      "name": "Nether Piglin",
+      "file": "models/heads/nether_piglin.json"
+    }
+  ],
+  "dimensions": {
+    "body_footprint": "12x12 px",
+    "total_height": "32 px",
+    "head_socket": [
+      8,
+      24,
+      8
+    ]
+  },
+  "light_strip": {
+    "position": "center torso",
+    "inset": true,
+    "visible_from": "all four sides",
+    "base_texture": "textures/totem_body.png",
+    "emissive_textures": "textures/emissive/",
+    "colors": {
+      "plains": [
+        255,
+        205,
+        105
+      ],
+      "forest": [
+        145,
+        235,
+        75
+      ],
+      "birch": [
+        255,
+        210,
+        105
+      ],
+      "taiga": [
+        100,
+        220,
+        255
+      ],
+      "snowy": [
+        105,
+        210,
+        255
+      ],
+      "desert": [
+        255,
+        190,
+        70
+      ],
+      "savanna": [
+        255,
+        145,
+        45
+      ],
+      "jungle": [
+        175,
+        235,
+        65
+      ],
+      "swamp": [
+        155,
+        220,
+        80
+      ],
+      "badlands": [
+        255,
+        125,
+        45
+      ],
+      "mountains": [
+        215,
+        235,
+        255
+      ],
+      "cave": [
+        190,
+        100,
+        255
+      ],
+      "dripstone": [
+        255,
+        175,
+        65
+      ],
+      "deep_dark": [
+        55,
+        230,
+        215
+      ],
+      "nether": [
+        255,
+        95,
+        35
+      ],
+      "crimson": [
+        255,
+        55,
+        95
+      ],
+      "warped": [
+        50,
+        225,
+        220
+      ],
+      "end": [
+        205,
+        105,
+        255
+      ],
+      "village": [
+        255,
+        190,
+        80
+      ]
+    }
+  },
+  "notes": [
+    "No runes.",
+    "Same body and head socket for all variants.",
+    "Emissive masks require loader/render support for fullbright textures.",
+    "JSON files are an interchange geometry description, not native .bbmodel."
+  ],
+  "nether_variants": [
+    "nether_ghast",
+    "nether_piglin"
+  ]
+}

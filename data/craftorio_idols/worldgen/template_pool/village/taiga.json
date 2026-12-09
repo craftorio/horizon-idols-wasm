@@ -1,0 +1,24 @@
+{
+  "horizon:add_to": [
+    "minecraft:village/taiga/houses",
+    "minecraft:village/taiga/zombie/houses",
+    "boundless_structures:ctov/village/taiga/house"
+  ],
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "lithostitched:guaranteed",
+        "count": 1,
+        "delegate": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "craftorio_idols:village/taiga",
+          "processors": {
+            "processors": []
+          },
+          "projection": "rigid"
+        }
+      }
+    }
+  ]
+}

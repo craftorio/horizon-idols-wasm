@@ -1,0 +1,71 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 169,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_smooth_sandstone_on_chiseled_sandstone",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 169,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/weaponsmith_smooth_sandstone_on_chiseled_sandstone",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 10,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_copper_on_waxed_cut_copper_desert",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 10,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/weaponsmith_copper_on_waxed_cut_copper_desert",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_diamond_on_chiseled_stone_bricks",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 40,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/iron_golem_on_chiseled_stone_bricks",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    }
+  ]
+}

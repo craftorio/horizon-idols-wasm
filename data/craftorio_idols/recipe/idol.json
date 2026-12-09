@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HOH",
+    "HEH",
+    "PEP"
+  ],
+  "key": {
+    "E": "minecraft:emerald",
+    "O": "minecraft:ender_pearl",
+    "H": "minecraft:wheat",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "craftorio_idols:idol",
+    "count": 1
+  }
+}

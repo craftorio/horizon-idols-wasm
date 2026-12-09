@@ -1,0 +1,57 @@
+{
+  "name": "Deep Dark Warden",
+  "bounds": [
+    0,
+    24,
+    0,
+    16,
+    32,
+    16
+  ],
+  "socket_origin": [
+    8,
+    24,
+    8
+  ],
+  "elements": [
+    {
+      "name": "head_core",
+      "from": [
+        4,
+        24,
+        4
+      ],
+      "to": [
+        12,
+        32,
+        12
+      ]
+    },
+    {
+      "name": "left_ear",
+      "from": [
+        4,
+        29,
+        5
+      ],
+      "to": [
+        6,
+        31,
+        7
+      ]
+    },
+    {
+      "name": "right_ear",
+      "from": [
+        10,
+        29,
+        5
+      ],
+      "to": [
+        12,
+        31,
+        7
+      ]
+    }
+  ]
+}

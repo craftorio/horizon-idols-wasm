@@ -1,0 +1,21 @@
+{
+  "textures": [
+    "craftorio_idols:gold_0",
+    "craftorio_idols:gold_1"
+  ],
+  "horizon:behaviour": {
+    "animation": "random",
+    "friction": 0.96,
+    "gravity": -0.012,
+    "lifetime": 40,
+    "size": [
+      0.07,
+      0.04
+    ],
+    "velocity_jitter": [
+      0.006,
+      0.002,
+      0.006
+    ]
+  }
+}

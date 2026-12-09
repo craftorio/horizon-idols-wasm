@@ -1,0 +1,21 @@
+{
+  "textures": [
+    "craftorio_idols:ember_0",
+    "craftorio_idols:ember_1"
+  ],
+  "horizon:behaviour": {
+    "animation": "random",
+    "friction": 0.96,
+    "gravity": -0.03,
+    "lifetime": 34,
+    "size": [
+      0.07,
+      0.03
+    ],
+    "velocity_jitter": [
+      0.01,
+      0.006,
+      0.01
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "horizon:add_to": [
+    "minecraft:village/plains/houses",
+    "minecraft:village/plains/zombie/houses",
+    "boundless_structures:ctov/village/plains/house"
+  ],
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "lithostitched:guaranteed",
+        "count": 1,
+        "delegate": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "craftorio_idols:village/plains",
+          "processors": {
+            "processors": []
+          },
+          "projection": "rigid"
+        }
+      }
+    }
+  ]
+}

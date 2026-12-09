@@ -1,0 +1,23 @@
+{
+  "horizon:add_to": [
+    "minecraft:village/savanna/houses",
+    "minecraft:village/savanna/zombie/houses"
+  ],
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "lithostitched:guaranteed",
+        "count": 1,
+        "delegate": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "craftorio_idols:village/savanna",
+          "processors": {
+            "processors": []
+          },
+          "projection": "rigid"
+        }
+      }
+    }
+  ]
+}

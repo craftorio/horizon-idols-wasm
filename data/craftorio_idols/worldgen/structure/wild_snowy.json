@@ -1,0 +1,8 @@
+{
+  "type": "craftorio_idols:wild_idol",
+  "biomes": "#craftorio_idols:wild_snowy",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {},
+  "group": "snowy"
+}

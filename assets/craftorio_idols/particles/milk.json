@@ -1,0 +1,21 @@
+{
+  "textures": [
+    "craftorio_idols:milk_0",
+    "craftorio_idols:milk_1"
+  ],
+  "horizon:behaviour": {
+    "animation": "random",
+    "friction": 0.96,
+    "gravity": 0.28,
+    "lifetime": 26,
+    "size": [
+      0.07,
+      0.05
+    ],
+    "velocity_jitter": [
+      0.004,
+      0.0,
+      0.004
+    ]
+  }
+}

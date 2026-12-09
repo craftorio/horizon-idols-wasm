@@ -1,0 +1,123 @@
+{
+  "name": "Nether Piglin",
+  "bounds": [
+    0,
+    24,
+    0,
+    16,
+    32,
+    16
+  ],
+  "socket_origin": [
+    8,
+    24,
+    8
+  ],
+  "elements": [
+    {
+      "name": "head_core",
+      "from": [
+        4,
+        24,
+        4
+      ],
+      "to": [
+        12,
+        32,
+        12
+      ]
+    },
+    {
+      "name": "left_ear",
+      "from": [
+        2,
+        29,
+        5
+      ],
+      "to": [
+        5,
+        31,
+        7
+      ]
+    },
+    {
+      "name": "right_ear",
+      "from": [
+        11,
+        29,
+        5
+      ],
+      "to": [
+        14,
+        31,
+        7
+      ]
+    },
+    {
+      "name": "snout",
+      "from": [
+        6,
+        26,
+        2
+      ],
+      "to": [
+        10,
+        29,
+        5
+      ]
+    },
+    {
+      "name": "left_tusk",
+      "from": [
+        5,
+        25,
+        2
+      ],
+      "to": [
+        6,
+        27,
+        4
+      ]
+    },
+    {
+      "name": "right_tusk",
+      "from": [
+        10,
+        25,
+        2
+      ],
+      "to": [
+        11,
+        27,
+        4
+      ]
+    },
+    {
+      "name": "left_eye",
+      "from": [
+        5,
+        29,
+        3
+      ],
+      "to": [
+        6,
+        30,
+        4
+      ]
+    },
+    {
+      "name": "right_eye",
+      "from": [
+        10,
+        29,
+        3
+      ],
+      "to": [
+        11,
+        30,
+        4
+      ]
+    }
+  ],
+  "design_notes": "Blocky piglin face; ears and tusks kept short and close to the head. Uses the same shared neck socket as every other head."
+}

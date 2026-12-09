@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "charge=c0,facing=north": {
+      "model": "craftorio_idols:block/steve_idol_c0"
+    },
+    "charge=c1,facing=north": {
+      "model": "craftorio_idols:block/steve_idol_c1"
+    },
+    "charge=c2,facing=north": {
+      "model": "craftorio_idols:block/steve_idol_c2"
+    },
+    "charge=c3,facing=north": {
+      "model": "craftorio_idols:block/steve_idol_c3"
+    },
+    "charge=c4,facing=north": {
+      "model": "craftorio_idols:block/steve_idol"
+    },
+    "charge=c0,facing=east": {
+      "model": "craftorio_idols:block/steve_idol_c0",
+      "y": 90
+    },
+    "charge=c1,facing=east": {
+      "model": "craftorio_idols:block/steve_idol_c1",
+      "y": 90
+    },
+    "charge=c2,facing=east": {
+      "model": "craftorio_idols:block/steve_idol_c2",
+      "y": 90
+    },
+    "charge=c3,facing=east": {
+      "model": "craftorio_idols:block/steve_idol_c3",
+      "y": 90
+    },
+    "charge=c4,facing=east": {
+      "model": "craftorio_idols:block/steve_idol",
+      "y": 90
+    },
+    "charge=c0,facing=south": {
+      "model": "craftorio_idols:block/steve_idol_c0",
+      "y": 180
+    },
+    "charge=c1,facing=south": {
+      "model": "craftorio_idols:block/steve_idol_c1",
+      "y": 180
+    },
+    "charge=c2,facing=south": {
+      "model": "craftorio_idols:block/steve_idol_c2",
+      "y": 180
+    },
+    "charge=c3,facing=south": {
+      "model": "craftorio_idols:block/steve_idol_c3",
+      "y": 180
+    },
+    "charge=c4,facing=south": {
+      "model": "craftorio_idols:block/steve_idol",
+      "y": 180
+    },
+    "charge=c0,facing=west": {
+      "model": "craftorio_idols:block/steve_idol_c0",
+      "y": 270
+    },
+    "charge=c1,facing=west": {
+      "model": "craftorio_idols:block/steve_idol_c1",
+      "y": 270
+    },
+    "charge=c2,facing=west": {
+      "model": "craftorio_idols:block/steve_idol_c2",
+      "y": 270
+    },
+    "charge=c3,facing=west": {
+      "model": "craftorio_idols:block/steve_idol_c3",
+      "y": 270
+    },
+    "charge=c4,facing=west": {
+      "model": "craftorio_idols:block/steve_idol",
+      "y": 270
+    }
+  }
+}

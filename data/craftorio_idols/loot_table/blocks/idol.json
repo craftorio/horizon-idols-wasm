@@ -1,0 +1,1336 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "craftorio_idols:idol",
+          "modifier": [
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "desert"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.desert"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "desert"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "nether"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.nether"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "nether"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "end"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.end"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "end"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "village"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.village"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "village"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "creeper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.creeper"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "creeper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "skeleton"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.skeleton"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "skeleton"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_oak"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_oak"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_oak"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_sandstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_sandstone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_sandstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_spruce"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_spruce"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_spruce"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_pale_oak"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_pale_oak"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_pale_oak"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_stone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_oak"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_oak"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_oak"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_sandstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_sandstone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_sandstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_spruce"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_spruce"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_spruce"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_pale_oak"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_pale_oak"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_pale_oak"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_stone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "piglin_blackstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.piglin_blackstone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "piglin_blackstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_smooth_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_smooth_stone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_smooth_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_smooth_sandstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_smooth_sandstone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_smooth_sandstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_smooth_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_smooth_stone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_smooth_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_smooth_sandstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_smooth_sandstone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_smooth_sandstone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_terracotta"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_terracotta"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_terracotta"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_terracotta"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_terracotta"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_terracotta"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_copper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_copper"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_copper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_oxidized_copper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_oxidized_copper"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_oxidized_copper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_iron"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_iron"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_iron"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_copper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_copper"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_copper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_oxidized_copper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_oxidized_copper"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_oxidized_copper"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_iron"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.weaponsmith_iron"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "weaponsmith_iron"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_diamond"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.villager_diamond"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "villager_diamond"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "cow"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.cow"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "cow"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "mossy_cow"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.mossy_cow"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "mossy_cow"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "pig"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.pig"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "pig"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "sheep"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.sheep"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "sheep"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "mossy_sheep"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.mossy_sheep"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "mossy_sheep"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "goat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.goat"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "goat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "polar_bear"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.polar_bear"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "polar_bear"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "iron_golem"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.iron_golem"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "iron_golem"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "dragon_obsidian"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.dragon_obsidian"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "dragon_obsidian"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "witch"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.witch"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "witch"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "creeper_deepslate"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.creeper_deepslate"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "creeper_deepslate"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "skeleton_deepslate"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.skeleton_deepslate"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "skeleton_deepslate"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "skeleton_bone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.skeleton_bone"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "skeleton_bone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "fox"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.fox"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "fox"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "frog"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.frog"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "frog"
+                }
+              }
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "craftorio_idols:idol",
+              "properties": [
+                "style"
+              ],
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "wolf"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "craftorio_idols.look.wolf"
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "craftorio_idols:idol",
+                "state": {
+                  "style": "wolf"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "craftorio_idols:blocks/idol"
+}

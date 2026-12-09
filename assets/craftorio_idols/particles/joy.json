@@ -1,0 +1,20 @@
+{
+  "textures": [
+    "craftorio_idols:joy_0"
+  ],
+  "horizon:behaviour": {
+    "animation": "random",
+    "friction": 0.96,
+    "gravity": 0.0,
+    "lifetime": 34,
+    "size": [
+      0.084,
+      0.084
+    ],
+    "velocity_jitter": [
+      0.004,
+      0.004,
+      0.004
+    ]
+  }
+}

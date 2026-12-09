@@ -1,0 +1,41 @@
+{
+  "values": [
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:forest",
+    "minecraft:dappled_forest",
+    {
+      "id": "craftorio_biomes:maple_woods",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:seasonal_forest",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:aspen_glade",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:pumpkin_patch",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:redwood_forest",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:mystic_grove",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:ominous_woods",
+      "required": false
+    },
+    {
+      "id": "craftorio_biomes:hot_springs",
+      "required": false
+    }
+  ]
+}

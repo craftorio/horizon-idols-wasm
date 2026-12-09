@@ -1,0 +1,281 @@
+<!-- The player's page of Craftorio Idols. The same text and pictures go to CurseForge with the Java port later.
+     Developer notes are in docs/DEVELOPING.md. The in-game pictures were taken with BSL Shaders by capttatsu. -->
+
+# Craftorio Idols
+
+![A cow idol of earth and moss on a grass block, in an old ruin of mossy stone bricks at sunset. Its heart glows white and its eyes blue.](docs/media/hero.webp)
+
+*A Mossy Cow Idol in an old altar of the plains, at sunset. The glowing heart says that the idol has fuel and can
+take you away.*
+
+**Stone idols that carry you across the world. Find them in villages and old ruins, learn them, charge them, and step
+from one to the next.**
+
+Craftorio Idols is a mod for [Horizon](https://playhorizon.dev) (Minecraft Java Edition 26.3). It is our own take on
+travel stones: every idol has a look of its land, the name of a place, and a heart that shows how much fuel is left.
+
+## Contents
+
+- [At a glance](#at-a-glance)
+- [Installation](#installation)
+- [Idols and their looks](#idols-and-their-looks)
+- [A heart that glows](#a-heart-that-glows)
+- [Altars of the world](#altars-of-the-world)
+- [The menu](#the-menu)
+- [Fuel: emeralds or experience](#fuel-emeralds-or-experience)
+- [Swap a look in place](#swap-a-look-in-place)
+- [Whose idol is it?](#whose-idol-is-it)
+- [For server owners](#for-server-owners)
+- [Compatibility, licence and credits](#compatibility-licence-and-credits)
+
+## At a glance
+
+- **Learn an idol** with a right-click, then travel to it from any other idol: one click in a list.
+- **48 looks** made of real blocks, each one from its own land: pigs and cows of earth, a fox of acacia, a wolf of
+  andesite, a frog of mud bricks, piglins, dragons, villagers, a creeper and more.
+- **The idol pays, not the traveller.** Charge an idol with emeralds (or, on some servers, with experience levels),
+  and everyone who uses it travels on that charge.
+- **Altars in the world**: a small shrine in every new village, and rare old ruins in the forests, swamps, plains,
+  mountains, snow, deserts, the Nether and the End.
+- **A clear list**: your starred idols first, then the nearest. Every row shows the cost and the distance.
+- **Names of places**, such as "Old Mill" or "Snail's House", read in English, Russian or Ukrainian.
+- **Safe**: no explosion breaks an idol, and an idol that is not yours fights back.
+
+## Installation
+
+You need Horizon and two native mods, Craftorio UI and Craftorio Idols, on the server and on every client. The steps
+for single player, a server and a build from source are in [docs/INSTALL.md](docs/INSTALL.md); they are written so that
+an AI agent can follow them too.
+
+## Idols and their looks
+
+![Twenty-one idols drawn on a dark background in three rows: straw, pig, mossy cow, mossy sheep, goat, polar bear,
+fox, wolf, frog, desert, Nether, blackstone, End, obsidian dragon, witch, creeper, bone skeleton, iron golem, oak
+villager, stone smith and diamond villager.](docs/media/looks.webp)
+
+*21 of the 48 looks, drawn without the game by the mod's own render tool. Each look is made of a vanilla block and
+has that block's colours.*
+
+![Thirteen idols in a row on a stone terrace at dusk: fox, wolf, frog, pig, mossy cow, mossy sheep, goat, polar bear,
+witch, creeper, iron golem, oak villager and obsidian dragon.](docs/media/looks-row-dusk.webp)
+
+*The same looks in the game at dusk, all of them full of fuel: fox, wolf, frog, pig, mossy cow, mossy sheep, goat,
+polar bear, witch, creeper, iron golem, oak villager and obsidian dragon.*
+
+An idol is two blocks tall: a head on a body with a glowing heart, on a base.
+
+- **Animals of the land.** Pigs and cows of earth, a sheep of diorite, a goat and a polar bear of pale stone, a fox of
+  acacia that drops falling orange leaves, a wolf of andesite with red eyes, and a frog of mud bricks.
+- **Living plants.** The grass, moss and vines on an idol take the colour of the biome, as vanilla's grass and
+  leaves do: a pig idol in a savanna has dry, yellow grass. In the hand and in the menu they have the plains' green.
+- **The heart.** Each look has a heart of its own: water in the pig of earth and in the straw idol, milk in the
+  cow, amber honey in the fox, blood in the wolf, froglight in the frog. The green creeper glows orange inside, as a
+  lit fuse, and the iron golem's heart is as red as his eyes.
+- **Villages and the depths.** Villagers and smiths of oak, spruce, pale oak, stone, sandstone, terracotta, copper and
+  iron, and a rare diamond villager. A hat of wood is one tone lighter than the head. There are also piglins of nether
+  brick and blackstone, dragons of purpur and obsidian, skeletons, an iron golem and a witch.
+- **Craft** a Straw Idol: an ender pearl, two emeralds, four wheat and two planks give one. All other looks
+  come from the world. An idol keeps its look when its owner breaks it and places it again.
+
+![The crafting table with the Straw Idol's recipe: wheat in the four side cells, an ender pearl on top, an emerald in the
+middle and below it, a plank in each bottom corner, and two Straw Idols as the result.](docs/media/recipe.webp)
+
+*The Straw Idol's recipe: an ender pearl above two emeralds, wheat on both sides of the upper two rows and a plank in
+each bottom corner. It makes one idol.*
+
+## A heart that glows
+
+![Three idols by night on a stone floor: a witch with a purple heart, a green creeper whose face and heart glow orange,
+and an iron golem with an orange heart and red eyes.](docs/media/creeper-night.webp)
+
+*By night. The creeper idol's face and heart glow orange, as a fuse about to go off; beside it the witch glows purple
+and the iron golem has red eyes. The idol gives a little light: enough to find it, not enough to light a room.*
+
+The heart is a narrow glowing rhombus in the body, and many looks have glowing eyes. It shows the charge, so you see
+from afar whether an idol can take you somewhere:
+
+- **dark**: no fuel;
+- **blinking**: almost empty (less than two emeralds' worth);
+- **three steps of light**, brighter and brighter, up to a full idol.
+
+![Five straw idols by night, from a dark empty one on the left to a bright full one on the right.](docs/media/charge-steps.webp)
+
+*The steps of the charge in the game: no fuel, one emerald (it blinks, here caught dark), 10, 30 and 64 emeralds.*
+
+## Altars of the world
+
+![The ruin of a plains altar by day: broken pillars of mossy stone bricks, a floor of mossy bricks, and a cow idol on
+a grass block in the middle.](docs/media/wild-plains.webp)
+
+*An old altar of the plains by day. The ruins are built of the blocks of their land.*
+
+![Three altars side by side: a fox idol of acacia on a block of stripped acacia in a forest, a wolf idol of andesite
+with red eyes and a red heart among mossy cobblestone and spruce, and a frog idol of mud bricks with golden eyes in a
+ruin of mud bricks.](docs/media/forest-swamp.webp)
+
+*Left and middle: the fox and the wolf, who live in the altars of the forests and taigas. Right: the frog in its altar
+of mud bricks in a swamp.*
+
+![A blackstone piglin idol with orange eyes and heart on an altar of polished blackstone bricks, standing free on a
+netherrack floor above a sea of lava.](docs/media/wild-nether.webp)
+
+*A Nether altar on the floor of a great cave, with soul lanterns and a soul torch. Nether altars stand in open caves,
+never buried in rock, and not in the basalt deltas.*
+
+<p>
+<img src="docs/media/village.webp" width="49%" alt="A small roofed altar of oak planks at sunset, with a smooth stone villager idol on a chiseled stone brick block between two lanterns.">
+<img src="docs/media/wild-end.webp" width="49%" alt="A purpur dragon idol with pink eyes and a pink heart on a ruin of purpur and end stone in the grey End fog.">
+</p>
+
+*Left: a village altar at sunset, with a villager of smooth stone. Right: a purpur dragon on the outer islands of the
+End.*
+
+- **Every new village** gets a small altar beside a street, in its own style: plains, desert, savanna, snowy and
+  taiga. About one village idol in ten is an iron golem; copper and diamond villagers are rare.
+- **Old altars in the wild** are rare, and each land has its own: pigs, cows and sheep in the plains, a fox or a wolf
+  in the forests and taigas, a frog in the swamps, a goat in the mountains, a polar bear in the snow, a desert idol in
+  the sand, piglins in the Nether and dragons in the End. Overworld altars keep away from the spawn and from villages.
+- **Swamp altars** come after the trees grow, so a mangrove never stands in their yard. They have their own spacing,
+  so a swamp is not left without one.
+- **Idols of the world belong to nobody.** Everyone may use them, and they start with the energy of three emeralds.
+- **Every idol has the name of a place**, picked from about 660 names for its kind of land. No name repeats in a
+  world, and each player reads the names in his own language.
+
+## The menu
+
+![Two idol menus side by side. Left: page 1 of 4, a starred idol at the top, the global idol below it with a plain
+grey button in place of its cross, and a row that asks "Forget this idol?". Right: page 4 of 4 of an idol with one
+emerald: far idols cost up to 1000, and the End and Nether idols are grey at 3000.](docs/media/menu.webp)
+
+*Left: the starred idol stands first; the global idol cannot be forgotten, so its cross is a plain grey button; a row
+asks before it forgets an idol. Right: the far end of the list. Inside one dimension a jump costs at most 1000; the
+End and the Nether cost 3000, more than this idol holds, so their rows are grey. A small block marks their dimension.*
+
+**Right-click** an idol to learn it and to open its menu. The menu lists every idol you know; click one, and you
+stand in front of it.
+
+- **The order**: your starred idols first, then the global idols, then the idols of this dimension from the nearest,
+  then the idols of other dimensions.
+- **Each row** shows the look, the name, the cost, the distance and the place. Hover over a row for more.
+- **Pages** of 6 idols: the list works with hundreds of idols.
+- **The star** puts an idol among the first of your list.
+- **The cross** forgets an idol. It asks first, in the row itself: the tick is yes. A right-click on the idol teaches
+  it again. An admin's global idol cannot be forgotten.
+- **The name field** at the top renames the idol, for the players who may (see below). An anvil names an idol item
+  too.
+
+## Fuel: emeralds or experience
+
+<img src="docs/media/fuel.webp" width="300" align="right" alt="The second page of an idol's menu: 64 emeralds in the slot, energy 64000, a full green bar, the line 'An emerald gives 1000 energy' and the two slots of the swap.">
+
+**The idol pays, not the traveller.** An idol holds a charge, and the idol you leave from pays for the jump. Anyone
+who can open an idol can charge it, so friends share the cost of a road, and a new player can travel on a charged
+idol.
+
+- **Emeralds** are the fuel by default. Right-click an idol with emeralds in your hand, put them into the slot of its
+  menu, or feed it with a hopper. An emerald gives 1000 energy, and an idol holds up to 64 of them.
+- **A jump** costs 50 energy and 1 more for each block, at most 1000 (one emerald) inside one dimension. A jump into
+  another dimension costs 3000.
+- **Jumps from a global or a departure idol** of the server are free (a setting).
+- Nothing is lost while an idol waits. When you break your own idol, the emeralds in its slot drop.
+
+*Right: the fuel page of a full idol, 64 emeralds.*
+
+<br clear="right">
+
+<img src="docs/media/fuel-experience.webp" width="300" align="right" alt="The level chooser of an idol in experience mode: your level 30, a slider set to 5 levels, the buttons 1, 5, 10 and All, the line 'Levels: 5 = points: 485 = energy: 9700' and the Charge button.">
+
+**Experience** is the other fuel, for servers that choose it. Then a bottle stands where the emerald slot was, and it
+opens a level chooser:
+
+- set how many levels to pour in with the slider, the buttons - and +, or 1, 5, 10 and All;
+- the chooser shows the points and the energy before you press **Charge**;
+- your top levels go first: from level 30, five levels are 485 points and 9700 energy (50 points give 1000);
+- it offers only whole levels that fit into the idol. Experience never comes back out.
+
+*Right: the level chooser, set to pour 5 of 30 levels into an empty idol.*
+
+<br clear="right">
+
+## Swap a look in place
+
+![Left: the fuel page of an idol after a swap, with a straw idol in the right slot. Right: four straw idols on a stone
+floor, and a goat idol in the place of the fifth.](docs/media/swap.webp)
+
+*A goat idol went into the left slot; the straw idol that stood there came out on the right, and the place is a goat
+now. The name ("Miner's Supper") and its 64 emeralds stayed.*
+
+Found a look you like? Open an idol's fuel page and put another idol into the left of the two lower slots. The idol
+takes the new look at once; the old idol lies in the right slot. The name, the fuel, and every player's list and stars
+stay. A swap costs 3 experience levels (a setting). Who may take the fuel out of an idol may swap it.
+
+## Whose idol is it?
+
+- **Your own idols** are the ones you placed, and every idol in your claim (with Grief Protection). You break them as
+  any block, and they drop.
+- **An idol that is not yours** takes twice as long to break as obsidian, drops nothing, and then **explodes**: the
+  blast and a strong wither hurt only the player who broke it. No block and no other creature is hurt.
+- **Nothing else breaks an idol**: no TNT, no creeper, no wither and no dragon.
+- **Renaming** is a server setting, `rename_by`: `own` (the default: only the player who placed it), `operators`
+  (operators may rename any idol) or `anyone`. A rename keeps the idol, so it stays in everyone's list and stars.
+- A server may keep the idols of villages and of the wild for operators. Everyone can still travel with them.
+
+## For server owners
+
+### Settings
+
+The settings are in `craftorio_idols.toml`: for each world in `serverconfig/`, else in `config/`. A change takes
+effect after a restart.
+
+| Key | Default | What it does |
+|---|---|---|
+| `emerald` | `1000` | The energy of one emerald. It is the unit of energy in both fuel modes. |
+| `fuel` | `"emeralds"` | The fuel of all idols: `"emeralds"` (the slot) or `"experience"` (the level chooser). |
+| `experience_per_emerald` | `50` | In experience mode: the points that give one emerald's energy (1 to 10 000). |
+| `base` | `50` | The base cost of a jump in the same dimension. |
+| `per_block` | `1` | The extra cost for each block of distance. |
+| `max_same` | `1000` | The most that a jump in the same dimension costs. |
+| `other_dimension` | `3000` | The cost of a jump into another dimension. |
+| `admin_idols_free` | `true` | Jumps from a global or a departure idol cost nothing. When false, they pay with their own fuel. |
+| `village_idols_need_operator` | `false` | Only operators break, empty or swap village idols. |
+| `wild_idols_need_operator` | `false` | The same for the idols of the wild. |
+| `explosion_power` | `6.0` | The blast that hurts a player who destroys an idol that is not his (0 is none; a creeper is 3). |
+| `wither_level` | `4` | The wither level after that blast (0 is none). |
+| `wither_seconds` | `30` | How long that wither lasts. |
+| `rename_by` | `"own"` | Who may rename an idol: `own`, `operators` or `anyone`. |
+| `swap_levels` | `3` | The experience levels that a swap costs (0 is free; creative players pay nothing). |
+
+A change of the fuel loses nothing. In experience mode the emeralds in idols stay fuel and can still be taken out, but
+no new ones go in. Back in emerald mode the energy from experience stays and is spent first.
+
+### Admin idols and commands
+
+- **Global Idol** (a golden Steve): in every player's list. A jump to it costs as to any other idol, and jumps from
+  it are free. **Departure Idol** (a golden Alex): players leave from it for free, and nobody travels to it. Both are
+  in the creative tab "Idols", have no recipe, always glow, and their look does not change.
+- `/idols` is for operators and the server console.
+- `/idols place <player|global|departure> <x> <y> <z> <north|east|south|west> [style] [name key]` places an idol (the
+  side is where its face looks). An operator puts an idol into an old village with
+  `/idols place player <x> <y> <z> <side> village`.
+- `/idols list` lists every idol of the world; `/idols rename <id> <name>` renames one, whatever `rename_by` says.
+- The list of all idols is in `<world>/horizon-mod-data/craftorio_idols/idols.json`.
+- A data pack can replace the structure sets `craftorio_idols:wild_overworld`, `wild_swamp`, `wild_nether` and
+  `wild_end`.
+
+## Compatibility, licence and credits
+
+- **Game:** Horizon for Minecraft Java Edition 26.3. The mod is needed on the server and on the client.
+- **Needs:** only Craftorio UI (`craftorio_ui`), the library of its menu.
+- **Works with, all optional:** Grief Protection (an idol in a claim is the claim owner's), Carry (its default
+  settings do not pick idols up; an older `craftorio_carry.toml` adds `"craftorio_idols:*"` to `deny`), Knockout (a
+  player downed by an idol's wither can be helped up), Craftorio Spawn (puts a global idol on the spawn's pedestal),
+  Craftorio Biomes (its forests, its bayou and its other lands get the altars that fit them).
+- **Licence:** LGPL-3.0-or-later (`LICENSE`). The concept art, the shapes and the colours of the idols are by the Craftorio
+  owner; the textures are drawn by our own scripts. No code, model, texture or text of another mod is used. See
+  `NOTICE.md`.
+- **Credits:** the idea of stones that players learn and travel between comes from Waystones by BlayTheNinth. The
+  in-game pictures on this page were taken with [BSL Shaders](https://modrinth.com/shader/bsl-shaders) by capttatsu.
+
+## For developers
+
+How to build, test, add a look or add names: [docs/DEVELOPING.md](docs/DEVELOPING.md).

@@ -1,0 +1,8 @@
+{
+  "type": "craftorio_idols:wild_idol",
+  "biomes": "#craftorio_idols:wild_swamp",
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {},
+  "group": "swamp"
+}
