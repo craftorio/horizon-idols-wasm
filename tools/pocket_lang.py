@@ -19,6 +19,7 @@ TEXT = {
     f"{U}.totem_kept": ("The charge stays in the totem", "Заряд останется в тотеме", "Заряд залишиться в тотемі"),
     f"{U}.totem_charge": ("Charge: %s", "Заряд: %s", "Заряд: %s"),
     f"{U}.totem_price": ("The way home costs %s energy", "Путь домой стоит %s энергии", "Шлях додому коштує %s енергії"),
+    f"{U}.totem_free": ("The way home is free", "Путь домой бесплатный", "Шлях додому безкоштовний"),
     f"{U}.totem_short": ("Not enough charge", "Мало заряда", "Замало заряду"),
     f"{U}.totem_bind_how": ("Right-click an idol with the totem", "Нажмите ПКМ тотемом по идолу",
                             "Натисніть ПКМ тотемом по ідолу"),

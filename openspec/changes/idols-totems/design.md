@@ -129,6 +129,11 @@ in:
   their `Idol` (no change for them). For a totem `kind` is `Player` (never free, `W/src/config.rs:152-154`), and `pos`
   is the block under the player's feet. `entries` excludes no idol for a totem (the idol excludes itself, `list.rs:54`).
 - Straw: `cost(from, idol)` (answer 1). Wither: that cost x `wither_totem_price_factor` (3), saturating.
+- A short jump is free (0.3.2, the owner): in one dimension, a way of at most `free_distance` blocks (48, three chunks;
+  0 turns it off) costs 0, from an idol and by totem. The way is the one `cost.rs` measures: straight in 3D, rounded
+  up (`blocks_from`). A row whose price is 0 says "Free" (`menu.free`), as do the idols of the server; the straw
+  totem's menu says "The way home is free" (`menu.totem_free`). An empty totem does not start by holding (`use_duration`
+  sees the stack only, not the way); its menu's "Go home" takes it.
 
 ## D7. The channel
 
@@ -258,7 +263,8 @@ Nothing went into `craftorio-launcher/docs/horizon-fork.md`: no Horizon change w
 - The cross of a bound straw totem is of its look's body material: strips of the 6 x 6 px patch on the top of the idol's
   band under the neck (the `up` face of `band_high`), in the body texture. Not the base: a creeper idol stands on grey
   stone, and its body is green. Every look has that patch, and it is opaque (checked for all 48). The wither totem's
-  cross is of its dark body texture; the unbound one stays wood.
+  cross is of its dark body texture; the unbound one stays wood, and so does the cross of the straw look
+  (0.3.2, the owner: the straw idol's body is straw; `WOOD_CROSS`).
 - The shiver during a cast, with no Horizon change. The server writes a level into the held totem's
   `custom_model_data` floats while the channel runs: 1 at the start, 2 after a third, 3 after two thirds
   (`cast::shiver`), and takes it away when the channel ends in any way (`cast::clear`, `stack::still_slot`). Horizon

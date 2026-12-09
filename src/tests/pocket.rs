@@ -150,8 +150,14 @@ fn a_spot_never_jumps_free_and_the_wither_pays_three_times() {
         Kind::Wither.price(cost_from(&settings, &spot, &nether), &settings),
         9000
     );
+    // a spot is no idol of the server; only the short way is free
     let near = far("minecraft:overworld", [0, 64, 10]);
-    assert_eq!(cost_from(&settings, &spot, &near), 60);
+    assert_eq!(cost_from(&settings, &spot, &near), 0);
+    let no_free_way = Settings {
+        free_distance: 0,
+        ..settings.clone()
+    };
+    assert_eq!(cost_from(&no_free_way, &spot, &near), 60);
     let far_away = far("minecraft:overworld", [0, 64, 100_000]);
     assert_eq!(
         Kind::Wither.price(cost_from(&settings, &spot, &far_away), &settings),
@@ -317,4 +323,36 @@ fn a_charged_totem_glints_and_an_empty_one_does_not() {
     old.remove(&data::GLINT.into());
     assert!(!data::same(Some(&old), &lit));
     assert!(data::same(Some(&lit), &lit));
+}
+
+#[test]
+fn a_jump_of_at_most_48_blocks_is_free_for_idols_and_totems() {
+    let settings = Settings::default();
+    assert_eq!(settings.free_distance, 48);
+    let spot = Start::spot("minecraft:overworld", [0, 64, 0]);
+    let from_idol = Idol {
+        pos: [0, 64, 0],
+        ..idol(1, Idols::Player)
+    };
+    for (blocks, energy) in [(47, 0), (48, 0), (49, 99)] {
+        let to = far("minecraft:overworld", [0, 64, blocks]);
+        assert_eq!(cost(&settings, &from_idol, &to), energy, "{blocks} blocks from an idol");
+        assert_eq!(cost_from(&settings, &spot, &to), energy, "{blocks} blocks by totem");
+        assert_eq!(
+            Kind::Wither.price(cost_from(&settings, &spot, &to), &settings),
+            energy * 3,
+            "{blocks} blocks by wither totem"
+        );
+    }
+    // the way is straight: up and down count too
+    let above = far("minecraft:overworld", [0, 64 + 40, 30]);
+    assert_eq!(cost_from(&settings, &spot, &above), 100);
+    // another dimension is never near
+    let nether = far("minecraft:the_nether", [0, 64, 1]);
+    assert_eq!(cost_from(&settings, &spot, &nether), 3000);
+    let off = Settings {
+        free_distance: 0,
+        ..settings
+    };
+    assert_eq!(cost(&off, &from_idol, &far("minecraft:overworld", [0, 64, 1])), 51);
 }

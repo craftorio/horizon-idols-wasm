@@ -254,6 +254,7 @@ effect after a restart.
 | `emerald` | `1000` | The energy of one emerald. It is the unit of energy in both fuel modes. |
 | `fuel` | `"emeralds"` | The fuel of all idols: `"emeralds"` (the slot) or `"experience"` (the level chooser). |
 | `experience_per_emerald` | `50` | In experience mode: the points that give one emerald's energy (1 to 10 000). |
+| `free_distance` | `48` | A jump in the same dimension of at most this many blocks (the straight way, up and down too) is free, from an idol and by totem; menus say "Free". 0 turns it off. |
 | `base` | `50` | The base cost of a jump in the same dimension. |
 | `per_block` | `1` | The extra cost for each block of distance. |
 | `max_same` | `1000` | The most that a jump in the same dimension costs. |

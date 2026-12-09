@@ -15,6 +15,9 @@ emerald = 1000
 fuel = "emeralds"
 # In experience mode: the experience points that give the energy of one emerald (from 1 to 10000).
 experience_per_emerald = 50
+# In the same dimension, a jump of at most this many blocks (the straight way, up and down too) is free, from an idol
+# and by totem; 0 turns it off.
+free_distance = 48
 # In the same dimension: the base, and this much for each block of distance, up to the most.
 base = 50
 per_block = 1
@@ -116,6 +119,7 @@ pub struct Settings {
     pub emerald: u32,
     pub fuel: Mode,
     pub experience_per_emerald: u32,
+    pub free_distance: u32,
     pub base: u32,
     pub per_block: u32,
     pub max_same: u32,
@@ -143,6 +147,7 @@ impl Settings {
         emerald: 1000,
         fuel: Mode::Emeralds,
         experience_per_emerald: 50,
+        free_distance: 48,
         base: 50,
         per_block: 1,
         max_same: 1000,

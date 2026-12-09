@@ -32,6 +32,8 @@ def sticks(arm):
 # Where a look's own material is on its body texture: the top of the band under the neck, 6 x 6 px (`uv` in 16ths).
 # The base would be wrong: a creeper idol stands on grey stone, its body is green (the owner, 2026-12-09).
 MATERIAL = "band_high"
+# Looks whose cross stays wood: the straw idol's body is straw, its totem's cross is the stick (the owner, 0.3.2).
+WOOD_CROSS = {"straw"}
 # vanilla's torch: (rotation x, y, z) in each view, with the doll turned by TURN first (see display())
 TURN = [0, 0, 0]
 # in the hands the whole doll is as tall as this (a torch is 10 px)
@@ -226,7 +228,7 @@ def model(elements, textures, uv=None):
     head is wide."""
     textures = {"cross": f"{TEX}/cross", "particle": f"{TEX}/cross", **textures}
     if uv is None:
-        parts = cross(BLOCK)
+        parts = cross(round(head_wide(elements), 4))
     else:
         parts = material_cross(uv, round(head_wide(elements), 4))
         textures["particle"] = textures["body"]
@@ -338,7 +340,7 @@ def files(made, made_pictures):
     for name, idol in sorted(found.items()):
         elements, used = head(idol)
         keys = {key: idol["textures"][key] for key in sorted(used | {"body"})}
-        out[f"{MODELS}/pocket/{name}.json"] = model(elements, keys, material(idol))
+        out[f"{MODELS}/pocket/{name}.json"] = model(elements, keys, None if name in WOOD_CROSS else material(idol))
     out[f"{MODELS}/pocket/unbound.json"] = model(block(), {"block": f"{TEX}/block"})
     skull, _ = head(found[WITHER_FROM])
     dark = {key: f"{TEX}/wither_{key}" for key in ("body", "head", "eye")}

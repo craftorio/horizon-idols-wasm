@@ -44,7 +44,12 @@ pub fn cost_from(settings: &Settings, start: &Start, to: &Idol) -> u32 {
     if start.dimension != to.dimension {
         return settings.other_dimension;
     }
-    let way = blocks_from(start, to).saturating_mul(settings.per_block);
+    let blocks = blocks_from(start, to);
+    // a short jump is free (the owner, 0.3.2); 0 turns it off
+    if blocks <= settings.free_distance {
+        return 0;
+    }
+    let way = blocks.saturating_mul(settings.per_block);
     settings.base.saturating_add(way).min(settings.max_same)
 }
 

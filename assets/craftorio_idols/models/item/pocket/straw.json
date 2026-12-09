@@ -1,7 +1,7 @@
 {
   "textures": {
     "cross": "craftorio_idols:item/pocket/cross",
-    "particle": "craftorio_idols:block/straw_idol/body",
+    "particle": "craftorio_idols:item/pocket/cross",
     "body": "craftorio_idols:block/straw_idol/body",
     "head": "craftorio_idols:block/straw_idol/head"
   },
@@ -21,57 +21,57 @@
       "faces": {
         "north": {
           "uv": [
-            12.5,
-            0.0,
-            12.8,
-            1.5
+            0,
+            0,
+            2,
+            10
           ],
-          "texture": "#body"
+          "texture": "#cross"
         },
         "south": {
           "uv": [
-            12.8,
-            0.0,
-            13.1,
-            1.5
+            2,
+            0,
+            4,
+            10
           ],
-          "texture": "#body"
+          "texture": "#cross"
         },
         "east": {
           "uv": [
-            13.1,
-            0.0,
-            13.4,
-            1.5
+            4,
+            0,
+            6,
+            10
           ],
-          "texture": "#body"
+          "texture": "#cross"
         },
         "west": {
           "uv": [
-            13.4,
-            0.0,
-            13.7,
-            1.5
+            6,
+            0,
+            8,
+            10
           ],
-          "texture": "#body"
+          "texture": "#cross"
         },
         "up": {
           "uv": [
-            13.7,
-            0.0,
-            14.0,
-            0.3
+            8,
+            0,
+            10,
+            2
           ],
-          "texture": "#body"
+          "texture": "#cross"
         },
         "down": {
           "uv": [
-            13.7,
-            0.3,
-            14.0,
-            0.6
+            8,
+            2,
+            10,
+            4
           ],
-          "texture": "#body"
+          "texture": "#cross"
         }
       }
     },
@@ -90,57 +90,61 @@
       "faces": {
         "north": {
           "uv": [
-            12.5,
-            0.6,
-            13.25,
-            0.825
+            0,
+            0,
+            1.5,
+            5.0
           ],
-          "texture": "#body"
+          "texture": "#cross",
+          "rotation": 90
         },
         "south": {
           "uv": [
-            12.5,
-            0.9,
-            13.25,
-            1.125
+            2,
+            0,
+            3.5,
+            5.0
           ],
-          "texture": "#body"
+          "texture": "#cross",
+          "rotation": 90
         },
         "up": {
           "uv": [
-            12.5,
-            1.2,
-            13.25,
-            1.425
+            4,
+            0,
+            5.5,
+            5.0
           ],
-          "texture": "#body"
+          "texture": "#cross",
+          "rotation": 90
         },
         "down": {
           "uv": [
-            12.8,
-            0.3,
-            13.55,
-            0.525
+            6,
+            0,
+            7.5,
+            5.0
           ],
-          "texture": "#body"
+          "texture": "#cross",
+          "rotation": 90
         },
         "east": {
           "uv": [
-            13.7,
-            0.6,
-            13.925,
-            0.825
+            8,
+            0,
+            9.5,
+            1.5
           ],
-          "texture": "#body"
+          "texture": "#cross"
         },
         "west": {
           "uv": [
-            13.7,
-            0.9,
-            13.925,
-            1.125
+            8,
+            2,
+            9.5,
+            3.5
           ],
-          "texture": "#body"
+          "texture": "#cross"
         }
       }
     },

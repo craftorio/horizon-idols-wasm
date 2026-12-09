@@ -276,3 +276,18 @@ fn a_long_comment_breaks_between_words() {
     let short = craftorio_ui::Label::key("craftorio_idols.menu.totem_bind");
     assert_eq!(wrap(Language::En, short.clone(), 100.0), vec![short]);
 }
+
+#[test]
+fn the_straw_totems_cross_is_wood_and_the_others_are_of_their_material() {
+    let stick = |name: &str| {
+        let model = json(&format!("assets/craftorio_idols/models/item/pocket/{name}.json"));
+        model["elements"][0]["faces"]["north"]["texture"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    };
+    assert_eq!(stick("straw"), "#cross");
+    assert_eq!(stick("unbound"), "#cross");
+    assert_eq!(stick("creeper"), "#body");
+    assert_eq!(stick("desert"), "#body");
+}

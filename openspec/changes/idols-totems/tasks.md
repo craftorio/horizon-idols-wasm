@@ -112,3 +112,8 @@ the same build on both sides or a fresh world, and stop with a message that name
       items (y 145 in both hands); the face inward in third person (y 90); the slot icon 13 px with a margin; a frame
       shows the face. Check: in game `face-idol-*`, `face-totem-*` (before, after), `inward-*`, `torch2-*` (every look
       on one wall, the hotbar), `torch-glint-*`.
+- [x] 6.6 0.3.2: the totem bound to a straw idol has the wooden cross, as the unbound one (`WOOD_CROSS`). Check:
+      `src/tests/pocket_menu.rs`; in game `woodcross-*`: the straw look beside the unbound totem and other looks.
+- [x] 6.7 0.3.2: a jump of at most `free_distance` blocks (48) is free, from idols and by totem; "Free" in the menus.
+      Check: `src/tests/pocket.rs` (`a_jump_of_at_most_48_blocks_is_free_for_idols_and_totems`, 47/48/49); in game
+      `free-*`: a near and a far row, the straw totem's menu near its idol.

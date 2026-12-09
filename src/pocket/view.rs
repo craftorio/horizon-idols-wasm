@@ -193,7 +193,11 @@ fn straw(view: &View) -> Node {
     let why = match view.target {
         Some(idol) => {
             let price = home_price(view.start, idol, view.settings);
-            parts.push(label(fit(view.lang, key("totem_price", vec![number(price)]), INNER)));
+            let text = match price {
+                0 => key("totem_free", Vec::new()),
+                _ => key("totem_price", vec![number(price)]),
+            };
+            parts.push(label(fit(view.lang, text, INNER)));
             (price > view.held.charge).then_some("totem_short")
         }
         None => {

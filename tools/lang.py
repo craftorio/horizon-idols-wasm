@@ -46,6 +46,8 @@ TEXT = {
     f"{M}.menu.empty": ("No other idols yet", "Других идолов пока нет", "Інших ідолів поки немає"),
     # an idol in the list: how far it is
     f"{M}.menu.blocks": ("%s m", "%s м", "%s м"),
+    # the price of a jump that costs nothing: a short one, or from an idol of the server
+    f"{M}.menu.free": ("Free", "Бесплатно", "Безкоштовно"),
     f"{M}.menu.km": ("%s km", "%s км", "%s км"),
     f"{M}.dimension.overworld": ("Overworld", "Верхний мир", "Верхній світ"),
     f"{M}.dimension.the_nether": ("Nether", "Незер", "Незер"),

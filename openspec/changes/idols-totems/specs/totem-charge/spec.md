@@ -52,3 +52,18 @@ nearest, all dimensions, never a departure idol. A jump SHALL cost the idols' pr
 
 - **WHEN** a player in the Overworld picks a Nether idol of his list, with the default settings
 - **THEN** the jump costs 9000
+
+### Requirement: A short jump is free
+
+A jump inside one dimension of at most `free_distance` blocks (48 by default, the straight way between the start and
+the idol, up and down too, rounded up) SHALL cost nothing: from an idol, by straw totem and by wither totem (three
+times nothing). A longer jump SHALL cost as before (50 and 1 a block, at most 1000; another dimension 3000).
+`free_distance = 0` SHALL turn it off. The menus SHALL say "Free" in place of the price of such a jump (en, ru, uk).
+
+#### Scenario: Near and far
+
+- **WHEN** a player jumps 47 or 48 blocks from an idol, by straw totem or by wither totem
+- **THEN** the jump costs nothing, and the list row or the straw totem's menu says "Free"
+- **WHEN** the way is 49 blocks
+- **THEN** it costs 99 (the wither totem 297)
+

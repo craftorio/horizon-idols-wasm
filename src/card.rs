@@ -215,7 +215,12 @@ fn column(children: Vec<Node>) -> Node {
 fn second(view: &Seen, entry: &Entry, room: f32, [cost, way, place]: [&str; 3]) -> Node {
     let idol = &entry.idol;
     let measured = |text: &str| width(text) as f32;
-    let price = entry.cost.to_string();
+    // a jump that costs nothing says so (the owner, 0.3.2)
+    let price = if entry.cost == 0 {
+        resolve(&view.lang, &key("free", Vec::new()))
+    } else {
+        entry.cost.to_string()
+    };
     let left = |at: &str| room - MARK - 1.0 - measured(&price) - measured(at) - 2.0 * SPACE;
     let mut at = format!("{}, {}", idol.pos[0], idol.pos[2]);
     if left(&at) < MARK {
