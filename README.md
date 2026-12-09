@@ -84,8 +84,7 @@ An idol is two blocks tall: a head on a body with a glowing heart, on a base.
   brick and blackstone, dragons of purpur and obsidian, skeletons, an iron golem and a witch.
 - **Craft** a Straw Idol: an ender pearl, two emeralds, four wheat and two planks give one. All other looks
   come from the world: the villages, the old altars of the wild and the altars deep in the caves. A few are for
-  operators only (`/idols place`): the witch, the plain cow and sheep, the Nether piglin, and the oak, stone,
-  sandstone and terracotta villagers and smiths. An idol keeps its look when its owner breaks it and places it again.
+  operators only (`/idols place`): the plain cow and sheep, and the admin Global and Departure idols. An idol keeps its look when its owner breaks it and places it again.
 
 ![The crafting table with the Straw Idol's recipe: wheat in the four side cells, an ender pearl on top, an emerald in the
 middle and below it, a plank in each bottom corner, and two Straw Idols as the result.](docs/media/recipe.webp)
@@ -147,10 +146,12 @@ altars have the creeper and the skeleton idols.*
 End.*
 
 - **Every new village** gets a small altar beside a street, in its own style: plains, desert, savanna, snowy and
-  taiga. About one village idol in ten is an iron golem; copper and diamond villagers are rare.
+  taiga. About one village idol in ten is an iron golem, and about one in ten is a rare villager or smith of
+  the village's own material: oak in the plains, stone in the taigas, sandstone in the deserts, terracotta in the
+  savannas. Copper and diamond villagers are rare too.
 - **Old altars in the wild** are rare, and each land has its own: pigs, cows and sheep in the plains, a fox or a wolf
-  in the forests and taigas, a frog in the swamps, a goat in the mountains, a polar bear in the snow, a desert idol in
-  the sand, piglins in the Nether and dragons in the End. Overworld altars keep away from the spawn and from villages.
+  in the forests and taigas, a frog or, one in four, a witch in the swamps, a goat in the mountains, a polar bear in the snow, a desert idol in
+  the sand, piglins of netherrack and blackstone in the Nether and dragons in the End. Overworld altars keep away from the spawn and from villages.
 - **Altars of the deep** stand on the floor of big caves, from y −40 to y 24, with two lanterns, and only there you
   find the creeper and the skeleton: a skeleton or a creeper of stone (the most common), a bone skeleton, and the rare
   plain skeleton and green creeper. Above y 0 the ruin is of cobblestone, below it of deepslate. They are rarer than
@@ -354,7 +355,8 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
 ## What's new
 
 - **0.4.0**: altars of the deep: the creeper and the skeleton idols in big caves, with 38 new names of the depths.
-  Only new chunks get them.
+  Only new chunks get them. Also in the world now: the oak, stone, sandstone and terracotta villagers and smiths
+  (rare, about one village altar in ten), the witch in swamps (one in four) and the netherrack piglin in the Nether.
 - **0.3.6**: the wooden cross and the unbound totem's block are light oak.
 - **0.3.5**: the cross is four of the head's pixels thick (0.3.4 was far too thin).
 - **0.3.4**: the cross is as thin as two of the head's pixels, so its pixels are as big as the head's.

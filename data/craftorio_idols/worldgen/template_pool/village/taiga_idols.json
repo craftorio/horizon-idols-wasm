@@ -66,6 +66,28 @@
         },
         "projection": "rigid"
       }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_stone_on_chiseled_stone_bricks",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/weaponsmith_stone_on_chiseled_stone_bricks",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
     }
   ]
 }

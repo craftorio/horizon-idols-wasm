@@ -18,6 +18,7 @@ mod plants;
 mod pocket;
 mod pocket_menu;
 mod pour;
+mod rare_looks;
 mod rename;
 mod rules;
 mod size;

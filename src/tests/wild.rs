@@ -213,7 +213,7 @@ fn the_forest_and_the_swamp_have_their_animals_and_craftorio_biomes() {
         assert!(!all.contains(&format!("craftorio_biomes:{none}")), "{none}");
     }
     let looks = |id: &str| groups().find(|group| group.id == id).map(|group| group.looks.len());
-    assert_eq!((looks("forest"), looks("swamp")), (Some(2), Some(1)));
+    assert_eq!((looks("forest"), looks("swamp")), (Some(2), Some(2)));
 }
 
 #[test]
@@ -280,7 +280,7 @@ fn every_group_of_biomes_has_looks_and_materials() {
             vec!["mossy_cow", "pig", "mossy_sheep"],
             vec!["goat"],
             vec!["polar_bear"],
-            vec!["piglin_blackstone"]
+            vec!["nether", "piglin_blackstone"]
         ]
     );
     let set = json("data/craftorio_idols/worldgen/structure_set/wild_overworld.json");

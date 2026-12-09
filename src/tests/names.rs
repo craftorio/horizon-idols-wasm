@@ -151,6 +151,15 @@ fn the_name_fits_the_place() {
         "skeleton",
     ];
     assert_eq!(looks.map(of), ["swamp", "nether", "end", "end", "dungeon", "dungeon"]);
+    // the new looks of the villages take the village names, the witch the swamp's, the netherrack piglin the Nether's
+    let villagers = [
+        "villager_oak",
+        "weaponsmith_stone",
+        "villager_sandstone",
+        "weaponsmith_terracotta",
+    ];
+    assert_eq!(villagers.map(of), ["village"; 4]);
+    assert_eq!(["witch", "nether"].map(of), ["swamp", "nether"]);
     // the frog by its group, the fox and the wolf in the woodland names of the meadows
     assert_eq!(["frog", "fox", "wolf"].map(of), ["swamp", "meadow", "meadow"]);
     for look in ["pig", "frog", "fox", "wolf"] {

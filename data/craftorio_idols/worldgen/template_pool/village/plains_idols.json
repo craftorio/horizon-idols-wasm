@@ -68,6 +68,28 @@
       }
     },
     {
+      "weight": 20,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_oak_on_stripped_oak_wood",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/weaponsmith_oak_on_stripped_oak_wood",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
       "weight": 10,
       "element": {
         "element_type": "minecraft:single_pool_element",

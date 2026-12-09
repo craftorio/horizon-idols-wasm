@@ -24,6 +24,28 @@
       }
     },
     {
+      "weight": 20,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/villager_terracotta_on_yellow_terracotta",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "craftorio_idols:village/idol/weaponsmith_terracotta_on_yellow_terracotta",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
       "weight": 10,
       "element": {
         "element_type": "minecraft:single_pool_element",

@@ -291,20 +291,7 @@ fn a_deep_start_asks_for_its_biome_at_its_heights() {
 #[test]
 fn every_look_comes_from_somewhere() {
     // the looks that only an operator places (`/idols place`); the README names them
-    let only_operators = [
-        "nether",
-        "villager_oak",
-        "villager_sandstone",
-        "villager_stone",
-        "weaponsmith_oak",
-        "weaponsmith_sandstone",
-        "weaponsmith_stone",
-        "villager_terracotta",
-        "weaponsmith_terracotta",
-        "cow",
-        "sheep",
-        "witch",
-    ];
+    let only_operators = ["cow", "sheep"];
     let table = json("assets/craftorio_idols/world.json");
     let mut placed: BTreeSet<String> = groups()
         .flat_map(|g| g.looks.keys().map(|l| l.name().to_owned()))
