@@ -48,30 +48,40 @@ and never waits silently. Screenshots go to `../horizon-work/screenshots/<NN>-id
 
 ## 4. CUI core and the build (other repositories)
 
-- [ ] 4.1 `../horizon-ui`: the change `cui-core-crate` to its task 3.4 (its task 1.1 is done by task 1 here). Check:
+- [x] 4.1 `../horizon-ui`: the change `cui-core-crate` to its task 3.4 (its task 1.1 is done by task 1 here). Check:
       its tasks 2 and 3 are ticked; Knockout, Curios and Iron Chests build unchanged (its task 5.1).
-- [ ] 4.2 `../craftorio-launcher/scripts/horizon-wasm-mod.sh` (design decision 4); `scripts/horizon-mods.sh` calls it.
+      Done by `cui-core-crate` (78572ea..2b8c6de): its tasks 2 to 5 are ticked.
+- [x] 4.2 `../craftorio-launcher/scripts/horizon-wasm-mod.sh` (design decision 4); `scripts/horizon-mods.sh` calls it.
       Check: the `.hmod` of Carry and Held Lights is the same as before (`cmp`, or its `[wasm] sha512`); `bash -n` and
       `shellcheck` are clean.
-- [ ] 4.3 `../craftorio-launcher/scripts/horizon-mods-deps.py`: a line for a mod id listed twice. Check: a test copy of
+      Done 2026-12-09 (craftorio-launcher 0f53f78): Carry and Held Lights give the same `.hmod` as the old way (`cmp`).
+- [x] 4.3 `../craftorio-launcher/scripts/horizon-mods-deps.py`: a line for a mod id listed twice. Check: a test copy of
       `mods.toml` with `craftorio_idols` in `[[native]]` and `[[wasm]]` prints the line and exits 1; the real file
       prints nothing.
+      Done 2026-12-09 (craftorio-launcher 8bdddaf): "craftorio_idols is listed 2 times (native, wasm): list it once", exit 1.
 
 ## 5. The move to wasm
 
-- [ ] 5.1 `Cargo.toml`: `craftorio_ui = { package = "craftorio-ui", path = "../horizon-ui", default-features = false }`;
+- [x] 5.1 `Cargo.toml`: `craftorio_ui = { package = "craftorio-ui", path = "../horizon-ui", default-features = false }`;
       version `0.2.0`. `horizon-mod.toml`: no `[native]`, no `[dependencies]`, the top comment says WebAssembly, version
       `0.2.0`. Check: `make check`.
-- [ ] 5.2 `src/lib.rs`: the forwards of design decision 2. Check: `make check`; `src/lib.rs` under 300 lines, or the
+      Done (17ca83f) without `default-features = false`: the crate has no Cargo features (`cui-core-crate`, after
+      the spike), and on wasm32 it has no native mod.
+- [x] 5.2 `src/lib.rs`: the forwards of design decision 2. Check: `make check`; `src/lib.rs` under 300 lines, or the
       forwards are in `src/forward.rs`.
-- [ ] 5.3 `src/tests/forwards.rs`: each name of the core's `hooks::FORWARDS` has a call. Check: it passes; with one
+      Done: `src/lib.rs` has 283 lines.
+- [x] 5.3 `src/tests/forwards.rs`: each name of the core's `hooks::FORWARDS` has a call. Check: it passes; with one
       forward taken out it fails and names the hook.
-- [ ] 5.4 `tools/lang.py`: the core's `craftorio_ui.*` keys (without `craftorio_ui.demo.*`) in en, ru, uk; a Rust test
+      Done: with `screen_room` taken out it fails with `src/lib.rs does not forward the CUI hooks ["screen_room"]`.
+- [x] 5.4 `tools/lang.py`: the core's `craftorio_ui.*` keys (without `craftorio_ui.demo.*`) in en, ru, uk; a Rust test
       against `craftorio_ui::lang::core()`. Check: `make declare`; `tools/idols.py --check .` is clean; the test fails
       with one key taken out of `ru_ru.json`.
-- [ ] 5.5 `Makefile`: `make wasm OUT=<dir>` calls `../craftorio-launcher/scripts/horizon-wasm-mod.sh`;
+      Done (4d4c67d): the test is `cui_texts_are_in_the_lang_files` in `src/tests/forwards.rs`; without
+      `craftorio_ui.cancel` in `ru_ru.json` it fails, and `tools/idols.py --check .` says the file differs.
+- [x] 5.5 `Makefile`: `make wasm OUT=<dir>` calls `../craftorio-launcher/scripts/horizon-wasm-mod.sh`;
       `scripts/license-copies.sh` keeps its check. Check: it writes `craftorio_idols.hmod`; `git status` stays clean
       (no `mod.wasm`, no `[wasm]` in the checkout); `mod.wasm` size in the report.
+      Done (f11243c): `mod.wasm` 15.9 MB, `craftorio_idols.hmod` 5.1 MB; a build takes about 3 minutes.
 
 ## 6. The wasm mod in game
 
