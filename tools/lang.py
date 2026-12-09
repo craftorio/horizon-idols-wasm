@@ -81,11 +81,22 @@ TEXT = {
     **places.TEXT,
 }
 
+# The texts of CUI's core, built into this mod (craftorio_ui::lang::core() of ../horizon-ui; a Rust test keeps them the
+# same). The keys keep CUI's prefix.
+CUI = {
+    "craftorio_ui.checked": ("checked", "отмечено", "позначено"),
+    "craftorio_ui.not_checked": ("not checked", "не отмечено", "не позначено"),
+    "craftorio_ui.back": ("Back", "Назад", "Назад"),
+    "craftorio_ui.close": ("Close", "Закрыть", "Закрити"),
+    "craftorio_ui.done": ("Done", "Готово", "Готово"),
+    "craftorio_ui.cancel": ("Cancel", "Отмена", "Скасувати"),
+}
+
 
 def files(looks, crafted):
     """{relative path: JSON value} of the language files, with the names of the looks. The item is called as the look that
     players craft."""
-    text = {**TEXT, **{f"{M}.look.{look['id']}": look["name"] for look in looks}}
+    text = {**TEXT, **CUI, **{f"{M}.look.{look['id']}": look["name"] for look in looks}}
     # Jade's names: a block's name in one value of a property
     text.update({f"block.{M}.idol.style.{key.rsplit('.', 1)[1]}": names for key, names in text.items() if key.startswith(f"{M}.look.")})
     text[f"block.{M}.idol"] = text[f"{M}.look.{crafted}"]
