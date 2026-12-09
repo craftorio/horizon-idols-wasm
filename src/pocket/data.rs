@@ -12,6 +12,7 @@ const KEY: &str = crate::NAMESPACE;
 const CHARGE: &str = "charge";
 const BOUND: &str = "bound";
 const HOME: &str = "home";
+const NEAR: &str = "near";
 
 /// A totem's state. A missing or wrong key reads as none.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -22,6 +23,9 @@ pub struct Held {
     pub bound: Option<u32>,
     /// The wither totem's home, by its registry id.
     pub home: Option<u32>,
+    /// The way to the idol or home is free from where the holder stood at the last check (`free_distance`): the
+    /// server writes it once a second, so that an empty totem can start by holding (`can_hold` sees the stack only).
+    pub near: bool,
 }
 
 fn int(data: &Compound, key: &str) -> Option<u32> {
@@ -44,6 +48,7 @@ pub fn read(components: Option<&Compound>) -> Held {
         charge: int(ours, CHARGE).unwrap_or(0),
         bound: int(ours, BOUND),
         home: int(ours, HOME),
+        near: int(ours, NEAR) == Some(1),
     }
 }
 
@@ -61,6 +66,9 @@ pub fn patch(components: Option<&Compound>, held: Held, look: Option<&str>, shiv
         if let Some(id) = id {
             ours.insert(key.into(), Tag::Int(id as i32));
         }
+    }
+    if held.near {
+        ours.insert(NEAR.into(), Tag::Int(1));
     }
     custom.insert(KEY.into(), Tag::Compound(ours));
     let mut out = Compound::new();

@@ -10,6 +10,8 @@ import math
 import random
 import re
 
+import wither_art  # noqa: E402
+
 from PIL import Image
 
 M = "craftorio_idols"
@@ -29,9 +31,10 @@ def sticks(arm):
     """The stick and an arm `arm` px long, across the middle."""
     return [{"name": "stick", "from": [7, 0, 7], "to": [9, TOP, 9]},
             {"name": "arm", "from": [8 - arm / 2, ARM_Y[0], 7.25], "to": [8 + arm / 2, ARM_Y[1], 8.75]}]
-# Where a look's own material is on its body texture: the top of the band under the neck, 6 x 6 px (`uv` in 16ths).
-# The base would be wrong: a creeper idol stands on grey stone, its body is green (the owner, 2026-12-09).
-MATERIAL = "band_high"
+# Where a look's own body is on its body texture: the sides of the idol's four pillars, side by side 16 x 10 px, with
+# the body's spots, stripes and moss (0.3.3; a small patch of the band lost them: the cow's cross was plain). The base
+# would be wrong: a creeper idol stands on grey stone, its body is green (the owner, 2026-12-09).
+PILLARS = "pillar_"
 # Looks whose cross stays wood: the straw idol's body is straw, its totem's cross is the stick (the owner, 0.3.2).
 WOOD_CROSS = {"straw"}
 # vanilla's torch: (rotation x, y, z) in each view, with the doll turned by TURN first (see display())
@@ -47,8 +50,6 @@ THIRD = [0, 90, 0]
 GUI_HEIGHT = 13.0
 # The stick's tones, darkest first: our own, near vanilla's stick.
 STICK = [(0x4A, 0x35, 0x12), (0x68, 0x4E, 0x1E), (0x89, 0x67, 0x27), (0x9C, 0x7A, 0x36)]
-# The wither skull's tones, darkest first: a soft charcoal with the grain of the bone skull, never pure black.
-DARK = [(0x14, 0x14, 0x16), (0x1F, 0x1F, 0x22), (0x2C, 0x2C, 0x30), (0x3A, 0x3A, 0x3F), (0x48, 0x48, 0x4E)]
 WITHER_FROM = "skeleton_bone"
 TEX = f"{M}:item/pocket"
 MODELS = f"assets/{M}/models/item"
@@ -77,26 +78,32 @@ def cross(arm):
     return [stick, arm]
 
 
-def material_cross(uv, arm):
-    """The two sticks in a look's own material: strips of the patch `uv` (10 x 10 px) of its body texture, so the
-    cross of a desert totem is the desert idol's sandstone."""
+def material_cross(uv, arm, texture="#body"):
+    """The two sticks in a look's own body: the region `uv` of its body texture, read as 16 x 10 px (the idol's
+    pillars side by side): the stick's four sides are four strips of 2 x 10 px, as the pillars show them, and the
+    arm's long faces four strips of 1.5 px, turned."""
     u, v = uv[0], uv[1]
-    k, kv = (uv[2] - uv[0]) / 10, (uv[3] - uv[1]) / 10
+    k, kv = (uv[2] - uv[0]) / 16, (uv[3] - uv[1]) / 10
 
     def part(x, y, w, h):
         return [round(u + x * k, 4), round(v + y * kv, 4), round(u + (x + w) * k, 4), round(v + (y + h) * kv, 4)]
     parts = sticks(arm)
-    stick = box(parts[0], "#body", {"north": part(0, 0, 2, 10), "south": part(2, 0, 2, 10), "east": part(4, 0, 2, 10),
-                                    "west": part(6, 0, 2, 10), "up": part(8, 0, 2, 2), "down": part(8, 2, 2, 2)})
-    arm = box(parts[1], "#body", {"north": part(0, 4, arm, 1.5), "south": part(0, 6, arm, 1.5),
-                                  "up": part(0, 8, arm, 1.5), "down": part(2, 2, arm, 1.5),
-                                  "east": part(8, 4, 1.5, 1.5), "west": part(8, 6, 1.5, 1.5)})
+    stick = box(parts[0], texture, {"north": part(0, 0, 2, 10), "south": part(2, 0, 2, 10), "east": part(4, 0, 2, 10),
+                                    "west": part(6, 0, 2, 10), "up": part(8, 8, 2, 2), "down": part(10, 8, 2, 2)})
+    arm = box(parts[1], texture, {"north": part(8, 0, 1.5, arm), "south": part(10, 0, 1.5, arm),
+                                  "up": part(12, 0, 1.5, arm), "down": part(14, 0, 1.5, arm),
+                                  "east": part(12, 8, 1.5, 1.5), "west": part(14, 8, 1.5, 1.5)})
+    for face in ("north", "south", "up", "down"):
+        arm["faces"][face]["rotation"] = 90
     return [stick, arm]
 
 
 def material(model):
-    """The `uv` of a look's material patch on its body texture."""
-    return next(e for e in model["elements"] if e.get("name") == MATERIAL)["faces"]["up"]["uv"]
+    """The region (`uv` in 16ths) of a look's body on its body texture: all sides of its pillars."""
+    faces = [f["uv"] for e in model["elements"] if e.get("name", "").startswith(PILLARS)
+             for name, f in e["faces"].items() if name not in ("up", "down") and f.get("texture") == "#body"]
+    return [min(min(f[0], f[2]) for f in faces), min(min(f[1], f[3]) for f in faces),
+            max(max(f[0], f[2]) for f in faces), max(max(f[1], f[3]) for f in faces)]
 
 
 def cross_picture():
@@ -223,29 +230,17 @@ def head_wide(elements):
     return max(e["to"][0] for e in elements) - min(e["from"][0] for e in elements)
 
 
-def model(elements, textures, uv=None):
+def model(elements, textures, uv=None, cross_texture="body"):
     """A totem: the cross (wood, or of the look's material at `uv`) and `elements` on it; the arm is as long as the
     head is wide."""
     textures = {"cross": f"{TEX}/cross", "particle": f"{TEX}/cross", **textures}
     if uv is None:
         parts = cross(round(head_wide(elements), 4))
     else:
-        parts = material_cross(uv, round(head_wide(elements), 4))
-        textures["particle"] = textures["body"]
+        parts = material_cross(uv, round(head_wide(elements), 4), f"#{cross_texture}")
+        textures["particle"] = textures[cross_texture]
     height = max(e["to"][1] for e in parts + elements)
     return {"textures": textures, "elements": parts + elements, "display": display(height)}
-
-
-def darker(picture):
-    """A picture of the bone skull in the wither's charcoal: the same grain, by lightness."""
-    out = Image.new("RGBA", picture.size, (0, 0, 0, 0))
-    for x in range(picture.size[0]):
-        for y in range(picture.size[1]):
-            r, g, b, a = picture.getpixel((x, y))
-            if a:
-                light = (r * 299 + g * 587 + b * 114) / 255000
-                out.putpixel((x, y), DARK[min(4, int(light * 5))] + (a,))
-    return out
 
 
 def looks(out):
@@ -343,15 +338,16 @@ def files(made, made_pictures):
         out[f"{MODELS}/pocket/{name}.json"] = model(elements, keys, None if name in WOOD_CROSS else material(idol))
     out[f"{MODELS}/pocket/unbound.json"] = model(block(), {"block": f"{TEX}/block"})
     skull, _ = head(found[WITHER_FROM])
-    dark = {key: f"{TEX}/wither_{key}" for key in ("body", "head", "eye")}
-    out[f"{MODELS}/pocket/wither.json"] = model(skull, dark, material(found[WITHER_FROM]))
+    dark = {key: f"{TEX}/wither_{key}" for key in ("body", "head", "eye")} | {"soul": wither_art.SOUL}
+    out[f"{MODELS}/pocket/wither.json"] = model(skull, dark, wither_art.SOUL_UV, "soul")
     source = found[WITHER_FROM]["textures"]
     for key in ("body", "head", "eye"):
         rel = "assets/{}/textures/{}.png".format(*source[key].split(":"))
         picture = made_pictures[rel]
         # the wither's eyes are dark holes; the skeleton's glow
-        eyes = Image.new("RGBA", picture.size, DARK[0] + (255,))
-        pictures[f"{PICTURES}/wither_{key}.png"] = eyes if key == "eye" else darker(picture)
+        top = wither_art.tops(skull, key, picture.size[0])
+        pictures[f"{PICTURES}/wither_{key}.png"] = (wither_art.holes(picture.size) if key == "eye"
+                                                    else wither_art.darker(picture, top))
     # compact: each look's model repeats in every pose
     out[f"assets/{M}/items/straw_totem.json"] = compact(selector(sorted(found)))
     out[f"assets/{M}/items/wither_totem.json"] = compact({"model": shivering(leaf("wither"))})

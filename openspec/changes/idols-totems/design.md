@@ -62,7 +62,11 @@ in:
   - `items/wither_totem.json` and `models/item/pocket/wither.json`: the cross with our own wither head (answer 12):
     a black skull of 8 x 8 x 8 pixels like a wither skeleton's, made as the idol heads are (`W/art-source/models/heads/`,
     the same scale and texture style: whole pixels, a face of vanilla's 8 x 8 layout, the grain of its material), with
-    dark eye holes. Its texture is painted by `W/tools/pocket.py`, not vanilla's skull item.
+    dark eye holes. Its texture is painted by `W/tools/pocket.py`, not vanilla's skull item. 0.3.3 (the owner): the
+    skull is the bone skeleton idol's, its lightness stretched over seven dark greys as dark as a wither skeleton's
+    skull, so that the sockets, the nose and the teeth read; the eye holes are black and the top faces two steps
+    lighter (`W/tools/wither_art.py`). The cross is of vanilla's soul sand (`minecraft:block/soul_sand`), the wither's
+    own block.
   - `display` for each: upright in the fist like a torch, tilted in the slot, small on the ground.
   A test checks that every row of `looks.json` has its case and its model, and that the output is committed (as
   `W/src/tests/generated.rs` does for the idols).
@@ -132,8 +136,11 @@ in:
 - A short jump is free (0.3.2, the owner): in one dimension, a way of at most `free_distance` blocks (48, three chunks;
   0 turns it off) costs 0, from an idol and by totem. The way is the one `cost.rs` measures: straight in 3D, rounded
   up (`blocks_from`). A row whose price is 0 says "Free" (`menu.free`), as do the idols of the server; the straw
-  totem's menu says "The way home is free" (`menu.totem_free`). An empty totem does not start by holding (`use_duration`
-  sees the stack only, not the way); its menu's "Go home" takes it.
+  totem's menu says "The way home is free" (`menu.totem_free`). An empty totem starts by holding too (0.3.3, the owner):
+  `use_duration` sees the stack only, so once a second the inventory tick writes `near` into the held totem's data
+  when its way costs nothing from where the player stands (`cast::free_way`), and `can_hold` takes some charge or
+  `near`. Far away the press opens the menu with the price and the reason. A stale `near` is cleared at once when the
+  server refuses the jump. Only the totem in the main hand is checked, as for the rest of that tick.
 
 ## D7. The channel
 
@@ -260,11 +267,12 @@ Nothing went into `craftorio-launcher/docs/horizon-fork.md`: no Horizon change w
   at the top. The head is the idol's head made smaller by `min(0.7, 5 / its width)`; the arm is as long as the head is
   wide (the unbound block: 5 px). In the hands the whole doll (stick and head) is made 11 px tall in first person, with
   its foot where the torch's foot is (`tools/pocket.py`, `gripped`).
-- The cross of a bound straw totem is of its look's body material: strips of the 6 x 6 px patch on the top of the idol's
-  band under the neck (the `up` face of `band_high`), in the body texture. Not the base: a creeper idol stands on grey
-  stone, and its body is green. Every look has that patch, and it is opaque (checked for all 48). The wither totem's
-  cross is of its dark body texture; the unbound one stays wood, and so does the cross of the straw look
-  (0.3.2, the owner: the straw idol's body is straw; `WOOD_CROSS`).
+- The cross of a bound straw totem is of its look's body: its sides are the sides of the idol's four pillars, side by
+  side 16 x 10 px of the body texture, as the idol shows them, with the body's spots, stripes and moss (0.3.3, the
+  owner: a 6 x 6 patch of the band under the neck made the cow's cross plain). Not the base: a creeper idol stands on
+  grey stone, and its body is green. Every look has that region, opaque (checked for all 48). The wither totem's
+  cross is of soul sand (0.3.3; it was its dark body texture); the unbound one stays wood, and so does the cross of the
+  straw look (0.3.2, the owner: the straw idol's body is straw; `WOOD_CROSS`).
 - The shiver during a cast, with no Horizon change. The server writes a level into the held totem's
   `custom_model_data` floats while the channel runs: 1 at the start, 2 after a third, 3 after two thirds
   (`cast::shiver`), and takes it away when the channel ends in any way (`cast::clear`, `stack::still_slot`). Horizon

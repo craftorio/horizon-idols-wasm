@@ -2,8 +2,10 @@
 M = "craftorio_idols"
 U = f"{M}.menu"
 TEXT = {
-    f"item.{M}.straw_totem": ("Straw Totem", "Соломенный тотем", "Солом'яний тотем"),
-    f"item.{M}.wither_totem": ("Wither Totem", "Тотем иссушителя", "Тотем візера"),
+    # named as vanilla's Totem of Undying (the owner, 0.3.3); the item ids stay straw_totem and wither_totem
+    f"item.{M}.straw_totem": ("Totem of Teleportation", "Тотем телепортации", "Тотем телепортації"),
+    f"item.{M}.wither_totem": ("Wither Totem of Teleportation", "Тотем телепортации иссушителя",
+                               "Тотем телепортації візера"),
     # the tooltip
     f"{M}.totem.bound": ("Leads to: %s", "Ведёт к: %s", "Веде до: %s"),
     f"{M}.totem.unbound": ("Not bound", "Не привязан", "Не прив'язаний"),
@@ -12,7 +14,8 @@ TEXT = {
     f"{M}.totem.charge": ("Charge: %s energy", "Заряд: %s энергии", "Заряд: %s енергії"),
     # the menu
     f"{U}.totem_unbound": ("Not bound", "Не привязан", "Не прив'язаний"),
-    f"{U}.totem_wither": ("Wither Totem", "Тотем иссушителя", "Тотем візера"),
+    f"{U}.totem_wither": ("Wither Totem of Teleportation", "Тотем телепортации иссушителя",
+                          "Тотем телепортації візера"),
     f"{U}.totem_home": ("Home: %s", "Дом: %s", "Дім: %s"),
     f"{U}.totem_hint": ("No home: press a house", "Нет дома: нажмите домик", "Без дому: тисніть будиночок"),
     f"{U}.totem_gems": ("Charge with emeralds", "Зарядить изумрудами", "Зарядити смарагдами"),

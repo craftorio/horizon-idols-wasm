@@ -1,10 +1,11 @@
 {
   "textures": {
     "cross": "craftorio_idols:item/pocket/cross",
-    "particle": "craftorio_idols:item/pocket/wither_body",
+    "particle": "minecraft:block/soul_sand",
     "body": "craftorio_idols:item/pocket/wither_body",
     "head": "craftorio_idols:item/pocket/wither_head",
-    "eye": "craftorio_idols:item/pocket/wither_eye"
+    "eye": "craftorio_idols:item/pocket/wither_eye",
+    "soul": "minecraft:block/soul_sand"
   },
   "elements": [
     {
@@ -22,57 +23,57 @@
       "faces": {
         "north": {
           "uv": [
-            12.5,
             0.0,
-            12.8,
-            1.5
+            0.0,
+            2.0,
+            16.0
           ],
-          "texture": "#body"
+          "texture": "#soul"
         },
         "south": {
           "uv": [
-            12.8,
+            2.0,
             0.0,
-            13.1,
-            1.5
+            4.0,
+            16.0
           ],
-          "texture": "#body"
+          "texture": "#soul"
         },
         "east": {
           "uv": [
-            13.1,
+            4.0,
             0.0,
-            13.4,
-            1.5
+            6.0,
+            16.0
           ],
-          "texture": "#body"
+          "texture": "#soul"
         },
         "west": {
           "uv": [
-            13.4,
+            6.0,
             0.0,
-            13.7,
-            1.5
+            8.0,
+            16.0
           ],
-          "texture": "#body"
+          "texture": "#soul"
         },
         "up": {
           "uv": [
-            13.7,
-            0.0,
-            14.0,
-            0.3
+            8.0,
+            12.8,
+            10.0,
+            16.0
           ],
-          "texture": "#body"
+          "texture": "#soul"
         },
         "down": {
           "uv": [
-            13.7,
-            0.3,
-            14.0,
-            0.6
+            10.0,
+            12.8,
+            12.0,
+            16.0
           ],
-          "texture": "#body"
+          "texture": "#soul"
         }
       }
     },
@@ -91,57 +92,61 @@
       "faces": {
         "north": {
           "uv": [
-            12.5,
-            0.6,
-            13.25,
-            0.825
+            8.0,
+            0.0,
+            9.5,
+            8.0
           ],
-          "texture": "#body"
+          "texture": "#soul",
+          "rotation": 90
         },
         "south": {
           "uv": [
-            12.5,
-            0.9,
-            13.25,
-            1.125
+            10.0,
+            0.0,
+            11.5,
+            8.0
           ],
-          "texture": "#body"
+          "texture": "#soul",
+          "rotation": 90
         },
         "up": {
           "uv": [
-            12.5,
-            1.2,
-            13.25,
-            1.425
+            12.0,
+            0.0,
+            13.5,
+            8.0
           ],
-          "texture": "#body"
+          "texture": "#soul",
+          "rotation": 90
         },
         "down": {
           "uv": [
-            12.8,
-            0.3,
-            13.55,
-            0.525
+            14.0,
+            0.0,
+            15.5,
+            8.0
           ],
-          "texture": "#body"
+          "texture": "#soul",
+          "rotation": 90
         },
         "east": {
           "uv": [
-            13.7,
-            0.6,
-            13.925,
-            0.825
+            12.0,
+            12.8,
+            13.5,
+            15.2
           ],
-          "texture": "#body"
+          "texture": "#soul"
         },
         "west": {
           "uv": [
-            13.7,
-            0.9,
-            13.925,
-            1.125
+            14.0,
+            12.8,
+            15.5,
+            15.2
           ],
-          "texture": "#body"
+          "texture": "#soul"
         }
       }
     },

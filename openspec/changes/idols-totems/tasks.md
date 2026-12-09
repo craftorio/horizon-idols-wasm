@@ -117,3 +117,12 @@ the same build on both sides or a fresh world, and stop with a message that name
 - [x] 6.7 0.3.2: a jump of at most `free_distance` blocks (48) is free, from idols and by totem; "Free" in the menus.
       Check: `src/tests/pocket.rs` (`a_jump_of_at_most_48_blocks_is_free_for_idols_and_totems`, 47/48/49); in game
       `free-*`: a near and a far row, the straw totem's menu near its idol.
+- [x] 6.8 0.3.3: an empty totem starts by holding when its way is free (`near`, written once a second). Check:
+      `src/tests/pocket.rs` (`an_empty_totem_holds_when_its_way_is_free`); in game `hold-free-*`: near home a hold
+      jumps, far away a hold opens the menu with the reason.
+- [x] 6.9 0.3.3: the wither totem: a soul sand cross and a skull in dark greys with sockets, nose, teeth and a lighter
+      top (`tools/wither_art.py`). Check: in game `wither2-*` beside vanilla's wither skeleton skull (hand, third
+      person, frame, placed, hotbar). README: the totems' text and a "What's new" section for 0.3.0 to 0.3.3.
+- [x] 6.10 0.3.3: the cross of the pillars' region of the body texture (spots, moss); the names "Totem of
+      Teleportation" and "Wither Totem of Teleportation"; README pictures. Check: in game `looks-pairs-*` (every
+      look's idol beside its totem), `show-*`.

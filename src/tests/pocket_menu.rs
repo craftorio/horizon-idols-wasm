@@ -72,6 +72,7 @@ fn go_home_is_grey_unbound_and_with_too_little_charge() {
         charge: 100,
         bound: Some(1),
         home: None,
+        near: false,
     };
     let tree = view::tree(&view(Kind::Straw, poor, &settings, &start, Some(base), &[]), Page::Main);
     let go = tree.find(GO).unwrap();
@@ -99,6 +100,7 @@ fn the_wither_list_has_a_house_in_each_row_and_fits() {
         charge: 5000,
         bound: None,
         home: Some(2),
+        near: false,
     };
     let tree = view::tree(
         &view(Kind::Wither, held, &settings, &start, all.get(2), &list),

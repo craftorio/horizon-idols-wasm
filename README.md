@@ -27,6 +27,7 @@ travel stones: every idol has a look of its land, the name of a place, and a hea
 - [Totems: an idol in your pocket](#totems-an-idol-in-your-pocket)
 - [Whose idol is it?](#whose-idol-is-it)
 - [For server owners](#for-server-owners)
+- [What's new](#whats-new)
 - [Compatibility, licence and credits](#compatibility-licence-and-credits)
 
 ## At a glance
@@ -176,8 +177,10 @@ idol.
 
 - **Emeralds** are the fuel by default. Right-click an idol with emeralds in your hand, put them into the slot of its
   menu, or feed it with a hopper. An emerald gives 1000 energy, and an idol holds up to 64 of them.
-- **A jump** costs 50 energy and 1 more for each block, at most 1000 (one emerald) inside one dimension. A jump into
-  another dimension costs 3000.
+- **A short jump is free**: up to 48 blocks (three chunks) inside one dimension, from an idol and by totem; the menus
+  say "Free" (a setting).
+- **A longer jump** costs 50 energy and 1 more for each block, at most 1000 (one emerald) inside one dimension. A jump
+  into another dimension costs 3000.
 - **Jumps from a global or a departure idol** of the server are free (a setting).
 - Nothing is lost while an idol waits. When you break your own idol, the emeralds in its slot drop.
 
@@ -215,21 +218,60 @@ stay. A swap costs 3 experience levels (a setting). Who may take the fuel out of
 
 Two items take you to an idol from anywhere, with no idol under your feet. Each one carries its own charge.
 
-- **The Straw Totem** is a cross of sticks with a plain block of wood on top, a head not yet carved. Craft it with
-  wheat on top, sticks and an ender pearl below. Hold it and right-click an idol: a screen asks whether to bind the
-  totem to it. A bound totem wears the head of its idol on a cross of the idol's material. It leads to that one idol
-  only. In the hand a totem is as big as a torch.
-- **The Wither Totem** is a straw totem crafted with a nether star. It wears our own black skull and starts empty. Its
-  menu is the list of the idols you know, with a house beside each row: press a house to make that idol the totem's
-  home, press it again to clear it. It jumps to any idol of the list, and into other dimensions too.
+![First person in a clearing with three idols before a mossy wall: the right hand holds a Totem of Teleportation with
+the head of a desert idol, glinting with its charge; the left hand holds a Wither Totem of Teleportation with a dark
+grey skull.](docs/media/totem-hands.webp)
+
+*Both totems in the hands: a bound straw totem (right) and a wither totem (left).*
+
+- **The Totem of Teleportation** (the straw totem) is a cross of sticks with a plain block of wood on top, a head not
+  yet carved. Craft it with wheat on top, sticks and an ender pearl below. Hold it and right-click an idol: a screen
+  asks whether to bind the totem to it. A bound totem wears the head of its idol on a cross of the idol's body, with
+  its spots and moss. It leads to that one idol only. In the hand a totem is as big as a torch.
+- **The Wither Totem of Teleportation** is a Totem of Teleportation crafted with a nether star. It wears our own wither
+  skull in dark greys, on a cross of soul sand, and starts empty. Its menu is the list of the idols you know, with a
+  house beside each row: press a house to make that idol the totem's home, press it again to clear it. It jumps to any
+  idol of the list, and into other dimensions too.
+
+![Two crafter screens. Above: wheat in the top middle cell, a stick, an ender pearl and a stick in the middle row, a
+stick below the pearl, and a Totem of Teleportation as the result. Below: a Totem of Teleportation and a nether star,
+and a Wither Totem of Teleportation as the result.](docs/media/totem-recipes.webp)
+
+*The recipes: the straw totem (above) and the wither totem (below, shapeless).*
+
+![Nine item frames in a row on a mossy stone brick wall: an unbound totem with a plain wooden head, then totems with
+the heads of a desert, creeper, oak villager, cow, fox, end and straw idol, each on a cross of its idol's body, and a
+wither totem at the end.](docs/media/totem-row.webp)
+
+*An unbound totem, seven bound looks and a wither totem.*
+
 - **Charge** a totem in its menu: right-click in the air. The emerald button takes emeralds from your inventory (or, on
   experience servers, levels). The charge never comes out again. A charged totem glints.
-- **Go**: press "Go home" in the menu, or hold the right button for four seconds. The view narrows, a bar fills and
-  the totem shivers; a step, a hit or letting go cancels the jump, and a cancel costs nothing. The price is the idols'
-  price from where you stand; the Wither Totem pays three times as much. After a jump the totem rests for 30 seconds.
+
+![Two menus side by side. Left: the straw totem's menu with the idol Silk Tent 7 m away, a charge of 5000, "The way home
+is free" and a "Go home" button. Right: the wither totem's list, its home Silk Tent, a charge of 9000, and three idols
+with "Free" and the distance, each with a house button; the house of Silk Tent is lit.](docs/media/totem-menus.webp)
+
+*The straw totem's menu (left) and the wither totem's list with the houses (right).*
+
+- **Go**: press "Go home" in the menu, or hold the right button for four seconds (an empty totem holds too when its
+  way is free). The view narrows, a bar fills and the totem shivers; a step, a hit or letting go cancels the jump, and
+  a cancel costs nothing. The price is the idols' price from where you stand; the wither totem pays three times as
+  much. After a jump the totem rests for 30 seconds.
+
+![First person during a cast: the view is narrowed, the bar "To Silk Tent" is half full in purple, and purple particles
+rise; the totem is in the right hand.](docs/media/totem-cast.webp)
+
+*Holding the button: the cast to the idol Silk Tent, half done.*
+
 - **Give it away**: a totem takes anyone who holds it to its idol or home, even one he never learned. Arriving teaches
   it to him.
 - **A broken idol**: when the bound idol is broken, the straw totem is unbound and keeps its charge.
+
+![Third person, from the front: a player in a clearing holds a totem in each hand, the heads turned inward, toward
+him; the idols and the mossy wall are behind him.](docs/media/totem-third.webp)
+
+*In third person the totems' faces turn inward.*
 
 ## Whose idol is it?
 
@@ -290,6 +332,18 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
 - The list of all idols is in `<world>/horizon-mod-data/craftorio_idols/idols.json`.
 - A data pack can replace the structure sets `craftorio_idols:wild_overworld`, `wild_swamp`, `wild_nether` and
   `wild_end`.
+
+## What's new
+
+- **0.3.3**: the totems are named as vanilla's Totem of Undying: the Totem of Teleportation and the Wither Totem of
+  Teleportation (the item ids stay). An empty totem starts by holding the button when its way is free. The wither totem
+  has a cross of soul sand and a skull in the dark greys of a wither skeleton's, with a lighter top.
+- **0.3.2**: a jump of up to 48 blocks in one dimension is free (`free_distance`), and the menus say "Free". A totem
+  bound to a straw idol has a wooden cross.
+- **0.3.1**: the totems are as big as a torch and held like one; the heads are smaller and face you; the cross is of
+  the idol's material, and an unbound totem has a block of wood on top. A totem shivers during a cast, and a charged
+  one glints.
+- **0.3.0**: the straw totem and the wither totem: jump to an idol from anywhere.
 
 ## Compatibility, licence and credits
 

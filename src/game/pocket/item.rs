@@ -21,7 +21,7 @@ pub fn can_hold(kind: Kind, held: Held) -> bool {
         Kind::Straw => held.bound,
         Kind::Wither => held.home,
     };
-    target.is_some() && held.charge > 0
+    target.is_some() && (held.charge > 0 || held.near)
 }
 
 fn holdable(host: &dyn mod_api::Host, stack: &ItemStack) -> bool {
@@ -53,7 +53,7 @@ impl mod_api::ItemPart for PocketItem {
     }
 
     /// Once a second, the held totem: a straw totem whose idol is gone is unbound (it keeps its charge, and the action
-    /// bar says so), and the tooltip follows a rename.
+    /// bar says so), the tooltip follows a rename, and the stack says whether its way is free from here (`near`).
     fn inventory_tick(&self, host: &mut dyn ServerHost, event: &mut InventoryTickEvent<'_>) {
         let second = super::super::state::with(|state| state.totems.ticks % 20 == 0);
         if !event.selected || !second {
@@ -68,7 +68,8 @@ impl mod_api::ItemPart for PocketItem {
         let Some(now) = stack::read(&*host, event.stack) else {
             return;
         };
-        let held = refreshed(now.kind, now.held);
+        let mut held = refreshed(now.kind, now.held);
+        held.near = cast::free_way(&*host, player, now.kind, held);
         if let Some(stack) = stack::made(now.kind, &now.stack, held)
             && let Some(living) = host.living(player.entity())
             && living

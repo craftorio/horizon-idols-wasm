@@ -67,3 +67,11 @@ times nothing). A longer jump SHALL cost as before (50 and 1 a block, at most 10
 - **WHEN** the way is 49 blocks
 - **THEN** it costs 99 (the wither totem 297)
 
+#### Scenario: An empty totem near home
+
+- **WHEN** a player holds the button with an empty straw totem within `free_distance` of its idol, or an empty wither
+  totem within it of its home
+- **THEN** the channel starts and the jump costs nothing
+- **WHEN** he is farther away
+- **THEN** the totem's menu opens, with the price and "Not enough charge"
+

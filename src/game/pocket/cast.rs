@@ -8,6 +8,7 @@ use super::{menu, stack};
 use crate::cost::cost_from;
 use crate::pocket::Kind;
 use crate::pocket::channel::{self, Seen, Step, Why};
+use crate::pocket::data::Held;
 use crate::pocket::view::Page;
 use crate::registry::{Idol, Kind as Idols};
 use craftorio_ui::{BarColor, Hud, Label, server};
@@ -125,6 +126,11 @@ fn target(host: &mut dyn ServerHost, player: PlayerRef, kind: Kind, id: u32, hom
     listed.then_some(idol)
 }
 
+/// Whether the way of a totem with `held` to its idol or home costs nothing from where the player stands.
+pub fn free_way(host: &dyn ServerHost, player: PlayerRef, kind: Kind, held: Held) -> bool {
+    stack::target(kind, held).is_some_and(|idol| price(host, player, kind, &idol) == Some(0))
+}
+
 /// The price from where the player stands, and whether the charge pays it.
 fn price(host: &dyn ServerHost, player: PlayerRef, kind: Kind, idol: &Idol) -> Option<u32> {
     let start = menu::spot(host, player)?;
@@ -141,6 +147,14 @@ fn begin(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand, id: u32, held
         return;
     };
     if price(&*host, player, now_held.kind, &idol).is_none_or(|price| price > now_held.held.charge) {
+        // a stale "near" let the hold start: the stack forgets it now, not at the next second
+        if now_held.held.near {
+            let held = Held {
+                near: false,
+                ..now_held.held
+            };
+            stack::write(host, player, hand, held);
+        }
         return text::tell(host, player, SHORT);
     }
     let (Some(at), Some(level)) = (player.entity().position(&*host), player.level(&*host)) else {

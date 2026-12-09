@@ -38,7 +38,8 @@ fn each_key_reads_and_wrong_types_read_as_none() {
         Held {
             charge: 2500,
             bound: Some(4),
-            home: None
+            home: None,
+            near: false,
         }
     );
     let mut negative = Compound::new();
@@ -52,6 +53,7 @@ fn a_patch_round_trips_and_keeps_other_custom_data() {
         charge: 3000,
         bound: Some(12),
         home: Some(3),
+        near: false,
     };
     let before = custom(Compound::new());
     let patch = data::patch(
@@ -355,4 +357,36 @@ fn a_jump_of_at_most_48_blocks_is_free_for_idols_and_totems() {
         ..settings
     };
     assert_eq!(cost(&off, &from_idol, &far("minecraft:overworld", [0, 64, 1])), 51);
+}
+
+#[test]
+fn an_empty_totem_holds_when_its_way_is_free() {
+    use crate::game::pocket::item::can_hold;
+    let empty = Held {
+        bound: Some(3),
+        home: Some(3),
+        ..Held::default()
+    };
+    let near = Held { near: true, ..empty };
+    for kind in Kind::ALL {
+        assert!(!can_hold(kind, empty), "{kind:?}: empty and far opens the menu");
+        assert!(can_hold(kind, near), "{kind:?}: empty and near holds");
+        assert!(can_hold(kind, Held { charge: 1, ..empty }), "{kind:?}: charged holds");
+        assert!(
+            !can_hold(
+                kind,
+                Held {
+                    near: true,
+                    ..Held::default()
+                }
+            ),
+            "{kind:?}: no idol, no hold"
+        );
+    }
+    // the flag goes with the stack, and goes away
+    let patch = data::patch(None, near, None, 0, Vec::new());
+    assert!(data::read(Some(&patch)).near);
+    let off = data::patch(Some(&patch), empty, None, 0, Vec::new());
+    assert!(!data::read(Some(&off)).near);
+    assert!(!data::same(Some(&patch), &off));
 }

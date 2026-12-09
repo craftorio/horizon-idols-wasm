@@ -2,9 +2,9 @@
 
 ### Requirement: Two totems, each with a reason
 
-The mod SHALL add the straw totem and the wither totem, one item in a stack each. The straw totem SHALL be the way
-home to one idol that a player chose, from anywhere. The wither totem SHALL be the idols' list without an idol, at
-three times the price, for the late game.
+The mod SHALL add the straw totem and the wither totem, one item in a stack each. The straw totem SHALL be the way home
+to one idol that a player chose, from anywhere. The wither totem SHALL be the idols' list without an idol, at three
+times the price, for the late game.
 
 #### Scenario: Craft a straw totem
 
@@ -48,3 +48,14 @@ wither totem's home or "No home", in the player's language.
 
 - **WHEN** the owner of the bound idol renames it
 - **THEN** the totem's tooltip shows the new name within a second while the totem is in the hand
+
+### Requirement: The totems' names
+
+In the game the straw totem SHALL be named "Totem of Teleportation" (ru "Тотем телепортации", uk "Тотем
+телепортації") and the wither totem "Wither Totem of Teleportation" (ru "Тотем телепортации иссушителя", uk "Тотем
+телепортації візера"), as vanilla's Totem of Undying. The item ids SHALL stay `straw_totem` and `wither_totem`.
+
+#### Scenario: An old stack
+
+- **WHEN** a player has a straw totem from 0.3.2
+- **THEN** it is the same item, named "Totem of Teleportation", with its charge and its idol

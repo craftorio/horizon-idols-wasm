@@ -54,7 +54,8 @@ straw one stays the everyday item.
 
 ## What changes
 
-1. **Two items** `craftorio_idols:straw_totem` ("Straw Totem", «Соломенный тотем», «Солом'яний тотем») and
+1. **Two items** (0.3.3: named "Totem of Teleportation" and "Wither Totem of Teleportation", see the spec
+   totem-item) `craftorio_idols:straw_totem` ("Straw Totem", «Соломенный тотем», «Солом'яний тотем») and
    `craftorio_idols:wither_totem` ("Wither Totem", «Тотем иссушителя», «Тотем візера»); one in a stack; their
    recipes; their models: a cross of sticks with a head (spec `totem-item`, design D1, D2).
 2. **Binding** of the straw totem at an idol, through a confirm screen (spec `totem-binding`, design D3).
