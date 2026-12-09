@@ -16,12 +16,13 @@ and never waits silently. Screenshots go to `../horizon-work/screenshots/<NN>-id
 
 ## 1. The spike (before everything else)
 
-- [ ] 1.1 Scratch copies of `horizon-ui` and `horizon-idols` in `../horizon-work/idols-wasm-spike/`, changed as design
+- [x] 1.1 Scratch copies of `horizon-ui` and `horizon-idols` in `../horizon-work/idols-wasm-spike/`, changed as design
       decision 1 says. Check: `git status` is clean in both repositories and in `../horizon`.
-- [ ] 1.2 Build the copy of Idols as wasm. Check: the report has the errors by kind and the size of `mod.wasm`.
-- [ ] 1.3 Load it on the wasm side. Check: no refusal in the log; screenshots `spike-creative.png`, `spike-fox-ears.png`
-      (the tall loader), `spike-savanna-pig.png` (the tint), `spike-wild-altar.png` (a structure type).
-- [ ] 1.4 Write "Spike result" in `design.md` (kind, count, fix). Stop and report to the owner if a fix needs a Horizon
+- [x] 1.2 Build the copy of Idols as wasm. Check: the report has the errors by kind and the size of `mod.wasm`.
+- [x] 1.3 Load it on the wasm side. Check: no refusal in the log; screenshots `spike-creative.png`, `spike-fox-ears.png`
+      (the tall loader), `spike-savanna-pig.png` (the tint), `spike-wild-altar.png` (a structure type). Done
+      2026-12-09: the tall loader is the witch's (`spike-witch-hat.png`), see "Spike result".
+- [x] 1.4 Write "Spike result" in `design.md` (kind, count, fix). Stop and report to the owner if a fix needs a Horizon
       change or one of the workarounds of "If the spike finds a gap". Check: `openspec validate idols-wasm-port --strict`.
 
 ## 2. The native baseline

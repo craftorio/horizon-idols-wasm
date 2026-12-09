@@ -3,6 +3,18 @@
 Paths: `../horizon-idols/...` is the native source at `8f98a8c`; `../horizon/...` is Horizon `18bf2b72be`; a path
 without a prefix is in this repository after the copy (task 3), the same as in `../horizon-idols`.
 
+## The owner's answers (2026-12-09)
+
+All six open questions of `proposal.md` are answered as recommended (`../craftorio-launcher/docs/decisions.md`, "Idols
+moves to a new wasm repository"):
+
+1. A plain copy of `horizon-idols` at one commit, no history.
+2. `horizon-idols` is frozen from the copy's commit; a needed fix goes into both; it is archived after the switch.
+3. The art and its generator (`tools/`, `art-source/`) move here.
+4. The name `horizon-idols-wasm` until publishing.
+5. Wait for the CUI core crate (decision 2, option A).
+6. One release switch after the parity check (decision 5).
+
 ## Feasibility
 
 "Proven" means one of our shipped wasm mods uses it. "Engine test" means Horizon's own wasm tests cover it. "Offered"
@@ -21,11 +33,11 @@ test of a wasm mod uses it yet.
 | Fuel slot, hoppers | `src/game/mod.rs:55-66`, `src/game/handler.rs:7` | `block_container`, `block_capability_before_game(&ITEMS, ..)` | engine test (`fixture/src/capability_registration.rs:68-85`) |
 | Menus: fuel and list | `src/game/mod.rs:51-52`, `src/game/block.rs:195,212`, `src/game/ui.rs:136` | `menu_part`, `open_mod_menu(.., MenuReplace::InPlace)` | engine test (`wire-loopback/tests/wire_loopback/menu_replace.rs`, `menu_slot_rules.rs`, `menu_transfer.rs`) |
 | List panel | `src/lib.rs:174-179` | `screen_render_background`, `DrawContext` | offered; drawing is proven (Armed Villagers) |
-| Models over two blocks | `src/tall.rs:31`, `src/lib.rs:144-162`; 5 models name the loader | `register_model_loaders`, `bake_model_loader`, `ModelLoaderQuad` | offered, **not tested on wasm**: the bake runs on the resource loader (`../horizon/crates/horizon-client-render/src/mod_model_loaders.rs:27-37,44-62`) |
-| Plants in the biome's colour | `src/tint.rs:14`, `src/lib.rs:149-155` | `register_block_tint_sources`, `TintLayer` | offered, **not tested on wasm** (`TintLayer` has `Wire`, `../horizon/crates/horizon-mod-vocab/src/block/block_tint.rs:215-216`) |
+| Models over two blocks | `src/tall.rs:31`, `src/lib.rs:144-162`; 5 models name the loader | `register_model_loaders`, `bake_model_loader`, `ModelLoaderQuad` | **works on wasm** (spike, "Spike result"); the bake runs on the resource loader (`../horizon/crates/horizon-client-render/src/mod_model_loaders.rs:27-37,44-62`) |
+| Plants in the biome's colour | `src/tint.rs:14`, `src/lib.rs:149-155` | `register_block_tint_sources`, `TintLayer` | **works on wasm** (spike); `TintLayer` has `Wire` (`../horizon/crates/horizon-mod-vocab/src/block/block_tint.rs:215-216`) |
 | Particles | `src/game/glow.rs:24-27,90`, `src/game/travel.rs:157`; 12 files in `assets/craftorio_idols/particles/` | `particle_key`, `ParticleOptions::simple` | proven (`../horizon-armedvillagers/src/server/care.rs:10`) |
 | Creative tab | `src/game/creative.rs:28`; `data/craftorio_idols/horizon/creative_tab/` | `build_creative_mode_tab_contents` | proven (`../horizon-armedvillagers/src/hooks.rs:110`) |
-| Wild altars | `src/game/wild.rs:32`; 9 structures, 4 structure sets in `data/craftorio_idols/worldgen/` | `register_structure_type`, `StructurePiece`, `WorldgenHost` | offered, docs say yes (`../horizon/docs/modding/src/how-to/world/structure-types.md:37`), not tested by a mod of ours |
+| Wild altars | `src/game/wild.rs:32`; 9 structures, 4 structure sets in `data/craftorio_idols/worldgen/` | `register_structure_type`, `StructurePiece`, `WorldgenHost` | **works on wasm** (spike); docs say yes (`../horizon/docs/modding/src/how-to/world/structure-types.md:37`) |
 | Village altars | `data/craftorio_idols/worldgen/template_pool/village/*.json` (`horizon:add_to`, `lithostitched:guaranteed`) | data only, read by the engine | the same for both kinds |
 | The list of all idols | `src/game/state.rs:103-130` | `world_data_files().read/write` | proven (`../horizon-griefprotection/src/game/mod.rs:88`) |
 | A player's learned idols, the guard | `src/game/known.rs:9`, `src/game/guard.rs:16` | `AttachmentType` with a codec | proven (`../horizon-carry/src/lib.rs:31`) |
@@ -185,7 +197,54 @@ and no new tick over 50 ms. The numbers go into "Timing result".
 
 ## Spike result
 
-To be filled by task 1.
+Run of 2026-12-09 on Horizon `18bf2b72be`, `horizon-idols` `8f98a8c`, `horizon-ui` `c81779e` (scratch copies in
+`../horizon-work/idols-wasm-spike/`, removed after the run). The client: a native build with the CUI mod only, the
+wasm `.hmod` in `horizon-mods/`, a fresh creative world, seed 7. Screenshots:
+`../horizon-work/screenshots/180-idols-wasm-spike/`.
+
+The build, by error kind:
+
+| Kind | Count | Fix |
+|---|---|---|
+| A call not on wasm | 0 | - |
+| An atomic refused at link | 0 | - |
+| A path crate refused | 0 | the mod tool takes `../horizon-ui` beside the staged mod |
+| `#[horizon_mod]` in the dependency | 1: `rust-lld: duplicate symbol: __horizon_mod_hooks` (CUI and Idols) | the core has no `#[horizon_mod]` |
+| The same, with only the macro switched off | 1: `E0046 missing subscribed` (the macro writes `subscribed` of `impl Hooks`) | the core gives its hooks as plain functions, not an `impl Hooks` (the spike: an inherent `impl Mod` with the same methods) |
+| The payload codec | 0 | - |
+| The module size | `mod.wasm` 15.9 MB, `.hmod` 5.1 MB | under the 64 MiB limit; the first start compiles it in 7.4 s, then the cache |
+
+In game, by call:
+
+| Call | Check | Result | Screenshot |
+|---|---|---|---|
+| Load | no refusal in the log, no "Mods are missing" | **works**: "wasm mods loaded (1)", screen "playing" | - |
+| `build_creative_mode_tab_contents` | the Idols tab with every look | **works** | `spike-creative.png` |
+| `register_model_loaders`, `bake_model_loader` (`craftorio_idols:tall`) | the witch's hat above the two blocks | **works**: the hat's quads above 32 px are drawn | `spike-witch-hat.png` |
+| `register_block_tint_sources`, `TintLayer` | moss and grass of an idol in the biome's colour | **works**: plains green, savanna olive | `spike-witch-hat.png` (plains), `spike-savanna-pig.png` |
+| `register_structure_type` (`craftorio_idols:wild_idol`) | `/locate structure craftorio_idols:wild_plains`, the ruin there | **works**: found at 717 blocks; the ruin, its pillars and a pig idol | `spike-wild-altar.png` |
+| CUI built in: server `open`, payload `craftorio_idols:cui_s2c`, screen hooks | the fuel menu and the list | **works**: title, fuel slot, bar, rows | `spike-menu-1.png`, `spike-menu-list.png` |
+| CUI built in: input hook, payload `craftorio_idols:cui_c2s`, server event | a click on a row | **works**: the player travels to the idol | `spike-menu-travel.png` |
+| `/idols place`, learning an idol (attachment) | the command and a right-click | **works** | `spike-menu-list.png` |
+
+Differences from the plan:
+
+- Decision 1 and task 1.3 name a fox's ears for the loader. At `8f98a8c` only the 5 witch models name
+  `craftorio_idols:tall`; the fox's ears fit in two blocks. The check used the witch (`spike-witch-hat.png`, in place of
+  `spike-fox-ears.png`).
+- The CUI copy also needed: its ids in the host's namespace (`craftorio_idols:cui_s2c`, `cui_c2s`, `cui_hud`), and no
+  demo menu (its data is `craftorio_ui`'s). The core crate's `Ids` (decision 2) covers this.
+- **The native CUI mod cannot have Cargo features.** Horizon's launcher refuses a native mod with a non-empty
+  `[features]` table: `E_NATIVE_FEATURES` (`../horizon/launcher/src/native_mods/prebuilt.rs:94-100`); seen in this
+  run with the `[features]` of `cui-core-crate` in progress. So "the core with `default-features = false`" (decision 2,
+  task 5.1) needs another switch in `horizon-ui`: for example `#[cfg(not(target_arch = "wasm32"))]` on the native
+  mod's `#[horizon_mod]` impl, or the core as its own crate in a folder of `horizon-ui`. This is `cui-core-crate`'s
+  choice; task 5.1 follows it.
+
+Not checked in the spike: the time of a resource reload (F3+T) with the tall models; the second start (cached
+module); the CUI text keys `craftorio_ui.*` (the copy had none; no missing text was seen in the idol menus).
+
+No Horizon change is needed for task 1.
 
 ## Timing result
 
