@@ -248,4 +248,29 @@ No Horizon change is needed for task 1.
 
 ## Timing result
 
-To be filled by tasks 2.1 and 7.1.
+Run of 2026-12-09 on Horizon `18bf2b72be`, an Apple laptop, the client offscreen at 960x540. Native: `horizon-idols`
+`8f98a8c` with `horizon-ui` `2b8c6de`. Wasm: this repository's `.hmod` (the build of task 5.5). A fresh world of seed 7
+for each run; each scene is 60 s, `/tick query` every 5 s (each answer is the mean of the last 100 ticks). Two runs on
+each side, in turn. One player: the second player was left out of the timing (the two-player scenes of task 6.2 ran,
+untimed).
+
+| Scene | Native mean MSPT, run 1 / 2 | Wasm mean MSPT, run 1 / 2 | Wasm − native |
+|---|---|---|---|
+| (a) idle beside 10 idols | 7.35 / 7.25 ms | 7.35 / 6.92 ms | 0.00 / −0.33 ms |
+| (b) mining stone beside an idol | 9.61 / 10.09 ms | 9.38 / 8.75 ms | −0.23 / −1.34 ms |
+| (c) mining an idol not his own | 9.33 / 10.22 ms | 9.37 / 9.64 ms | +0.04 / −0.58 ms |
+| (d) a wild altar loaded | 7.84 / 8.24 ms | 8.15 / 8.18 ms | +0.31 / −0.06 ms |
+
+- The budget (+0.5 ms mean) holds in every scene. The differences are inside the noise of one side between its two
+  runs (up to 0.9 ms).
+- Ticks over 50 ms: the worst 100-tick P99 is over 50 ms in every scene on both sides (native 56-382 ms, wasm 61-94
+  ms): the machine runs the integrated server and the client together. The wasm side has no spike the native side
+  does not have.
+- `/modprofile` on the native side, the whole timing run (about 5 minutes, ns): `server_tick` 2645 calls, mean 27 µs,
+  max 9.2 ms (the first one); `level_tick_post` 1556, mean 9 µs; `player_break_speed` 19, mean 16 µs;
+  `block_break_progress_update` 17, mean 0.9 µs; `block_entity_client_tick` 2265, mean 2.6 µs. All of Idols: 99.5 ms
+  in 5 minutes. The wasm side has no per-hook numbers (`/modprofile` covers native mods only; the row in
+  craftorio-launcher `docs/horizon-fork.md`).
+- Client, `horizon-ctl bench 20`, run 2 (CPU frame time; the offscreen client is capped near 29 fps): the list menu
+  open, native 10.37 ms, wasm 10.67 ms; no menu, native 9.86 ms, wasm 10.55 ms. Run 1: list open (the menu missed on
+  the native side, so not compared), no menu 9.79 ms native, 10.22 ms wasm.

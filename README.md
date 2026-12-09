@@ -43,9 +43,10 @@ travel stones: every idol has a look of its land, the name of a place, and a hea
 
 ## Installation
 
-You need Horizon and two native mods, Craftorio UI and Craftorio Idols, on the server and on every client. The steps
-for single player, a server and a build from source are in [docs/INSTALL.md](docs/INSTALL.md); they are written so that
-an AI agent can follow them too.
+Craftorio Idols is one WebAssembly file, `craftorio_idols.hmod`: the same file for every system, with nothing to
+compile and no other mod to install. Put it on the server and on every client. The steps for single player, a server
+and a build from source are in [docs/INSTALL.md](docs/INSTALL.md); they are written so that an AI agent can follow them
+too.
 
 ## Idols and their looks
 
@@ -265,7 +266,7 @@ no new ones go in. Back in emerald mode the energy from experience stays and is 
 ## Compatibility, licence and credits
 
 - **Game:** Horizon for Minecraft Java Edition 26.3. The mod is needed on the server and on the client.
-- **Needs:** only Craftorio UI (`craftorio_ui`), the library of its menu.
+- **Needs:** no other mod. The menu's library, Craftorio UI, is built into the file.
 - **Works with, all optional:** Grief Protection (an idol in a claim is the claim owner's), Carry (its default
   settings do not pick idols up; an older `craftorio_carry.toml` adds `"craftorio_idols:*"` to `deny`), Knockout (a
   player downed by an idol's wither can be helped up), Craftorio Spawn (puts a global idol on the spawn's pedestal),

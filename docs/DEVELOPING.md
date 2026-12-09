@@ -1,8 +1,8 @@
 # Developing Craftorio Idols
 
 This page is for people who build or change the mod. The player's page is `README.md`; the rules for agents are in
-`AGENTS.md`. The behaviour is planned in the OpenSpec change `openspec/changes/idols-core/` (and `idols-worldgen` in
-horizon-vanillaworld).
+`AGENTS.md`. The behaviour was planned in the OpenSpec change `idols-core` of craftorio/horizon-idols (and
+`idols-worldgen` in horizon-vanillaworld); the move to WebAssembly is `openspec/changes/idols-wasm-port/` here.
 
 ## Building and testing
 
@@ -13,8 +13,12 @@ horizon-vanillaworld).
   A test checks that its output is committed.
 - `make preview OUT=<folder>` draws preview PNGs of the textures and the model faces, without the game
   (`tools/preview.py`, `tools/render.py`).
-- The client with the mod: craftorio-launcher's `scripts/horizon-native-client.sh` with `../horizon-ui` and this
-  repository.
+- `make wasm OUT=<folder>` writes `<folder>/craftorio_idols.hmod`. It needs the checkouts `../horizon` (the game the
+  mod is built for) and `../horizon-ui` (CUI's core, built in) beside this one; craftorio-launcher's
+  `scripts/horizon-wasm-mod.sh` copies all three into `../horizon/target/craftorio-mods/` and builds there.
+- A test client: craftorio-launcher's `scripts/horizon-native-client.sh` with `../horizon-ui` only, and the `.hmod` in
+  the game folder's `horizon-mods/` (`mod.craftorio_idols:true` in `horizon-mods.txt`). Never build that client with
+  craftorio/horizon-idols, the old native mod: both have the id `craftorio_idols`.
 
 ## A new look
 

@@ -3,13 +3,16 @@
 Craftorio Idols (`craftorio_idols`): a mod for Horizon (Minecraft 26.3 in Rust, our fork `craftorio/horizon`).
 Stone idols with a glowing core, one for each biome: our waystones.
 
-The behaviour is the OpenSpec change `openspec/changes/idols-core/`. Agents also read
+It moved here from `craftorio/horizon-idols` at `8f98a8c` (the native mod, now frozen): the OpenSpec change
+`openspec/changes/idols-wasm-port/`. The behaviour was planned in `idols-core` there. Agents also read
 `../craftorio-launcher/docs/agent-rules.md`.
 
 ## Layout
 
-- A native mod with `side = "both"`. Its one dependency is CUI (`../horizon-ui`). Links to Grief Protection, Carry,
-  Knockout and Craftorio Spawn are optional: commands and settings, no code.
+- A WebAssembly mod with `side = "both"`, no dependency. CUI's core is built in from `../horizon-ui` (a path crate,
+  ids `craftorio_idols:cui_s2c` and `cui_c2s`): `src/lib.rs` calls each of CUI's hooks first (`src/tests/forwards.rs`
+  checks it), and its texts are in our lang files (`tools/lang.py`). Links to Grief Protection, Carry, Knockout and
+  Craftorio Spawn are optional: commands and settings, no code.
 - Rules without the game, tested in `src/tests/`: `style.rs`, `charge.rs`, `fuel.rs`, `cost.rs`, `config.rs`, `name.rs`,
   `place_name.rs` (which name of `assets/craftorio_idols/names/` an idol gets),
   `made_name.rs` (names of two parts, when a list is in use),
@@ -43,8 +46,11 @@ The behaviour is the OpenSpec change `openspec/changes/idols-core/`. Agents also
 
 - `make check` with Rust 1.99.1 (the Makefile sets `RUSTUP_TOOLCHAIN`). The build goes into the shared target
   `../horizon-work/cargo-target` (`.cargo/config.toml`). No Rust or Python file is longer than 400 lines.
-- The client with the mod: craftorio-launcher's `scripts/horizon-native-client.sh` with `../horizon-ui ../horizon-idols`, in a
-  work folder of our own under `../horizon-work/`.
+- `make wasm OUT=<folder>` builds `craftorio_idols.hmod` (craftorio-launcher's `scripts/horizon-wasm-mod.sh`; it needs
+  `../horizon` and `../horizon-ui` beside this checkout, and leaves the checkout clean).
+- The test client: craftorio-launcher's `scripts/horizon-native-client.sh` with `../horizon-ui` only (never with
+  `../horizon-idols`: the same mod id), in a work folder of our own under `../horizon-work/`; the `.hmod` goes into the
+  game folder's `horizon-mods/`, with `mod.craftorio_idols:true` in `horizon-mods.txt`.
 - Screenshots of game tests go to `../horizon-work/screenshots/<NN>-idols-<topic>/`.
 
 ## Rules

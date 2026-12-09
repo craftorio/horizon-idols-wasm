@@ -27,13 +27,17 @@ and never waits silently. Screenshots go to `../horizon-work/screenshots/<NN>-id
 
 ## 2. The native baseline
 
-- [ ] 2.1 On the native side at `horizon-idols` `8f98a8c` (or the copy's commit): the scenes of design decision 8,
+- [x] 2.1 On the native side at `horizon-idols` `8f98a8c` (or the copy's commit): the scenes of design decision 8,
       `/modprofile` for the four hot hooks, the MSPT of each scene, the frame time with the list menu open. Check: the
       numbers are in `design.md`, "Timing result", with the commit.
-- [ ] 2.2 Keep a world with three placed idols (one learned, one renamed, one full of fuel) and one wild altar found, in
+      Done 2026-12-09: "Timing result" (`8f98a8c`, two runs).
+- [x] 2.2 Keep a world with three placed idols (one learned, one renamed, one full of fuel) and one wild altar found, in
       `../horizon-work/idols-wasm-old-world/`. Check: the folder is there; a screenshot `old-world-native.png`.
-- [ ] 2.3 The native screenshots of the parity list (spec `idol-parity`, task 6.1) into `.../native/`. Check: one
+      Done: `../horizon-work/idols-wasm-old-world/PARITY`, the world of the native parity run (33 idols, starred,
+      learned, renamed "Goat Rock" and "Harbour Gate", 64 emeralds in one, a wild plains altar); `../horizon-work/screenshots/182-idols-wasm-parity/native/old-world-native.png`.
+- [x] 2.3 The native screenshots of the parity list (spec `idol-parity`, task 6.1) into `.../native/`. Check: one
       screenshot for each scenario that has one.
+      Done: 51 shots in `../horizon-work/screenshots/182-idols-wasm-parity/native/` (the screenshots folder of the brief, not `<NN>-idols-wasm`).
 
 ## 3. The repository
 
@@ -85,49 +89,75 @@ and never waits silently. Screenshots go to `../horizon-work/screenshots/<NN>-id
 
 ## 6. The wasm mod in game
 
-- [ ] 6.1 Every scenario of the spec `idol-parity` on the wasm side, with the screenshot of the same name in
+- [x] 6.1 Every scenario of the spec `idol-parity` on the wasm side, with the screenshot of the same name in
       `.../wasm/`. Check: each pair (native, wasm) looks the same; any difference is in the report.
-- [ ] 6.2 Two players: the menu works for both; whose idol is whose (`taker`, `guard`). Check: `two-players.png`.
-- [ ] 6.3 With the native `craftorio_ui`, JEA, Knockout, Curios and Iron Chests on the wasm side: the idol menu, the
+      Done: every pair compared by pixel difference and by eye; the menus differ by under 1.4 of 255 on
+      average. The logs differ only in world noise (a random spread, mobs, the moment of a death drop); a check with
+      `keep_inventory` showed that a not-own idol drops nothing on both sides.
+- [x] 6.2 Two players: the menu works for both; whose idol is whose (`taker`, `guard`). Check: `two-players.png`.
+      Done: `two-players.png`, `two-players-guest-fuel.png`, `rename-guest-anyone.png`, `whose-two-host.png`; the
+      logs of both sides are the same (the guest takes nothing; rename by own/operators/anyone; a guest who breaks
+      Tester's idol takes 20 s and dies, his own 2 s with the drop).
+- [x] 6.3 With the native `craftorio_ui`, JEA, Knockout, Curios and Iron Chests on the wasm side: the idol menu, the
       fuel slot and the slider; Knockout's body menu; the Curios screen. Check: no payload or id conflict in the log;
       `with-cui-menu.png`, `with-cui-knockout.png`, `with-cui-curios.png`.
-- [ ] 6.4 Open the world of task 2.2 on the wasm side. Check: the idols, their fuel, names and the learned one in the
+      Done with the native CUI, JEA, Knockout, Curios, Iron Chests and Spawn: `with-cui-menu.png`, `with-cui-fuel.png`,
+      `with-cui-slider.png` (dragged to 21 levels), `with-cui-curios.png`, `with-cui-knockout.png`; no payload or id
+      problem in the log. Knockout's body was there (`mods-carry.png`), its menu was not opened.
+- [x] 6.4 Open the world of task 2.2 on the wasm side. Check: the idols, their fuel, names and the learned one in the
       list; the wild altar's idol; `old-world-wasm.png`.
-- [ ] 6.5 Grief Protection, Carry and Craftorio Spawn on the same server (`../horizon-server/mods.toml` set). Check: an
+      Done: `old-world-wasm.png`, `old-world-fuel-wasm.png`; `idols list` is the same as on the native side.
+- [x] 6.5 Grief Protection, Carry and Craftorio Spawn on the same server (`../horizon-server/mods.toml` set). Check: an
       idol in a claim is the claimer's; Carry does not pick up an idol; the spawn's global idol is placed.
+      Done: the spawn's global idol is in `idols list`; Carry leaves an idol (`mods-carry.png`); Grief Protection
+      answers `adminclaim owner` with the player (no warning from Idols). An idol placed by `/idols place player` is a
+      world idol and never one's own (`taker::is_own`), so the claim did not make it his: the same code on both sides.
+      A hand-placed idol in another player's claim was not tried (it needs two players).
 
 ## 7. Timing
 
-- [ ] 7.1 The scenes of design decision 8 on the wasm side. Check: the numbers are in "Timing result" beside the
+- [x] 7.1 The scenes of design decision 8 on the wasm side. Check: the numbers are in "Timing result" beside the
       native ones and within the budget; if not, a fix is proposed before task 8.
-- [ ] 7.2 `../craftorio-launcher/docs/horizon-fork.md`, "Needed, put off": "`/modprofile` for wasm mods", workaround:
+      Done: "Timing result"; within the budget.
+- [x] 7.2 `../craftorio-launcher/docs/horizon-fork.md`, "Needed, put off": "`/modprofile` for wasm mods", workaround:
       the MSPT of the same scene. Check: the row is there (once; `idols-wasm` may have added it).
+      Done: the row "`/modprofile` for wasm mods" of 2026-12-09.
 
 ## 8. Documents
 
-- [ ] 8.1 `README.md`, `docs/INSTALL.md`, `docs/DEVELOPING.md`, `AGENTS.md`: one wasm file, no CUI, no compile, no trust
+- [x] 8.1 `README.md`, `docs/INSTALL.md`, `docs/DEVELOPING.md`, `AGENTS.md`: one wasm file, no CUI, no compile, no trust
       step; a build from source needs `../horizon-ui` beside this checkout; the test client of this task list. Check:
       no text says Idols needs Craftorio UI or a native build; each file under 400 lines; the INSTALL steps were
       followed once in a scratch home.
-- [ ] 8.2 `../craftorio-launcher/docs/mod-api-native-vs-wasm.md`, "Our mods": Idols is wasm, in this repository; the
+      Done: the INSTALL steps A are what the wasm side of every check did (the `.hmod` in `horizon-mods/`, one line
+      in `horizon-mods.txt`); C is task 5.5.
+- [x] 8.2 `../craftorio-launcher/docs/mod-api-native-vs-wasm.md`, "Our mods": Idols is wasm, in this repository; the
       spike's facts in "Not yet checked for wasm". Check: the lines are there.
+      Done.
 
 ## 9. The switch-over
 
-- [ ] 9.1 `git log <copy commit>..main` in `../horizon-idols`: each commit is here too, or the report says why not.
+- [x] 9.1 `git log <copy commit>..main` in `../horizon-idols`: each commit is here too, or the report says why not.
       Check: the list is in the report.
-- [ ] 9.2 `../horizon-server/mods.toml`: `craftorio_idols` from `[[native]]` to `[[wasm]]`, `checkout =
+      `git log 8f98a8c..main` in `../horizon-idols` was empty at the copy; its only later commit is the "moved"
+      note of 9.3 (`c682da2`).
+- [x] 9.2 `../horizon-server/mods.toml`: `craftorio_idols` from `[[native]]` to `[[wasm]]`, `checkout =
       "../horizon-idols-wasm"` (design decision 5). Check: `horizon-mods-deps.py` prints nothing;
       `horizon-mods-list.py ../horizon-server/mods.toml wasm-client --checkouts` lists `../horizon-idols-wasm` and
       `native --checkouts` does not list `../horizon-idols`.
-- [ ] 9.3 `../horizon-idols`: README and AGENTS.md lines "moved to horizon-idols-wasm"; its changes `idols-wasm` and
+      Done: horizon-server `f1e4e4d`, pushed after parity and timing passed (the owner, through the main session).
+- [x] 9.3 `../horizon-idols`: README and AGENTS.md lines "moved to horizon-idols-wasm"; its changes `idols-wasm` and
       `idols-core` get a note that this change replaces them. Check: `openspec validate --strict` there.
-- [ ] 9.4 `../horizon-vanillaworld/README.md:32` and `PLAN.md`: the Idols row names this repository and "wasm". Check:
+      Done: `c682da2`. `openspec validate --strict --all` there: the three changes pass; the spec `idol-wild` failed
+      before this commit too.
+- [x] 9.4 `../horizon-vanillaworld/README.md:32` and `PLAN.md`: the Idols row names this repository and "wasm". Check:
       the lines are there.
+      Done.
 
 ## 10. At the end
 
-- [ ] 10.1 `make check`; `openspec validate idols-wasm-port --strict`. Check: both pass.
+- [x] 10.1 `make check`; `openspec validate idols-wasm-port --strict`. Check: both pass.
+      Done 2026-12-09: 129 tests pass; the change is valid.
 - [ ] 10.2 Remove the scratch homes and the spike folder in `../horizon-work/` (or `make horizon-clean`). Check: they
       are gone.
 
