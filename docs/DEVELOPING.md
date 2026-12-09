@@ -46,8 +46,13 @@ the same rules. `python3 -I tools/places.py` prints the lists as a table.
 ## Idols of the world
 
 The distances between the wild idols, their looks and the altars are in `assets/craftorio_idols/world.json` (then
-`make declare`). A data pack can replace the structure sets `craftorio_idols:wild_overworld`, `wild_nether` and
-`wild_end`. `tools/village.py` and `tools/wild.py` write their data.
+`make declare`). A data pack can replace the structure sets `craftorio_idols:wild_overworld`, `wild_swamp`,
+`wild_nether`, `wild_end` and `wild_deep`. `tools/village.py` and `tools/wild.py` write their data.
+
+A cave set (`ground: "cave"`) has the heights of its floors in `depth` (both ends in); a group may have other stones
+under y 0 in `below_zero`, chosen by the height of the altar's floor. The start of a wild altar runs on a world
+generation worker, where a wasm call has about 100 ms: each noise column it asks for costs time, so the search for a
+floor (`src/wild/place.rs` `spot`) stops as soon as no floor can be good (`src/tests/spot.rs`).
 
 ## The pictures of the README
 

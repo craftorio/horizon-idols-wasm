@@ -3,7 +3,7 @@
 
 use crate::style::Style;
 use crate::wild::altar::Part;
-use crate::wild::place::Ground;
+use crate::wild::place::{Depth, Ground};
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::sync::LazyLock;
@@ -24,6 +24,9 @@ struct Wild {
 #[derive(Deserialize)]
 struct Set {
     ground: Ground,
+    /// The heights of a cave's floor, both ends in (`[low, high]`).
+    #[serde(default)]
+    depth: Depth,
     /// What the features grow (the Nether's basalt and fungi, the swamps' trees), which the altar clears from its yard:
     /// it is placed after them.
     #[serde(default)]
@@ -42,6 +45,9 @@ pub struct Group {
     floor: Materials,
     pillar: Materials,
     slab: Materials,
+    /// Other stones under y 0, where the deepslate is.
+    #[serde(default)]
+    below_zero: Option<Stones>,
     /// The block under each look: an idol fits what it stands on.
     altar: BTreeMap<Style, String>,
     growth: Materials,
@@ -50,9 +56,28 @@ pub struct Group {
     lights: BTreeMap<Part, String>,
 }
 
+/// The stones of the floor, the pillars and the slabs.
+#[derive(Deserialize)]
+struct Stones {
+    floor: Materials,
+    pillar: Materials,
+    slab: Materials,
+}
+
 impl Group {
     pub fn ground(&self) -> Ground {
         WORLD.wild.sets[&self.set].ground
+    }
+
+    /// The heights of the floor of a cave altar; `None`: any.
+    pub fn depth(&self) -> Depth {
+        WORLD.wild.sets[&self.set].depth
+    }
+
+    /// The heights where the start asks for the biome: the set's depth in the world's.
+    pub fn biome_heights(&self, min: i32, max: i32) -> [i32; 2] {
+        self.depth()
+            .map_or([min, max], |[low, high]| [low.max(min), high.min(max)])
     }
 
     /// The blocks that the altar clears from its yard. No `minecraft:` in the table; a block of another mod has its
@@ -77,9 +102,11 @@ impl Group {
 
     /// The names of all its blocks.
     pub fn blocks(&self) -> Vec<String> {
+        let deep = self.below_zero.iter().flat_map(|s| [&s.floor, &s.pillar, &s.slab]);
         let all = [&self.floor, &self.pillar, &self.slab, &self.growth];
         let names = all
             .into_iter()
+            .chain(deep)
             .flat_map(|materials| materials.keys())
             .chain(self.altar.values())
             .chain(self.lights.values());
@@ -103,13 +130,17 @@ impl Group {
         self.lights.get(&part).map(|state| format!("minecraft:{state}"))
     }
 
-    /// The material of a part, by a random number.
-    pub fn material(&self, part: Part, roll: u32) -> String {
-        let materials = match part {
-            Part::Pillar => &self.pillar,
-            Part::Slab => &self.slab,
-            Part::Growth => &self.growth,
-            _ => &self.floor,
+    /// The material of a part at the height `y`, by a random number.
+    pub fn material(&self, part: Part, roll: u32, y: i32) -> String {
+        let deep = self.below_zero.as_ref().filter(|_| y < 0);
+        let materials = match (part, deep) {
+            (Part::Growth, _) => &self.growth,
+            (Part::Pillar, Some(stones)) => &stones.pillar,
+            (Part::Slab, Some(stones)) => &stones.slab,
+            (_, Some(stones)) => &stones.floor,
+            (Part::Pillar, None) => &self.pillar,
+            (Part::Slab, None) => &self.slab,
+            (_, None) => &self.floor,
         };
         weighted(materials, roll).map_or_else(String::new, |state| format!("minecraft:{state}"))
     }

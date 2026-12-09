@@ -41,7 +41,14 @@ fn pocket(wide: i32) -> impl Fn(i32, i32) -> NoiseColumn {
 }
 
 fn at(cave: &dyn Fn(i32, i32) -> NoiseColumn, pick: usize) -> Option<i32> {
-    spot(Ground::Cave, [0, 0], 32, &mut |x, z| cave(x, z), &mut |n| pick % n)
+    spot(
+        Ground::Cave,
+        group("nether").unwrap().depth(),
+        [0, 0],
+        32,
+        &mut |x, z| cave(x, z),
+        &mut |n| pick % n,
+    )
 }
 
 #[test]

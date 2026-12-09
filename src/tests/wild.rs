@@ -4,7 +4,7 @@ use super::{ROOT, json};
 use crate::game::wild::WildPiece;
 use crate::style::Style;
 use crate::wild::altar::{Part, blocks, front, hash, shapes, turned};
-use crate::wild::place::{Ground, floors, spot};
+use crate::wild::place::{Depth, Ground, floors, spot};
 use crate::world::{Place, group, groups, weighted};
 use mod_api::{Compound, NoiseBlock, NoiseColumn, StructurePiece};
 use std::collections::{BTreeMap, BTreeSet};
@@ -20,11 +20,16 @@ fn column(layers: &[(NoiseBlock, i32)]) -> NoiseColumn {
 
 use NoiseBlock::{Air, Lava, Solid, Water};
 
+/// The heights of the Nether's caves.
+fn nether() -> Depth {
+    group("nether").unwrap().depth()
+}
+
 /// The sea level of the Overworld.
 const SEA: i32 = 63;
 
 fn surface(column: &dyn Fn(i32, i32) -> NoiseColumn) -> Option<i32> {
-    spot(Ground::Surface, [0, 0], SEA, &mut |x, z| column(x, z), &mut |_| 0)
+    spot(Ground::Surface, None, [0, 0], SEA, &mut |x, z| column(x, z), &mut |_| 0)
 }
 
 #[test]
@@ -48,7 +53,7 @@ fn a_surface_altar_stands_at_the_sea_level_or_over_it() {
     // the Nether's caves and the End's islands have no sea level
     let cave = |_, _| column(&[(Solid, 40), (Air, 60), (Solid, 128)]);
     assert_eq!(
-        spot(Ground::Cave, [0, 0], SEA, &mut |x, z| cave(x, z), &mut |_| 0),
+        spot(Ground::Cave, nether(), [0, 0], SEA, &mut |x, z| cave(x, z), &mut |_| 0),
         Some(40)
     );
 }
@@ -56,7 +61,7 @@ fn a_surface_altar_stands_at_the_sea_level_or_over_it() {
 #[test]
 fn an_altar_stands_on_dry_even_ground() {
     let at = |ground, column: &dyn Fn(i32, i32) -> NoiseColumn| {
-        spot(ground, [0, 0], SEA, &mut |x, z| column(x, z), &mut |_| 0)
+        spot(ground, None, [0, 0], SEA, &mut |x, z| column(x, z), &mut |_| 0)
     };
     let land = |height: i32| column(&[(Solid, height), (Air, 128)]);
     assert_eq!(at(Ground::Surface, &|_, _| land(70)), Some(70));
@@ -99,12 +104,17 @@ fn an_altar_of_the_nether_stands_on_the_floor_of_a_cave() {
         (Solid, 128),
         (Air, 140),
     ]);
-    assert_eq!(floors(Ground::Cave, &cave), [60], "not the lava sea, not the roof");
+    assert_eq!(
+        floors(Ground::Cave, nether(), &cave),
+        [60],
+        "not the lava sea, not the roof"
+    );
     let low = column(&[(Solid, 60), (Air, 64), (Solid, 128)]);
-    assert!(floors(Ground::Cave, &low).is_empty(), "no room");
+    assert!(floors(Ground::Cave, nether(), &low).is_empty(), "no room");
     assert!(
         floors(
             Ground::Cave,
+            nether(),
             &column(&[(Solid, 50), (Lava, 60), (Air, 90), (Solid, 128)])
         )
         .is_empty()
@@ -196,7 +206,9 @@ fn the_forest_and_the_swamp_have_their_animals_and_craftorio_biomes() {
             .any(|b| b == "craftorio_biomes:snowy_maple_woods")
     );
     assert!(biomes("plains").iter().any(|b| b == "craftorio_biomes:lavender_field"));
-    let all: Vec<String> = groups().flat_map(|group| biomes(&group.id)).collect();
+    // (no surface altar: the deep altars stand under them too)
+    let surface = groups().filter(|group| group.id != "deep");
+    let all: Vec<String> = surface.flat_map(|group| biomes(&group.id)).collect();
     for none in ["volcano", "volcanic_plains", "erupting_inferno", "glowing_grotto"] {
         assert!(!all.contains(&format!("craftorio_biomes:{none}")), "{none}");
     }
@@ -217,7 +229,7 @@ fn every_group_of_biomes_has_looks_and_materials() {
             );
         }
         for part in [Part::Floor, Part::Pillar, Part::Slab, Part::Altar, Part::Growth] {
-            let found: BTreeSet<String> = (0..100).map(|roll| group.material(part, roll)).collect();
+            let found: BTreeSet<String> = (0..100).map(|roll| group.material(part, roll, 64)).collect();
             assert!(!found.contains("") && !found.is_empty());
         }
         let tag = json(&format!(
@@ -226,6 +238,10 @@ fn every_group_of_biomes_has_looks_and_materials() {
         ));
         for biome in tag["values"].as_array().unwrap() {
             let biome = entry(biome);
+            // the deep altars stand under every biome of the Overworld, the deep dark aside (src/tests/deep.rs)
+            if group.id == "deep" {
+                continue;
+            }
             assert!(!biome.contains("ocean") && !biome.contains("river"), "{biome}");
             // the End has two altars in the same biomes, half and half
             let twin = group.id == "end_dark";
@@ -237,12 +253,12 @@ fn every_group_of_biomes_has_looks_and_materials() {
         ));
         assert_eq!(structure["group"], group.id);
     }
-    // only the Nether is too dark: two lanterns at each altar there
+    // only the Nether and the caves are too dark: two lights at each altar there
     let lit: Vec<&str> = groups()
         .filter(|g| g.light(Part::Torch).is_some())
         .map(|g| g.id.as_str())
         .collect();
-    assert_eq!(lit, ["nether"]);
+    assert_eq!(lit, ["nether", "deep"]);
     for shape in 0..shapes() {
         let all = blocks(3, shape, 0);
         let lights = all

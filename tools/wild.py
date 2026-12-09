@@ -3,7 +3,8 @@ src/game/wild.rs), and for each set (a dimension, or the swamps) the distances b
 """
 M = "craftorio_idols"
 # So that no set of the game has the same places.
-SALT = {"overworld": 1405330127, "nether": 1405330128, "end": 1405330129, "swamp": 1405330130}
+SALT = {"overworld": 1405330127, "nether": 1405330128, "end": 1405330129, "swamp": 1405330130,
+        "deep": 1405330131}
 
 
 def placement(name, row):

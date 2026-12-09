@@ -66,9 +66,10 @@ impl StructureType for WildType {
         let Tag::Compound(config) = &*config else { return None };
         let group = group(&word(config, "group")?)?;
         let corner = context.chunk();
-        let (min, max, sea) = (context.min_y(), context.max_y(), context.sea_level());
-        // no search for a place where the biome is another group's
-        if !context.column_has_valid_biome(corner.x * 16 + 8, corner.z * 16 + 8, min, max) {
+        let sea = context.sea_level();
+        // no search for a place where the biome is another group's, at the heights of the group
+        let [low, high] = group.biome_heights(context.min_y(), context.max_y());
+        if !context.column_has_valid_biome(corner.x * 16 + 8, corner.z * 16 + 8, low, high) {
             return None;
         }
         for _ in 0..TRIES {
@@ -77,6 +78,7 @@ impl StructureType for WildType {
             let choice = draw(i32::MAX) as usize;
             let found = spot(
                 group.ground(),
+                group.depth(),
                 at,
                 sea,
                 &mut |x, z| context.noise_column(x, z),
@@ -148,7 +150,8 @@ impl WildPiece {
             Part::Top => TOP.to_owned(),
             Part::Lantern | Part::Hanging | Part::Torch => group.light(part).unwrap_or_default(),
             Part::Altar if let Some(block) = Style::parse(&self.look).and_then(|look| group.under(look)) => block,
-            _ => group.material(part, hash(self.seed, pos)),
+            // the stone of the whole ruin follows the height of its floor
+            _ => group.material(part, hash(self.seed, pos), self.at[1]),
         }
     }
 
@@ -202,7 +205,7 @@ impl WildPiece {
                 continue;
             };
             let part = if roll >> 10 & 1 == 0 { Part::Slab } else { Part::Floor };
-            if let Some(stone) = state(context.metadata(), &group.material(part, roll)) {
+            if let Some(stone) = state(context.metadata(), &group.material(part, roll, self.at[1])) {
                 context.set_block([x, y, z], stone);
             }
         }

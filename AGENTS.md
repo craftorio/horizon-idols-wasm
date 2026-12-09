@@ -16,6 +16,7 @@ It moved here from `craftorio/horizon-idols` at `8f98a8c` (the native mod, now f
 - Rules without the game, tested in `src/tests/`: `style.rs`, `charge.rs`, `fuel.rs`, `cost.rs`, `config.rs`, `name.rs`,
   `place_name.rs` (which name of `assets/craftorio_idols/names/` an idol gets),
   `made_name.rs` (names of two parts, when a list is in use),
+  `deep.rs` (the altars of the deep in caves), `spot.rs` (the floor search stops early and finds the same),
   `registry.rs` (every idol of the world, one file), `list.rs`, `taker.rs` (who takes emeralds and who breaks a fuelled
   idol), `land.rs` (Grief Protection's answer), `arrive.rs`, `command.rs`, `menu.rs` (the widgets), `fit.rs` (texts cut or wrapped to
   a width).

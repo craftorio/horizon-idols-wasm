@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1405330131,
+    "spacing": 13,
+    "separation": 5,
+    "horizon:min_distance_from_world_origin": 512
+  },
+  "structures": [
+    {
+      "structure": "craftorio_idols:wild_deep",
+      "weight": 1
+    }
+  ]
+}
