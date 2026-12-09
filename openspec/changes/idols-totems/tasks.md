@@ -95,3 +95,13 @@ the same build on both sides or a fresh world, and stop with a message that name
 - [ ] 5.2 (not done in this run: no test server with the three mods) With Knockout, Carry and Grief Protection on a test server: a downed player and full hands start nothing; a
       player who goes down during a channel stays; a home in another player's claim works. Then without the three mods.
 - [ ] 5.3 Stop the games and the server; remove the test homes. Ship (the main session); then archive the change.
+
+## 6. 0.3.1 (the owner's look at 0.3.0)
+
+- [x] 6.1 A smaller head, the torch's size and place in the hands, on the ground and in frames (`tools/pocket.py`).
+      Check: `src/tests/pocket_menu.rs`; in game: screenshots `torch-*` beside a real torch, both hands, first and
+      third person, every look.
+- [x] 6.2 The cross of the look's material; the wither cross dark; the unbound one wood. Check: in the same shots.
+- [x] 6.3 The shiver during a cast (design: 0.3.1). Check: `src/tests/pocket.rs`
+      (`a_channel_shivers_harder_toward_its_end_and_then_stills`); in game: `torch-shiver-*` and the floats during
+      and after a cast.

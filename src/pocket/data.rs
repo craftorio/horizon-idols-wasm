@@ -46,8 +46,9 @@ pub fn read(components: Option<&Compound>) -> Held {
 }
 
 /// The components to apply to a stack with `components` so that it keeps `held`, shows `look` (none: the unbound or
-/// wither model) and has the lore `lore`. Other keys of `minecraft:custom_data` stay.
-pub fn patch(components: Option<&Compound>, held: Held, look: Option<&str>, lore: Vec<Tag>) -> Compound {
+/// wither model), shivers at `shiver` (0 is still; 1 to 3 during a channel, the item model's first float) and has
+/// the lore `lore`. Other keys of `minecraft:custom_data` stay.
+pub fn patch(components: Option<&Compound>, held: Held, look: Option<&str>, shiver: u8, lore: Vec<Tag>) -> Compound {
     let mut custom = match components.and_then(|all| all.get(&CUSTOM_DATA.into())) {
         Some(Tag::Compound(custom)) => custom.clone(),
         _ => Compound::new(),
@@ -62,15 +63,20 @@ pub fn patch(components: Option<&Compound>, held: Held, look: Option<&str>, lore
     custom.insert(KEY.into(), Tag::Compound(ours));
     let mut out = Compound::new();
     out.insert(CUSTOM_DATA.into(), Tag::Compound(custom));
-    match look {
-        Some(look) => {
-            let mut model = Compound::new();
+    if look.is_none() && shiver == 0 {
+        out.insert(format!("!{MODEL}").as_str().into(), Tag::Compound(Compound::new()));
+    } else {
+        let mut model = Compound::new();
+        if let Some(look) = look {
             model.insert("strings".into(), Tag::List(vec![Tag::String(look.into())]));
-            out.insert(MODEL.into(), Tag::Compound(model));
         }
-        None => {
-            out.insert(format!("!{MODEL}").as_str().into(), Tag::Compound(Compound::new()));
+        if shiver > 0 {
+            model.insert(
+                "floats".into(),
+                Tag::List(vec![Tag::Float(f32::from(shiver).to_bits())]),
+            );
         }
+        out.insert(MODEL.into(), Tag::Compound(model));
     }
     out.insert(LORE.into(), Tag::List(lore));
     out

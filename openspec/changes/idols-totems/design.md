@@ -239,3 +239,28 @@ Nothing went into `craftorio-launcher/docs/horizon-fork.md`: no Horizon change w
   first, an outline, was too faint on the button).
 - The holder reads "The idol of this totem is gone" when the once-a-second refresh unbinds a straw totem.
 
+
+## 0.3.1: torch size, the look's material, the shiver (the owner, 2026-12-09)
+
+- The cross is as tall as vanilla's torch (10 px) and is held with the torch's display transforms
+  (`item/generated`): first person `[0, -90, 25]`, `[1.13, 3.2, 1.13]`, 0.68; third person `[0, 3, 1]`, 0.55; the
+  ground 0.5; a frame as the torch. The head is the idol's head made smaller by `min(0.7, 5 / its width)`; the arm is
+  as long as the head is wide (the wooden cross: 4 px). In the hands the whole doll (stick and head) is made 11 px
+  tall, with its foot where the torch's foot is (`tools/pocket.py`, `gripped`).
+- The cross of a bound straw totem is of its look's material: strips of the 10 x 10 px patch on the top of the idol's
+  base (the `up` face of `base`), in the body texture. The wither totem's cross is of its dark body texture; the
+  unbound one stays wood.
+- The shiver during a cast, with no Horizon change. The server writes a level into the held totem's
+  `custom_model_data` floats while the channel runs: 1 at the start, 2 after a third, 3 after two thirds
+  (`cast::shiver`), and takes it away when the channel ends in any way (`cast::clear`, `stack::still_slot`). Horizon
+  keeps the use going: a change of the components of the item in use does not stop it. The item definition picks by
+  that level (`minecraft:custom_model_data` range dispatch) and then by `minecraft:time` with the source `random`
+  (a new value each tick) one of 8 poses turned by 1.5, 3 or 5 degrees about the foot of the hand (`transformation`
+  of the model node). Level 0 is the still model.
+
+## Later idea: a totem that twitches now and then (not done)
+
+The owner asked also for a held totem that twitches now and then when nobody casts. It is optional and left for later.
+A special item renderer cannot do it (Horizon draws its first answer while the stack is unchanged). It can be done
+like the shiver, with no engine change: `minecraft:local_time` with the pattern `ss` picks a few seconds of each
+minute in which the random poses play.

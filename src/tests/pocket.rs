@@ -58,6 +58,7 @@ fn a_patch_round_trips_and_keeps_other_custom_data() {
         Some(&before),
         held,
         Some("desert"),
+        0,
         lore::lines(Kind::Straw, held, None),
     );
     assert_eq!(data::read(Some(&patch)), held);
@@ -77,7 +78,7 @@ fn a_patch_round_trips_and_keeps_other_custom_data() {
 
 #[test]
 fn an_unbound_patch_removes_the_look() {
-    let patch = data::patch(None, Held::default(), None, Vec::new());
+    let patch = data::patch(None, Held::default(), None, 0, Vec::new());
     assert!(patch.contains_key(&format!("!{}", data::MODEL).as_str().into()));
     assert!(data::same(Some(&patch), &patch));
     let mut with_look = patch.clone();
@@ -272,4 +273,30 @@ fn the_items_are_known_by_their_ids() {
         assert_eq!(Kind::of_item(kind.item()), Some(kind));
     }
     assert_eq!(Kind::of_item("minecraft:stick"), None);
+}
+
+#[test]
+fn a_channel_shivers_harder_toward_its_end_and_then_stills() {
+    use crate::game::pocket::cast::shiver;
+    assert_eq!([0.0, 0.2, 0.4, 0.7, 1.0].map(shiver), [1, 1, 2, 3, 3]);
+    let wither = data::patch(None, Held::default(), None, 2, Vec::new());
+    let Some(Tag::Compound(model)) = wither.get(&data::MODEL.into()) else {
+        panic!()
+    };
+    assert_eq!(
+        model.get(&"floats".into()),
+        Some(&Tag::List(vec![Tag::Float(2.0f32.to_bits())]))
+    );
+    assert!(model.get(&"strings".into()).is_none());
+    let desert = data::patch(None, Held::default(), Some("desert"), 3, Vec::new());
+    let Some(Tag::Compound(model)) = desert.get(&data::MODEL.into()) else {
+        panic!()
+    };
+    assert!(model.get(&"strings".into()).is_some() && model.get(&"floats".into()).is_some());
+    let still = data::patch(Some(&desert), Held::default(), Some("desert"), 0, Vec::new());
+    assert!(!data::same(Some(&desert), &still));
+    let Some(Tag::Compound(model)) = still.get(&data::MODEL.into()) else {
+        panic!()
+    };
+    assert!(model.get(&"floats".into()).is_none());
 }

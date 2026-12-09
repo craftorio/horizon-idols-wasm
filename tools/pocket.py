@@ -5,6 +5,8 @@ moved down onto the cross, so a new look brings its totem with no new art. Unbou
 totem has a black skull: the bone skeleton idol's skull, in dark tones (the owner, 2026-12-09). "pocket" in the names:
 the art files call the idols themselves "totems".
 """
+import json
+import math
 import random
 import re
 
@@ -12,12 +14,29 @@ from PIL import Image
 
 M = "craftorio_idols"
 ITEMS = ("straw_totem", "wither_totem")
-# The cross: an upright stick and an arm, 2 px thick. The head's neck sits on the top of the stick.
-TOP = 13
-CROSS = [
-    {"name": "stick", "from": [7, 0, 7], "to": [9, TOP, 9]},
-    {"name": "arm", "from": [2, 8, 7], "to": [14, 10, 9]},
-]
+# The cross, as big as vanilla's torch (10 px tall in the 16 px box): an upright stick 2 px thick and an arm across it.
+# The head's neck sits on the top of the stick. The owner (0.3.1): the head is at least 30% smaller than the idol's
+# (SHRINK), no wider than HEAD, as a torch's flame; the arm is no longer than the head is wide.
+TOP = 10
+ARM_Y = (6, 7.5)
+HEAD = 5.0
+SHRINK = 0.7
+# the unbound tuft's spread across
+TUFT_WIDE = 4.0
+
+
+def sticks(arm):
+    """The stick and an arm `arm` px long, across the middle."""
+    return [{"name": "stick", "from": [7, 0, 7], "to": [9, TOP, 9]},
+            {"name": "arm", "from": [8 - arm / 2, ARM_Y[0], 7.25], "to": [8 + arm / 2, ARM_Y[1], 8.75]}]
+# Where a look's own material is on its body texture: the top of its base, 10 x 10 px (`uv` in 16ths).
+MATERIAL = "base"
+# vanilla's torch: (rotation x, y, z) in each view, with the doll turned by TURN first (see display())
+TURN = [0, 0, 0]
+# in the hands the whole doll is as tall as this (a torch is 10 px)
+GRIP_HEIGHT = 11.0
+FIRST = [0, -90, 25]
+THIRD = [0, 0, 0]
 # The stick's tones, darkest first: our own, near vanilla's stick.
 STICK = [(0x4A, 0x35, 0x12), (0x68, 0x4E, 0x1E), (0x89, 0x67, 0x27), (0x9C, 0x7A, 0x36)]
 # The wheat's tones, darkest first.
@@ -37,17 +56,41 @@ def box(e, texture, uvs):
             "faces": {face: {"uv": uv, "texture": texture} for face, uv in uvs.items()}}
 
 
-def cross():
-    """The two sticks. The cross texture has a light and a dark column for the sides and a cut end for the ends."""
-    side = {"north": [0, 0, 2, 16], "south": [2, 0, 4, 16], "east": [4, 0, 6, 16], "west": [6, 0, 8, 16]}
+def cross(arm):
+    """The two sticks of wood (the unbound totem). The cross texture has a light and a dark column for the sides and a
+    cut end for the ends."""
+    side = {"north": [0, 0, 2, 10], "south": [2, 0, 4, 10], "east": [4, 0, 6, 10], "west": [6, 0, 8, 10]}
     ends = {"up": [8, 0, 10, 2], "down": [8, 2, 10, 4]}
-    stick = box(CROSS[0], "#cross", {**side, **ends})
+    parts = sticks(arm)
+    stick = box(parts[0], "#cross", {**side, **ends})
     # the arm lies across: its long faces use the strips turned (rotation 90)
-    arm = box(CROSS[1], "#cross", {"north": [0, 0, 2, 12], "south": [2, 0, 4, 12], "up": [4, 0, 6, 12],
-                                   "down": [6, 0, 8, 12], "east": [8, 0, 10, 2], "west": [8, 2, 10, 4]})
+    arm = box(parts[1], "#cross", {"north": [0, 0, 1.5, arm], "south": [2, 0, 3.5, arm], "up": [4, 0, 5.5, arm],
+                                   "down": [6, 0, 7.5, arm], "east": [8, 0, 9.5, 1.5], "west": [8, 2, 9.5, 3.5]})
     for face in ("north", "south", "up", "down"):
         arm["faces"][face]["rotation"] = 90
     return [stick, arm]
+
+
+def material_cross(uv, arm):
+    """The two sticks in a look's own material: strips of the patch `uv` (10 x 10 px) of its body texture, so the
+    cross of a desert totem is the desert idol's sandstone."""
+    u, v = uv[0], uv[1]
+    k, kv = (uv[2] - uv[0]) / 10, (uv[3] - uv[1]) / 10
+
+    def part(x, y, w, h):
+        return [round(u + x * k, 4), round(v + y * kv, 4), round(u + (x + w) * k, 4), round(v + (y + h) * kv, 4)]
+    parts = sticks(arm)
+    stick = box(parts[0], "#body", {"north": part(0, 0, 2, 10), "south": part(2, 0, 2, 10), "east": part(4, 0, 2, 10),
+                                    "west": part(6, 0, 2, 10), "up": part(8, 0, 2, 2), "down": part(8, 2, 2, 2)})
+    arm = box(parts[1], "#body", {"north": part(0, 4, arm, 1.5), "south": part(0, 6, arm, 1.5),
+                                  "up": part(0, 8, arm, 1.5), "down": part(2, 2, arm, 1.5),
+                                  "east": part(8, 4, 1.5, 1.5), "west": part(8, 6, 1.5, 1.5)})
+    return [stick, arm]
+
+
+def material(model):
+    """The `uv` of a look's material patch on its body texture."""
+    return next(e for e in model["elements"] if e.get("name") == MATERIAL)["faces"]["up"]["uv"]
 
 
 def cross_picture():
@@ -70,11 +113,11 @@ def tuft():
     """The unbound totem: two crossed planes of wheat stalks over the stick, and a band that ties them on."""
     planes = []
     for n, angle in enumerate((45, -45)):
-        planes.append({"name": f"tuft_{n}", "from": [4, TOP - 1, 8], "to": [12, TOP + 7, 8],
+        planes.append({"name": f"tuft_{n}", "from": [5.5, TOP - 0.5, 8], "to": [10.5, TOP + 5, 8],
                        "rotation": {"angle": angle, "axis": "y", "origin": [8, TOP, 8]},
                        "faces": {"north": {"uv": [0, 0, 8, 8], "texture": "#tuft"},
                                  "south": {"uv": [8, 0, 0, 8], "texture": "#tuft"}}})
-    band = box({"name": "band", "from": [6.5, TOP - 2, 6.5], "to": [9.5, TOP, 9.5]}, "#tuft",
+    band = box({"name": "band", "from": [6.75, TOP - 1.5, 6.75], "to": [9.25, TOP, 9.25]}, "#tuft",
                {face: [8, 8, 11, 10] for face in ("north", "south", "east", "west", "up", "down")})
     return planes + [band]
 
@@ -109,38 +152,80 @@ def house(light, dark):
 
 
 def head(model):
-    """The boxes of an idol model from its neck up, with no plants (they need the biome's tint), and the texture keys
-    that they use."""
+    """The boxes of an idol model from its neck up, with no plants (they need the biome's tint), made small about the
+    neck (no wider than HEAD) and set on the top of the stick; and the texture keys that they use."""
     elements = model["elements"]
     start = next(i for i, e in enumerate(elements) if e.get("name") == "neck")
     keep = [e for e in elements[start:] if not any("tintindex" in face for face in e["faces"].values())]
-    down = elements[start]["from"][1] - TOP
-    moved = [dict(e, **{k: [e[k][0], e[k][1] - down, e[k][2]] for k in ("from", "to")}) for e in keep]
+    wide = max(max(e["to"][a] for e in keep) - min(e["from"][a] for e in keep) for a in (0, 2))
+    size = min(SHRINK, HEAD / wide)
+    neck = [8, elements[start]["from"][1], 8]
+
+    def at(point):
+        return [round(8 + (point[0] - 8) * size, 4), round(TOP + (point[1] - neck[1]) * size, 4),
+                round(8 + (point[2] - 8) * size, 4)]
+    moved = []
+    for e in keep:
+        e = dict(e, **{"from": at(e["from"]), "to": at(e["to"])})
+        if "rotation" in e:
+            e["rotation"] = dict(e["rotation"], origin=at(e["rotation"]["origin"]))
+        moved.append(e)
     used = {face["texture"].lstrip("#") for e in moved for face in e["faces"].values()}
     return moved, used
 
 
+def gripped(rotation, translation, scale, height):
+    """A hand's transform of the torch for a doll `height` px tall: made smaller to GRIP_HEIGHT, as tall as a torch, and
+    moved so that the foot of the stick stays where the torch's foot is. Vanilla turns X, then Y, then Z, about the
+    model's middle, after the translation."""
+    size = min(1.0, GRIP_HEIGHT / height)
+    a, b, c = (math.radians(v) for v in rotation)
+    rx = [[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]
+    ry = [[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]]
+    rz = [[math.cos(c), -math.sin(c), 0], [math.sin(c), math.cos(c), 0], [0, 0, 1]]
+
+    def times(m, n):
+        return [[sum(m[i][k] * n[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    turn = times(times(rx, ry), rz)
+    foot = [0, -8 * scale * (1 - size), 0]
+    moved = [translation[i] + sum(turn[i][j] * foot[j] for j in range(3)) for i in range(3)]
+    return {"rotation": rotation, "translation": [round(v, 4) for v in moved],
+            "scale": [round(scale * size, 4)] * 3}
+
+
 def display(height):
-    """Upright in the fist like a torch, a little turned in the slot, small on the ground. The face looks north."""
-    scale = round(min(0.7, 0.6 * 32 / height), 4)
-    down = round(-(height / 2 - 8) * scale, 4)
-    hand = [0.45, 0.45, 0.45]
+    """Vanilla's torch (`item/generated`): the same place, angle and size in both hands, on the ground and in a frame;
+    in the hands the doll is made as tall as the torch (`gripped`)."""
+    first = gripped(FIRST, [1.13, 3.2, 1.13], 0.68, height)
+    third = gripped(THIRD, [0, 3, 1], 0.55, height)
     return {
-        "gui": {"rotation": [20, 200, 0], "translation": [0, down, 0], "scale": [scale, scale, scale]},
-        "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.4, 0.4, 0.4]},
-        "fixed": {"rotation": [0, 180, 0], "translation": [0, down, 0], "scale": [scale, scale, scale]},
-        "head": {"rotation": [0, 180, 0], "translation": [0, 10, 0], "scale": [0.8, 0.8, 0.8]},
-        "thirdperson_righthand": {"rotation": [75, 180, 0], "translation": [0, 3, 1], "scale": hand},
-        "thirdperson_lefthand": {"rotation": [75, 180, 0], "translation": [0, 3, 1], "scale": hand},
-        "firstperson_righthand": {"rotation": [0, 160, 0], "translation": [0, 3.5, -1], "scale": [0.32, 0.32, 0.32]},
-        "firstperson_lefthand": {"rotation": [0, 200, 0], "translation": [0, 3.5, -1], "scale": [0.32, 0.32, 0.32]},
+        "gui": {"rotation": [15, 200, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
+        "ground": {"rotation": TURN, "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+        "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
+        "head": {"rotation": [0, 180, 0], "translation": [0, 13, 7], "scale": [1, 1, 1]},
+        "thirdperson_righthand": third,
+        "thirdperson_lefthand": third,
+        "firstperson_righthand": first,
+        "firstperson_lefthand": first,
     }
 
 
-def model(elements, textures):
-    height = max(e["to"][1] for e in elements)
+def head_wide(elements):
+    """How wide a head is across (x), the arm's most."""
+    return max(e["to"][0] for e in elements) - min(e["from"][0] for e in elements)
+
+
+def model(elements, textures, uv=None):
+    """A totem: the cross (wood, or of the look's material at `uv`) and `elements` on it; the arm is as long as the
+    head is wide."""
     textures = {"cross": f"{TEX}/cross", "particle": f"{TEX}/cross", **textures}
-    return {"textures": textures, "elements": cross() + elements, "display": display(height)}
+    if uv is None:
+        parts = cross(TUFT_WIDE)
+    else:
+        parts = material_cross(uv, round(head_wide(elements), 4))
+        textures["particle"] = textures["body"]
+    height = max(e["to"][1] for e in parts + elements)
+    return {"textures": textures, "elements": parts + elements, "display": display(height)}
 
 
 def darker(picture):
@@ -160,13 +245,52 @@ def looks(out):
     return {m.group(1): value for rel, value in out.items() if (m := ITEM_MODEL.match(rel))}
 
 
+# The shiver during a channel (the owner, 0.3.1): the server sets the item model's first float to 1, 2 or 3 as the
+# channel goes on; each step turns the doll through POSES small poses of SHIVER degrees, picked by vanilla's random
+# needle (`minecraft:time`, source random, with wobble: it moves once a tick), about a point low on the stick.
+SHIVER = (1.5, 3.0, 5.0)
+POSES = 8
+PIVOT = (0.5, 0.2, 0.5)
+
+
+def turned(axis, degrees):
+    """A row-major 4 x 4 transform that turns `degrees` about `axis` ("x" or "z") through PIVOT (in blocks)."""
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    r = [[1, 0, 0], [0, c, -s], [0, s, c]] if axis == "x" else [[c, -s, 0], [s, c, 0], [0, 0, 1]]
+    move = [PIVOT[i] - sum(r[i][j] * PIVOT[j] for j in range(3)) for i in range(3)]
+    rows = [r[i] + [move[i]] for i in range(3)] + [[0, 0, 0, 1]]
+    return [round(v, 6) for row in rows for v in row]
+
+
+def shivering(leaf):
+    """`leaf` still, or shivering at the server's step."""
+    def step(degrees):
+        poses = []
+        for n in range(POSES):
+            sign = 1 if (n // 2) % 2 == 0 else -1
+            poses.append({"threshold": n / POSES,
+                          "model": dict(leaf, transformation=turned("z" if n % 2 == 0 else "x", sign * degrees))})
+        return {"type": "minecraft:range_dispatch", "property": "minecraft:time", "source": "random",
+                "wobble": True, "entries": poses, "fallback": leaf}
+    return {"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0,
+            "entries": [{"threshold": n + 0.5, "model": step(degrees)} for n, degrees in enumerate(SHIVER)],
+            "fallback": leaf}
+
+
+def compact(value):
+    return (json.dumps(value, separators=(",", ":"), ensure_ascii=False) + "\n").encode()
+
+
+def leaf(name):
+    return {"type": "minecraft:model", "model": f"{M}:item/pocket/{name}"}
+
+
 def selector(names):
     """The straw totem's item: the case of its bound look (`minecraft:custom_model_data`, set by the server), else the
-    unbound one."""
-    def ref(name):
-        return {"type": "minecraft:model", "model": f"{M}:item/pocket/{name}"}
+    unbound one; each shivers during a channel."""
     return {"model": {"type": "minecraft:select", "property": "minecraft:custom_model_data", "index": 0,
-                      "cases": [{"when": name, "model": ref(name)} for name in names], "fallback": ref("unbound")}}
+                      "cases": [{"when": name, "model": shivering(leaf(name))} for name in names],
+                      "fallback": shivering(leaf("unbound"))}}
 
 
 def declarations():
@@ -207,10 +331,12 @@ def files(made, made_pictures):
     found = looks(made)
     for name, idol in sorted(found.items()):
         elements, used = head(idol)
-        out[f"{MODELS}/pocket/{name}.json"] = model(elements, {key: idol["textures"][key] for key in sorted(used)})
+        keys = {key: idol["textures"][key] for key in sorted(used | {"body"})}
+        out[f"{MODELS}/pocket/{name}.json"] = model(elements, keys, material(idol))
     out[f"{MODELS}/pocket/unbound.json"] = model(tuft(), {"tuft": f"{TEX}/tuft"})
     skull, _ = head(found[WITHER_FROM])
-    out[f"{MODELS}/pocket/wither.json"] = model(skull, {key: f"{TEX}/wither_{key}" for key in ("body", "head", "eye")})
+    dark = {key: f"{TEX}/wither_{key}" for key in ("body", "head", "eye")}
+    out[f"{MODELS}/pocket/wither.json"] = model(skull, dark, material(found[WITHER_FROM]))
     source = found[WITHER_FROM]["textures"]
     for key in ("body", "head", "eye"):
         rel = "assets/{}/textures/{}.png".format(*source[key].split(":"))
@@ -218,6 +344,7 @@ def files(made, made_pictures):
         # the wither's eyes are dark holes; the skeleton's glow
         eyes = Image.new("RGBA", picture.size, DARK[0] + (255,))
         pictures[f"{PICTURES}/wither_{key}.png"] = eyes if key == "eye" else darker(picture)
-    out[f"assets/{M}/items/straw_totem.json"] = selector(sorted(found))
-    out[f"assets/{M}/items/wither_totem.json"] = {"model": {"type": "minecraft:model", "model": f"{M}:item/pocket/wither"}}
+    # compact: each look's model repeats in every pose
+    out[f"assets/{M}/items/straw_totem.json"] = compact(selector(sorted(found)))
+    out[f"assets/{M}/items/wither_totem.json"] = compact({"model": shivering(leaf("wither"))})
     return out, pictures

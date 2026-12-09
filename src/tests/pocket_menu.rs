@@ -239,11 +239,26 @@ fn every_look_has_its_totem() {
         );
     }
     assert_eq!(
-        items["model"]["fallback"]["model"],
+        items["model"]["fallback"]["fallback"]["model"],
         "craftorio_idols:item/pocket/unbound"
     );
     let wither = json("assets/craftorio_idols/items/wither_totem.json");
-    assert_eq!(wither["model"]["model"], "craftorio_idols:item/pocket/wither");
+    assert_eq!(
+        wither["model"]["fallback"]["model"],
+        "craftorio_idols:item/pocket/wither"
+    );
+    // the shiver: three steps of the server's float, each a ring of turned poses of the same model
+    let steps = wither["model"]["entries"].as_array().unwrap();
+    assert_eq!(steps.len(), 3);
+    for step in steps {
+        assert_eq!(step["model"]["property"], "minecraft:time");
+        let poses = step["model"]["entries"].as_array().unwrap();
+        assert!(
+            poses
+                .iter()
+                .all(|pose| pose["model"]["transformation"].as_array().unwrap().len() == 16)
+        );
+    }
 }
 
 #[test]

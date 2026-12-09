@@ -53,6 +53,13 @@ pub struct Channel {
     pub held: bool,
     pub hurt: bool,
     pub entity: u32,
+    /// How hard the held totem shivers now (the item model's first float), 1 to 3.
+    pub shiver: u8,
+}
+
+/// The shiver at `done` (0 to 1) of a channel: it grows toward the end.
+pub fn shiver(done: f32) -> u8 {
+    1 + (done.clamp(0.0, 1.0) * 3.0).min(2.0) as u8
 }
 
 fn now() -> u64 {
@@ -151,6 +158,7 @@ fn begin(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand, id: u32, held
         held: held_button,
         hurt: false,
         entity: player.entity().id(),
+        shiver: 1,
     };
     let ticks = channel::ticks(&settings());
     let left = ticks.saturating_sub(now().saturating_sub(start) as u32).max(1);
@@ -167,6 +175,7 @@ fn begin(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand, id: u32, held
         },
     );
     let _ = level.play_sound(host, START, at, SoundSource::Players, 0.15, 1.2);
+    stack::write_as(host, player, hand, now_held.held, 1);
     with(|state| state.totems.channels.insert(uuid, channel));
 }
 
@@ -176,9 +185,21 @@ pub fn from_menu(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand, id: u
     begin(host, player, hand, id, false, now());
 }
 
-/// Ends a channel's bar and view.
+/// Ends a channel's bar, view and shiver.
 fn clear(host: &mut dyn ServerHost, uuid: u128) {
-    with(|state| state.totems.channels.remove(&uuid));
+    let channel = with(|state| state.totems.channels.remove(&uuid));
+    if let (Some(channel), Some(player)) = (channel, host.player(uuid)) {
+        match stack::in_hand(&*host, player, channel.hand) {
+            Some(now) if now.kind == channel.kind => {
+                stack::write(host, player, channel.hand, now.held);
+            }
+            _ => {
+                if let Some(slot) = channel.slot {
+                    stack::still_slot(host, player, slot);
+                }
+            }
+        }
+    }
     let _ = server::hud_remove(host, uuid, crate::NAMESPACE, HUD);
     let _ = CAST.set(host, Holder::Player(uuid), Cast::default());
 }
@@ -285,7 +306,10 @@ pub fn tick(host: &mut dyn ServerHost, level: LevelRef) {
             continue;
         };
         match channel::step(seen(&*host, player, &channel, ticks), &settings()) {
-            Step::Wait(_) => particles(host, player, &channel, ticks),
+            Step::Wait(done) => {
+                particles(host, player, &channel, ticks);
+                tremble(host, player, &channel, done);
+            }
             Step::Jump => finish(host, player, &channel),
             Step::Cancel(why) => cancel(host, player, why),
         }
@@ -312,6 +336,24 @@ fn seen(host: &dyn ServerHost, player: PlayerRef, channel: &Channel, ticks: u64)
         hurt: channel.hurt,
         in_hand,
         here: alive && player.level(host) == Some(channel.level),
+    }
+}
+
+/// The held totem shivers harder as the channel goes on: its stack is written when the step changes.
+fn tremble(host: &mut dyn ServerHost, player: PlayerRef, channel: &Channel, done: f32) {
+    let level = shiver(done);
+    if level == channel.shiver {
+        return;
+    }
+    let Some(now) = stack::in_hand(&*host, player, channel.hand) else {
+        return;
+    };
+    if stack::write_as(host, player, channel.hand, now.held, level) {
+        with(|state| {
+            if let Some(open) = state.totems.channels.get_mut(&player.uuid()) {
+                open.shiver = level;
+            }
+        });
     }
 }
 
