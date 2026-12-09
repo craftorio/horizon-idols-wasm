@@ -218,9 +218,9 @@ stay. A swap costs 3 experience levels (a setting). Who may take the fuel out of
 
 Two items take you to an idol from anywhere, with no idol under your feet. Each one carries its own charge.
 
-![First person in a clearing with three idols before a mossy wall: the right hand holds a Totem of Teleportation with
-the head of a desert idol, glinting with its charge; the left hand holds a Wither Totem of Teleportation with a dark
-grey skull.](docs/media/totem-hands.webp)
+![First person in a clearing with three idols before a mossy wall, facing the camera: the right hand holds a Totem of
+Teleportation with the head of a desert idol, glinting with its charge; the left hand holds a Wither Totem of
+Teleportation with a dark grey skull.](docs/media/totem-hands.webp)
 
 *Both totems in the hands: a bound straw totem (right) and a wither totem (left).*
 
@@ -248,9 +248,10 @@ wither totem at the end.](docs/media/totem-row.webp)
 - **Charge** a totem in its menu: right-click in the air. The emerald button takes emeralds from your inventory (or, on
   experience servers, levels). The charge never comes out again. A charged totem glints.
 
-![Two menus side by side. Left: the straw totem's menu with the idol Silk Tent 7 m away, a charge of 5000, "The way home
-is free" and a "Go home" button. Right: the wither totem's list, its home Silk Tent, a charge of 9000, and three idols
-with "Free" and the distance, each with a house button; the house of Silk Tent is lit.](docs/media/totem-menus.webp)
+![Two menus side by side. Left: the straw totem's menu with the idol Cat's Pyramid 7 m away, a charge of 5000, "The way
+home is free" and a "Go home" button. Right: the wither totem's list, its home Cat's Pyramid, a charge of 9000, and four
+idols with "Free" and the distance, each with a house button; the house of Cat's Pyramid is
+lit.](docs/media/totem-menus.webp)
 
 *The straw totem's menu (left) and the wither totem's list with the houses (right).*
 
@@ -259,10 +260,10 @@ with "Free" and the distance, each with a house button; the house of Silk Tent i
   a cancel costs nothing. The price is the idols' price from where you stand; the wither totem pays three times as
   much. After a jump the totem rests for 30 seconds.
 
-![First person during a cast: the view is narrowed, the bar "To Flying Carpet" is half full in purple, and purple
+![First person during a cast: the view is narrowed, the bar "To Cat's Pyramid" is half full in purple, and purple
 particles rise; the totem is in the right hand.](docs/media/totem-cast.webp)
 
-*Holding the button: the cast to the idol Flying Carpet, half done.*
+*Holding the button: the cast to the idol Cat's Pyramid, half done.*
 
 - **Give it away**: a totem takes anyone who holds it to its idol or home, even one he never learned. Arriving teaches
   it to him.
