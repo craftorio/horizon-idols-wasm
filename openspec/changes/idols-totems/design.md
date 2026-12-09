@@ -1,0 +1,232 @@
+# Design: the straw totem and the wither totem
+
+`W/` is this repository, `V/` is `../horizon/crates/horizon-mod-vocab/src` at `HORIZON_COMMIT` (`18bf2b72`), `U/` is
+`../horizon-ui` at `HORIZON_UI_COMMIT` (`2b8c6de0`). Where an open question of the proposal is not answered yet, this
+design follows the recommended answer.
+
+## Code layout
+
+Several files are near the limit of 400 lines: `W/src/menu.rs` (369), `W/src/game/ui.rs` (368), `W/src/game/wild.rs`
+(279), `W/src/lib.rs` (283), `W/tools/idols.py` (363). So the totems get files of their own and touch those only to call
+in:
+
+- `W/src/pocket/` (rules without the game, tested in `W/src/tests/`): `data.rs` (what a stack keeps), `price.rs`,
+  `channel.rs` (the channel's steps and cancels), `view.rs` (the menu's widgets), `confirm.rs` (the binding screen).
+- `W/src/game/pocket/` (the hooks' way): `item.rs` (the item parts), `menu.rs` (the menu without a block),
+  `bind.rs`, `cast.rs` (the channel on the server), `fov.rs` (the client), `craft.rs`.
+- `W/tools/pocket.py`: the item models.
+
+"pocket", not "totem", in the code: the art files call the idols "totems" (`W/art-source/README.txt:1`,
+`W/art-source/models/totem_body.json`).
+
+## D1. The items and what a stack keeps
+
+- Two items, each a file in `W/data/craftorio_idols/horizon/item/` as our other mods declare items
+  (`horizon-artifacts/data/craftorio_artifacts/horizon/item/anglers_hat.json`: a template, `max_stack_size`, `rarity`).
+  `straw_totem`: template `minecraft:stick`, `max_stack_size` 1, `!minecraft:cooking_fuel` (a stick burns; a charged
+  totem must not). `wither_totem`: the same, `rarity` epic, `minecraft:damage_resistant` against fire and explosions
+  (as the nether star).
+- A stack keeps its state in `minecraft:custom_data` under the key `craftorio_idols`: `charge` (energy, an int),
+  `bound` (straw: the idol's registry id, never used again for another idol, `W/src/registry.rs:67-69`), `home` (wither:
+  the same kind of id). It is read and written as `W/src/look.rs:17-58` reads `minecraft:block_state`
+  (`stack.components()` and a compound). `W/src/pocket/data.rs` turns a compound into a `Pocket` and back; a missing or
+  wrong key reads as none.
+- The look: `minecraft:custom_model_data` with one string, the look of the bound idol (`desert`, `creeper`, ... the
+  rows of `W/assets/craftorio_idols/looks.json`). The mod writes it with the binding, and clears it when the binding goes.
+- The tooltip: `minecraft:lore` lines, written by the server with each change of the stack: the bound idol's name (or
+  "Not bound"), and the charge ("Charge: 2.5 emeralds" or "... experience", `W/src/charging.rs:120`). Lore needs no
+  client hook, and it is translated on each client (`Text::translate`).
+- The idol's name in the lore follows a rename: the check of D3 writes it anew.
+
+## D2. The recipes and the models
+
+- `W/data/craftorio_idols/recipe/straw_totem.json`, shaped: ` W ` / `SPS` / ` S `, W `minecraft:wheat`, S
+  `minecraft:stick`, P `minecraft:ender_pearl`. No vanilla recipe has this shape with these items.
+- `wither_totem.json`, shapeless: `craftorio_idols:straw_totem` and `minecraft:nether_star`.
+- The charge goes on: `prepare_item_craft` (`V/hooks/notes.rs:332`) lets the server change the result before it is
+  sent. The mod reads the grid of the player's open menu, finds the straw totem and copies its `charge` into the
+  result; the binding does not go on. If the grid cannot be read (task 1.1 checks it), the charge is lost and the
+  straw totem's menu says so under the charge ("Crafting a wither totem from it empties it").
+- The models, written by `W/tools/pocket.py` (called from `make declare`, beside `W/tools/idols.py`):
+  - `items/straw_totem.json`: `minecraft:select` on `minecraft:custom_model_data` (index 0), one case for each look,
+    the fallback the unbound model. Vanilla's own property; the idol item proves `minecraft:select` with a property of
+    a component (`W/assets/craftorio_idols/items/idol.json`). If the probe of task 1.1 shows a problem with it on our
+    item, `minecraft:block_state` with `style` is the fallback, as that file uses.
+  - `models/item/pocket/<look>.json`: the cross (three stick elements of 2 x 2 pixels in vanilla's stick colours,
+    our own texture `item/pocket/cross`) and the head of the look: the elements of the idol's generated model
+    from the neck up (`W/assets/craftorio_idols/models/item/<look>_idol.json`: `neck`, `face` and the head's own boxes),
+    moved down onto the cross, with the idol's own head texture (`block/<look>_idol/head`). A new row of
+    `looks.json` brings its totem model with no new art.
+  - `models/item/pocket/unbound.json`: the cross with a tuft of wheat (our own 16 x 16 texture, in wheat's tones).
+  - `items/wither_totem.json`: `minecraft:composite` of the cross and `minecraft:special` with `minecraft:head`,
+    kind `wither_skeleton` (vanilla's skull renderer: no new art), placed on top (open question 12).
+  - `display` for each: upright in the fist like a torch, tilted in the slot, small on the ground.
+  A test checks that every row of `looks.json` has its case and its model, and that the output is committed (as
+  `W/src/tests/generated.rs` does for the idols).
+
+## D3. Binding the straw totem
+
+- A right-click on an idol with any item comes to the idol block's `use_item_on`; the item's own use is off there
+  (`W/src/game/bare.rs:15-31` sets `use_item` to false on both sides). `W/src/game/block.rs:59-64` treats every item but
+  emeralds as an empty hand. A new branch there: a straw totem in the hand learns the idol (as `block.rs:38`) and asks
+  to bind it (`W/src/game/pocket/bind.rs`); the idol's menu does not open. A wither totem acts as an empty hand.
+- Only an idol a player can travel to: a player idol or a global idol (`W/src/list.rs:55-59`). A departure idol
+  says "Nobody travels to this idol" on the action bar.
+- The confirm screen: a menu without a block (D5) with two cards side by side, as the swap shows two slots
+  (`W/src/menu.rs:112`): "Now" with the head icon and name of the bound idol (or the unbound totem and "Not bound"),
+  an arrow, "New" with this idol's. Under them the comment "The totem will lead to this idol only." and, when bound,
+  "It forgets <old idol>." Two buttons: "Bind" and "Cancel". The head icons are the list's sprites
+  (`W/src/card.rs:233`).
+- The same idol again: the action bar says "Already bound to this idol"; no screen.
+- On "Bind" the server checks anew: the same totem is still in that hand (the item and its `bound`), the idol
+  stands, the player is within reach (as `W/src/game/travel.rs:139-151`). Then it writes `bound`, the look and the lore
+  into the stack in the hand, and plays `minecraft:block.respawn_anchor.set_spawn` quietly.
+- The bound idol is gone: `W/src/game/travel.rs:128-137` (`stands`) removes an entry whose block is gone. The totem
+  learns it when it is used (the menu or a cast) and, for the held slot, once a second in `inventory_tick`
+  (`V/hooks/inventory_tick.rs:5-14`): `bound` points to no idol of the registry, so the stack loses `bound`, its look and
+  gets the unbound lore; the charge stays (open question 5). The same check writes the lore anew after a rename.
+
+## D4. The charge
+
+- A totem holds energy, the unit of the idols (`W/src/fuel.rs:17-21`, 1000 for an emerald by default). At most
+  `64 x emerald` (the energy of a full idol slot, `W/src/fuel.rs:7`).
+- **Emerald mode**: the menu has an emerald chooser: buttons 1, 5, 16 and "All that fit", and the line "N emeralds =
+  E energy". The confirm takes the emeralds from the player's inventory first and then writes the charge; when the
+  write fails the emeralds come back. A creative player fills the totem for free (as the idol's charge button does, `W/src/game/experience.rs:40` and `105-107`).
+- **Experience mode**: the levels chooser of the idol (`W/src/pour.rs:73-119`, `W/src/experience.rs:52-69`), with the
+  totem's room in place of the idol's. `pour.rs` builds from a `View` of an idol; the totem's view passes the numbers
+  only (player, room, levels), so `chooser` is split into a part that takes those numbers and the idol's wrapper.
+- No way out (open question 6): the menu says "The charge stays in the totem" as the idol's chooser does
+  (`W/src/pour.rs:106-112`).
+
+## D5. The menu without a block
+
+- `player_open_mod_menu` opens a mod menu with `pos` None (`V/host/players.rs:891-915`); the idol list already opens the
+  menu `craftorio_idols:list` this way, with its pos (`W/src/game/ui.rs:133-138`). The totem menu uses the same menu
+  type and panel (`W/src/lib.rs:192-197` draws its background) with no pos. Its container slots are empty and give
+  nothing (`W/src/game/block.rs:208-216`).
+- The idol `Session` is tied to an idol's place (`W/src/game/ui.rs:22-47`) and the idol code closes a list whose player
+  walks away (`W/src/game/ui.rs:108-123`). The totem has its own session in the state (`W/src/game/state.rs:16-51`, one
+  new map `pockets`): the player, the hand, the totem's kind, the window, the CUI token, the page of the list, the
+  chooser. Its widgets get their own handler (as `W/src/game/ui.rs:194-196`). `menu_closed` (`W/src/lib.rs:157-160`)
+  also ends a totem session by its window.
+- The menu closes when the totem leaves that hand (checked each level tick).
+- **Straw**: the header (the bound idol's head and name, or "Not bound"; its dimension and distance), the charge bar
+  with "Charge: ..." (`W/src/menu.rs:214`), the chooser (D4), the price of the jump home, and "Go home" (grey with the
+  reason: not bound, not enough charge).
+- **Wither**: the header ("Wither Totem"), the charge bar, a "Charge" button that opens the chooser in the room of the
+  list (as the idol's opener, `W/src/charging.rs:68`), and the list: the idols' cards (`W/src/card.rs:211`) with the
+  price x `wither_totem_price_factor`, greyed when the charge is short; the star and the forget cross work as in an
+  idol's list (`W/src/game/row.rs:13-40`); the house of D10.
+
+## D6. The price and the list from the player's spot
+
+- `W/src/cost.rs:7-22` and `W/src/list.rs:52-79` take an `Idol` to leave from. A totem leaves from the player's spot.
+  A small `From { dimension, pos, kind }` is the start of both; `cost` and `entries` take it, and the idols build it from
+  their `Idol` (no change for them). For a totem `kind` is `Player` (never free, `W/src/config.rs:152-154`), and `pos`
+  is the block under the player's feet. `entries` excludes no idol for a totem (the idol excludes itself, `list.rs:54`).
+- Straw: `cost(from, idol)` (open question 1). Wither: that cost x `wither_totem_price_factor` (3), saturating.
+
+## D7. The channel
+
+- One `Channel` per player in the state: the kind, the target id, the hand and slot, the start tick, the start
+  position, held or from the menu, and a hurt flag.
+- **From the menu**: "Go" (straw) or an idol's card (wither) checks the charge, closes the menu and starts the channel.
+- **By holding the button**: a totem that can cast (straw: bound and some charge; wither: a home and some charge)
+  answers `use_duration` (`V/hooks/use_duration.rs:4-24`) with the channel's ticks + 20, so the game makes it an item used
+  over time; `use_duration` is asked from the stack alone, which is why the binding, the home and the charge live on
+  the stack. Its `use_item` part answers none, so vanilla's use starts. Any other totem answers 0, and its `use_item`
+  opens the menu at once.
+- **Click or hold**: `living_entity_use_item_stop` (`V/hooks/living_entity_use_item_stop.rs:5-12`) tells when the
+  button is let go. Under 6 ticks (open question 10) it is a click: the menu opens. From tick 6 a channel runs; letting
+  go cancels it. `living_entity_use_item_tick` (`V/hooks/living_entity_use_item_tick.rs`) drives the held channel. At the
+  end the server ends the use with `living_release_using_item` (`V/host/living.rs:672-681`) after the jump.
+- **Each tick** (the level's tick, where the player is): cancel when `totem_cancel_on_move` and the player is more than
+  0.5 blocks from where he started (a knockback counts); when `totem_cancel_on_damage` and a hit came
+  (`living_damage_post`, `V/hooks/living_damage_post.rs:4-13`, sets the flag; also a hit that took no health, as a hit
+  on a shield is still a hit); when the totem is no longer in that hand and slot; when the player died or left; when he
+  opens another menu. A cancel says "The teleport was cancelled" on the action bar, plays
+  `minecraft:block.fire.extinguish` quietly, removes the bar, and costs nothing: no charge, no cooldown.
+- **The view**: the channel is a synced attachment `craftorio_idols:channel` (start tick and length; `sync: true` as
+  `W/src/game/known.rs:9-20`, not saved). The client's `compute_fov_modifier` (`V/hooks/compute_fov_modifier.rs:4-13`;
+  the client calls it with the player, the base and the modifier, `horizon-client/src/game/interface/fov.rs:109`)
+  narrows the view smoothly to 0.85 of the base at the end, as a drawn bow does. The attachment goes at the end or the
+  cancel, and the view comes back.
+- **The bar**: CUI's HUD (`U/src/hud.rs:42`, `Hud::progress`, under the crosshair), sent once at the start with a rate
+  of 1 / ticks so it moves on its own, a ttl of the ticks left + 10, and removed (`U/src/server.rs:200`, `hud_remove`) at a
+  cancel. This needs `cui_ids()` with `with_hud()` (`W/src/lib.rs:64-66`, `U/src/ids.rs:56`) and the forwards of
+  `register_gui_layers` and `gui_layer_draw` (`U/src/hooks.rs:177-191`), with `W/src/tests/forwards.rs` checking them.
+- **Sounds and particles** (close to Minecraft): at the start `minecraft:block.portal.trigger` at a low volume; each
+  10 ticks a few `minecraft:portal` particles round the player (`W/src/game/travel.rs:15`); at the jump the idols'
+  effects at both ends (`travel.rs:153-161`).
+
+## D8. The jump
+
+- `W/src/game/travel.rs:77-125` (`go`) checks the idol of a session, pays from its fuel and teleports. It is split: the
+  idol's part keeps its checks and payment; the shared part (`travel::jump`) teleports to a free spot (`spot`,
+  `travel.rs:61-74`), plays the effects at both ends and queues the `Arrival` fix-up (`travel.rs:117-124`,
+  `travel.rs:165-193`). A jump between idols stays as it is (its tests stay green).
+- At the end of a channel the server checks anew: the target stands (`stands`, `travel.rs:128-137`; "The idol is gone"
+  else, and a straw totem loses its binding, D3), the charge pays the price from where the player stands now, and the
+  totem is still in the hand. Then it writes the new charge into the stack, jumps, and starts the cooldown.
+- The arrival teaches the idol (`W/src/game/known.rs:57-70`, open question 3).
+- A wither totem's target must still be in the holder's list (a player idol he knows, or a global one), except its
+  home (open question 2).
+
+## D9. The cooldown
+
+- `player_set_item_cooldown(player, group, ticks)` (`V/host/players.rs:1041-1045`) with the item's id as the group:
+  one cooldown for all straw totems of a player, another for his wither totems.
+  `straw_totem_cooldown_seconds` and `wither_totem_cooldown_seconds`, 30 each; 0 is none.
+- Vanilla draws it on the items and skips a use of an item in cooldown (`V/hooks/use_item.rs:15`), so the menu does not
+  open then (open question 13). It is not saved: a relog ends it. Only a jump starts it.
+
+## D10. The wither totem's home
+
+- The home is the stack's `home` (D1; open question 14). A held cast goes there (D7). No home, or its idol is gone: the
+  totem answers `use_duration` 0, and a click opens the list with the hint "Press the house beside an idol to make it
+  home".
+- **The row.** An idol's row is a 24-pixel card and, to its right, a column 12 pixels wide with two small buttons of 12
+  x 12: the star over the forget cross (`W/src/card.rs:36`, `card.rs:257-262`; a global idol has a blank in place of the
+  cross, `card.rs:132-138`). The wither list adds one more column of 12 pixels: one button 12 x 24 with the house in
+  its middle, so it is easy to hit. The card gets 12 pixels narrower (`card.rs:249`, `wide - SIDE`; the text room, `card.rs:109`); the name and the
+  second line are cut to the width they get (`W/src/fit.rs`), as now. The idols' own list does not change.
+- **The house**: a sprite of 8 x 8 pixels as `W/assets/craftorio_idols/textures/gui/sprites/energy.png`, in two
+  files: `home.png` (grey, as the cross, `card.rs:23`) and `home_set.png` (yellow, as a set star, `card.rs:21`). A
+  roof, a wall and a door, our own pixels. The tooltip: "Make this the totem's home" or "The totem's home: press to
+  clear".
+- **A press** (`home_<id>`, beside `star_<id>` and `cross_<id>` in `card::pressed`, `card.rs:53-62`): on another idol
+  the home moves there; on the home it clears (open question 15). The server writes the stack in the hand and redraws
+  the list. A row that asks whether to forget its idol (`card.rs:76-86`) treats the house as "no", as the go button.
+- Forgetting the home idol from the list clears nothing: the home is the totem's. The header of the wither menu shows
+  the home ("Home: <name>" or "No home").
+
+## Settings
+
+Six new keys in `W/src/config.rs`, each in four places (the text of `DEFAULT`, `config.rs:9-45`; the field,
+`config.rs:102-121`; `FALLBACK`, `config.rs:125-141`; the check in `parse`, `config.rs:157-173`): `totem_channel_seconds`
+(1 to 60), `totem_cancel_on_move`, `totem_cancel_on_damage`, `straw_totem_cooldown_seconds` and
+`wither_totem_cooldown_seconds` (0 to 3600), `wither_totem_price_factor` (1 to 100).
+
+## Knockout, Carry, Grief Protection
+
+No code. A downed player, his rescuer and his carrier use no item, and full hands use none (the old plan:
+`horizon-knockout/src/game/limits.rs:32-62`, `horizon-carry/src/lib.rs:121-143`). A player who goes down during a
+channel was hurt: it is cancelled. Everybody may use an idol in a claim, so arriving at one in a claim works. Task 5.2
+checks each of them alone and the mod without them.
+
+## Horizon
+
+No change is needed. Each risk has a test first (task 1.1) and a way out in the mod:
+
+| Risk | Way out in the mod |
+|---|---|
+| A mod item used over time, seen by a remote client (the old plan left it unproven) | Drop the held cast; the menu's cast stays |
+| `living_release_using_item` on the server ends the client's use too | The use runs to its own end (`use_duration` is the channel's length) |
+| `prepare_item_craft` cannot read the grid | The charge is lost, and the straw totem's menu says so |
+| `minecraft:custom_model_data` select on our item | `minecraft:block_state` `style`, as the idol item |
+| `compute_fov_modifier` reaches a WebAssembly mod | The bar alone, and vanilla's slower walk while an item is used |
+| `minecraft:special` head in a `composite` model | Our own wither head after `docs/art-from-reference.md` |
+
+If one of them needs Horizon after all, it is written into `craftorio-launcher/docs/horizon-fork.md` (made or put off)
+and the owner decides before the code.
