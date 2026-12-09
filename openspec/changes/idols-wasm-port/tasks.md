@@ -158,8 +158,11 @@ and never waits silently. Screenshots go to `../horizon-work/screenshots/<NN>-id
 
 - [x] 10.1 `make check`; `openspec validate idols-wasm-port --strict`. Check: both pass.
       Done 2026-12-09: 129 tests pass; the change is valid.
-- [ ] 10.2 Remove the scratch homes and the spike folder in `../horizon-work/` (or `make horizon-clean`). Check: they
+- [x] 10.2 Remove the scratch homes and the spike folder in `../horizon-work/` (or `make horizon-clean`). Check: they
       are gone.
+      Done: the clients, homes and worlds of `../horizon-work/idols-wasm-parity/` are gone (its text logs and `.hmod`
+      files stay, 12 MB), the spike folder too; the staged copies in `../horizon/target/craftorio-mods/` are removed.
+      `../horizon-work/idols-wasm-old-world/` stays: task 2.2's world.
 
 ## Outside this change (the main session)
 
