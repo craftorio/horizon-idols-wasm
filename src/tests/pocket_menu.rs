@@ -245,3 +245,19 @@ fn every_look_has_its_totem() {
     let wither = json("assets/craftorio_idols/items/wither_totem.json");
     assert_eq!(wither["model"]["model"], "craftorio_idols:item/pocket/wither");
 }
+
+#[test]
+fn a_long_comment_breaks_between_words() {
+    use crate::fit::{width, wrap};
+    let long = craftorio_ui::Label::text("The totem will lead to this idol only, and to no other idol in the world.");
+    let lines = wrap(Language::En, long, 100.0);
+    assert!(lines.len() > 2);
+    for line in &lines {
+        let craftorio_ui::Label::Text { text } = line else {
+            panic!()
+        };
+        assert!(width(text) <= 100 && !text.contains('…'), "{text}");
+    }
+    let short = craftorio_ui::Label::key("craftorio_idols.menu.totem_bind");
+    assert_eq!(wrap(Language::En, short.clone(), 100.0), vec![short]);
+}

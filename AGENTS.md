@@ -10,14 +10,14 @@ It moved here from `craftorio/horizon-idols` at `8f98a8c` (the native mod, now f
 ## Layout
 
 - A WebAssembly mod with `side = "both"`, no dependency. CUI's core is built in from `../horizon-ui` (a path crate,
-  ids `craftorio_idols:cui_s2c` and `cui_c2s`): `src/lib.rs` calls each of CUI's hooks first (`src/tests/forwards.rs`
+  ids `craftorio_idols:cui_s2c`, `cui_c2s` and the HUD layer `cui_hud`): `src/lib.rs` calls each of CUI's hooks first (`src/tests/forwards.rs`
   checks it), and its texts are in our lang files (`tools/lang.py`). Links to Grief Protection, Carry, Knockout and
   Craftorio Spawn are optional: commands and settings, no code.
 - Rules without the game, tested in `src/tests/`: `style.rs`, `charge.rs`, `fuel.rs`, `cost.rs`, `config.rs`, `name.rs`,
   `place_name.rs` (which name of `assets/craftorio_idols/names/` an idol gets),
   `made_name.rs` (names of two parts, when a list is in use),
   `registry.rs` (every idol of the world, one file), `list.rs`, `taker.rs` (who takes emeralds and who breaks a fuelled
-  idol), `land.rs` (Grief Protection's answer), `arrive.rs`, `command.rs`, `menu.rs` (the widgets), `fit.rs` (texts cut to
+  idol), `land.rs` (Grief Protection's answer), `arrive.rs`, `command.rs`, `menu.rs` (the widgets), `fit.rs` (texts cut or wrapped to
   a width).
 - `src/game/`: the hooks' way to them. `state.rs` holds what a running server keeps; its lock is never held during a call
   to the host.
@@ -40,6 +40,13 @@ It moved here from `craftorio/horizon-idols` at `8f98a8c` (the native mod, now f
 - The looks are rows of `assets/craftorio_idols/looks.json` (`src/style.rs`, `src/look.rs`). Never add a state property that
   multiplies them.
 - The server writes blocks only in the level that ticks now: such work runs in `game::level_tick`.
+- The totems (OpenSpec `idols-totems`): rules in `src/pocket/` (`data.rs`, the stack's `custom_data`; `lore.rs`;
+  `channel.rs`, the steps of a jump; `view.rs`, the menu; `confirm.rs`, the binding screen), the game in
+  `src/game/pocket/` (`item.rs`, the item part; `stack.rs`; `menu.rs`, a menu without a block; `charge.rs`; `bind.rs`;
+  `cast.rs`, the channel on the server; `fov.rs`, the synced attachment `craftorio_idols:channel` and the view).
+  `tools/pocket.py` writes the models (a cross and the idol's head from "neck" up), the house sprites and the data;
+  `tools/pocket_lang.py` the texts. The mod never ends a use itself (design D7); the bar is CUI's HUD
+  (`cui_ids().with_hud()`). Tests: `src/tests/pocket.rs`, `src/tests/pocket_menu.rs`.
 - How to add a look: `docs/DEVELOPING.md`.
 
 ## Building and testing

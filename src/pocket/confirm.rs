@@ -3,7 +3,7 @@
 
 use super::Kind;
 use super::view::{head, item};
-use crate::fit::{Language, fit};
+use crate::fit::{Language, wrap};
 use crate::menu::{GAP, INNER, group, key, label, row};
 use crate::registry::{Idol, Kind as Idols};
 use craftorio_ui::{Align, Kind as Ui, Label, Node, Size, Style};
@@ -36,12 +36,16 @@ pub fn ask(bound: Option<u32>, idol: &Idol) -> Ask {
     Ask::Screen
 }
 
-/// One side of the screen: "Now" or "New", a head and a name.
+/// One side of the screen: "Now" or "New", a head, and the name under it in up to two lines.
 fn side(title: &str, icon: Node, name: Label, lang: Language, wide: f32) -> Node {
-    let name = label(fit(lang, name, wide - 16.0 - GAP));
-    let line = Node::new(Ui::Row(group(vec![icon, name], GAP, Align::Center)));
-    let parts = vec![label(key(title, Vec::new())), line];
-    Node::new(Ui::Column(group(parts, GAP, Align::Start))).width(Size::Fixed(wide))
+    let mut parts = vec![label(key(title, Vec::new())), icon];
+    parts.extend(wrap(lang, name, wide).into_iter().take(2).map(label));
+    Node::new(Ui::Column(group(parts, GAP, Align::Center))).width(Size::Fixed(wide))
+}
+
+/// A comment in as many lines as it needs.
+fn said(parts: &mut Vec<Node>, lang: Language, text: Label) {
+    parts.extend(wrap(lang, text, INNER).into_iter().map(label));
 }
 
 fn button(id: &str, text: &str) -> Node {
@@ -68,17 +72,12 @@ pub fn tree(now: Option<&Idol>, new: &Idol, lang: Language) -> Node {
     };
     let right = side("totem_new", head(new), new.name.label(), lang, wide);
     let arrow = label(Label::text("→")).width(Size::Fixed(arrow));
-    let mut parts = vec![
-        label(fit(lang, key("totem_bind_title", Vec::new()), INNER)),
-        row(vec![left, arrow, right], 36.0),
-        label(fit(lang, key("totem_bind_only", Vec::new()), INNER)),
-    ];
+    let mut parts = Vec::new();
+    said(&mut parts, lang, key("totem_bind_title", Vec::new()));
+    parts.push(row(vec![left, arrow, right], 64.0));
+    said(&mut parts, lang, key("totem_bind_only", Vec::new()));
     if let Some(old) = now {
-        parts.push(label(fit(
-            lang,
-            key("totem_bind_forgets", vec![old.name.label()]),
-            INNER,
-        )));
+        said(&mut parts, lang, key("totem_bind_forgets", vec![old.name.label()]));
     }
     parts.push(Node::new(Ui::Spacer).height(Size::Fill(1.0)));
     parts.push(row(

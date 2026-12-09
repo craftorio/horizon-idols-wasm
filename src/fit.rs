@@ -78,3 +78,25 @@ pub fn fit(lang: Language, label: Label, room: f32) -> Label {
     let cut: String = text.chars().take_while(fits).collect();
     Label::text(&format!("{}…", cut.trim_end()))
 }
+
+/// `label` in lines of at most `room` GUI pixels, broken between words; a word longer than a line is cut.
+pub fn wrap(lang: Language, label: Label, room: f32) -> Vec<Label> {
+    let text = resolve(&lang, &label);
+    if width(&text) <= room as u32 {
+        return vec![label];
+    }
+    let mut lines: Vec<String> = Vec::new();
+    for word in text.split_whitespace() {
+        match lines.last_mut() {
+            Some(line) if width(line) + advance(' ') + width(word) <= room as u32 => {
+                line.push(' ');
+                line.push_str(word);
+            }
+            _ => lines.push(word.to_owned()),
+        }
+    }
+    lines
+        .into_iter()
+        .map(|line| fit(lang, Label::text(&line), room))
+        .collect()
+}

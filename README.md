@@ -24,6 +24,7 @@ travel stones: every idol has a look of its land, the name of a place, and a hea
 - [The menu](#the-menu)
 - [Fuel: emeralds or experience](#fuel-emeralds-or-experience)
 - [Swap a look in place](#swap-a-look-in-place)
+- [Totems: an idol in your pocket](#totems-an-idol-in-your-pocket)
 - [Whose idol is it?](#whose-idol-is-it)
 - [For server owners](#for-server-owners)
 - [Compatibility, licence and credits](#compatibility-licence-and-credits)
@@ -210,6 +211,25 @@ Found a look you like? Open an idol's fuel page and put another idol into the le
 takes the new look at once; the old idol lies in the right slot. The name, the fuel, and every player's list and stars
 stay. A swap costs 3 experience levels (a setting). Who may take the fuel out of an idol may swap it.
 
+## Totems: an idol in your pocket
+
+Two items take you to an idol from anywhere, with no idol under your feet. Each one carries its own charge.
+
+- **The Straw Totem** is a cross of sticks with a tuft of wheat: wheat on top, sticks and an ender pearl below. Hold it
+  and right-click an idol: a screen asks whether to bind the totem to it. A bound totem wears the head of its idol. It
+  leads to that one idol only.
+- **The Wither Totem** is a straw totem crafted with a nether star. It wears our own black skull and starts empty. Its
+  menu is the list of the idols you know, with a house beside each row: press a house to make that idol the totem's
+  home, press it again to clear it. It jumps to any idol of the list, and into other dimensions too.
+- **Charge** a totem in its menu: right-click in the air. The emerald button takes emeralds from your inventory (or, on
+  experience servers, levels). The charge never comes out again.
+- **Go**: press "Go home" in the menu, or hold the right button for four seconds. The view narrows and a bar fills;
+  a step, a hit or letting go cancels the jump, and a cancel costs nothing. The price is the idols' price from where you
+  stand; the Wither Totem pays three times as much. After a jump the totem rests for 30 seconds.
+- **Give it away**: a totem takes anyone who holds it to its idol or home, even one he never learned. Arriving teaches
+  it to him.
+- **A broken idol**: when the bound idol is broken, the straw totem is unbound and keeps its charge.
+
 ## Whose idol is it?
 
 - **Your own idols** are the ones you placed, and every idol in your claim (with Grief Protection). You break them as
@@ -245,6 +265,12 @@ effect after a restart.
 | `wither_seconds` | `30` | How long that wither lasts. |
 | `rename_by` | `"own"` | Who may rename an idol: `own`, `operators` or `anyone`. |
 | `swap_levels` | `3` | The experience levels that a swap costs (0 is free; creative players pay nothing). |
+| `totem_channel_seconds` | `4` | How long a totem's jump takes to charge up (1 to 60). |
+| `totem_cancel_on_move` | `true` | A step of more than half a block cancels a totem's jump. |
+| `totem_cancel_on_damage` | `true` | A hit cancels a totem's jump. |
+| `straw_totem_cooldown_seconds` | `30` | How long a straw totem rests after a jump (0 to 3600). |
+| `wither_totem_cooldown_seconds` | `30` | The same for the wither totem. |
+| `wither_totem_price_factor` | `3` | The wither totem pays this many times the idols' price (1 to 100). |
 
 A change of the fuel loses nothing. In experience mode the emeralds in idols stay fuel and can still be taken out, but
 no new ones go in. Back in emerald mode the energy from experience stays and is spent first.

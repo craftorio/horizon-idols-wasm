@@ -25,6 +25,8 @@ pub struct Totems {
     pub presses: HashMap<u128, cast::Press>,
     /// The channels, by player.
     pub channels: HashMap<u128, cast::Channel>,
+    /// Cooldowns to send again after a jump to another dimension (the client drops what came before its new level).
+    pub later: Vec<cast::Later>,
     /// The server's ticks since it started.
     pub ticks: u64,
 }
@@ -53,5 +55,6 @@ pub fn left(player: u128) {
         state.totems.sessions.remove(&player);
         state.totems.presses.remove(&player);
         state.totems.channels.remove(&player);
+        state.totems.later.retain(|later| later.player != player);
     });
 }

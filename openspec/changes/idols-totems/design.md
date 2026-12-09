@@ -228,3 +228,14 @@ screenshots in `horizon-work/screenshots/183-idols-totems/probe/`) answered each
 | `compute_fov_modifier` reaches a WebAssembly mod | Works: the remote client's `fov_modifier` was 0.7 while the hook asked for it | As planned, from the synced attachment |
 
 Nothing went into `craftorio-launcher/docs/horizon-fork.md`: no Horizon change was made or put off.
+
+## Found in game (2026-12-09)
+
+- After a jump to another dimension the client drops a cooldown that the server set at the jump: its new player
+  comes after the packet. The server sets the cooldown again 10 ticks later for the rest of its time (`cast::Later`).
+  No Horizon change.
+- The binding screen's texts are wrapped between words (`fit::wrap`), as CUI has no wrapped label.
+- The straw totem's charge 0 shows the go button grey with its reason; the wither list's house is a solid sprite (the
+  first, an outline, was too faint on the button).
+- The holder reads "The idol of this totem is gone" when the once-a-second refresh unbinds a straw totem.
+

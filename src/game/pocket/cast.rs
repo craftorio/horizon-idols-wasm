@@ -20,6 +20,17 @@ pub const CANCELLED: &str = "craftorio_idols.totem_cancelled";
 pub const SHORT: &str = "craftorio_idols.totem_short";
 pub const BOUND_GONE: &str = "craftorio_idols.totem_gone";
 
+/// A cooldown set again `AGAIN` ticks after a jump to another dimension, for the rest of its time.
+#[derive(Clone, Debug)]
+pub struct Later {
+    pub player: u128,
+    pub at: u64,
+    pub group: String,
+    pub ticks: i32,
+}
+
+const AGAIN: u64 = 10;
+
 /// A held button that is not a cast yet.
 #[derive(Clone, Copy, Debug)]
 pub struct Press {
@@ -209,12 +220,37 @@ fn finish(host: &mut dyn ServerHost, player: PlayerRef, channel: &Channel) {
     if ticks > 0 {
         let group = host.item_cooldown_group(&now_held.stack);
         let _ = player.set_item_cooldown(host, &group, ticks);
+        if idol.dimension != channel.level.dimension_id() && ticks > AGAIN as i32 {
+            let later = Later {
+                player: player.uuid(),
+                at: now() + AGAIN,
+                group,
+                ticks: ticks - AGAIN as i32,
+            };
+            with(|state| state.totems.later.push(later));
+        }
     }
     known::learn(host, player, &idol);
 }
 
+/// The cooldowns whose time to be sent again has come.
+fn again(host: &mut dyn ServerHost) {
+    let ticks = now();
+    let due: Vec<Later> = with(|state| {
+        let (due, rest) = state.totems.later.drain(..).partition(|later| later.at <= ticks);
+        state.totems.later = rest;
+        due
+    });
+    for later in due {
+        if let Some(player) = host.player(later.player) {
+            let _ = player.set_item_cooldown(host, &later.group, later.ticks);
+        }
+    }
+}
+
 /// After a level's tick: the presses that became casts, and each channel's step.
 pub fn tick(host: &mut dyn ServerHost, level: LevelRef) {
+    again(host);
     let presses: Vec<(u128, Press)> = with(|state| state.totems.presses.iter().map(|(k, v)| (*k, *v)).collect());
     let ticks = now();
     for (uuid, press) in presses {

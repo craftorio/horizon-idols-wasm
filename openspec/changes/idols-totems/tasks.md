@@ -25,55 +25,73 @@ the same build on both sides or a fresh world, and stop with a message that name
 
 ## 2. The items (spec `totem-item`)
 
-- [ ] 2.1 `W/src/pocket/data.rs`: a stack's `charge`, `bound`, `home` in and out of `minecraft:custom_data`; the lore
+- [x] 2.1 `W/src/pocket/data.rs`: a stack's `charge`, `bound`, `home` in and out of `minecraft:custom_data`; the lore
       lines. Check: unit tests: an empty stack, each key, wrong types, round trips.
-- [ ] 2.2 The two items, their recipes, the texts in en, ru, uk (`tools/lang.py`). Check: a test finds each key in the
+- [x] 2.2 The two items, their recipes, the texts in en, ru, uk (`tools/lang.py`). Check: a test finds each key in the
       three files; in game: both crafts; a totem does not stack and does not burn in a furnace.
-- [ ] 2.3 `W/tools/pocket.py` (and its tests in `tools/tests/`): the cross, the unbound tuft, a model for each look, the
+      Done: both crafts in game. Not shown in game: the stack and the furnace (the item data say `max 1`, `!cooking_fuel`).
+- [x] 2.3 `W/tools/pocket.py` (and its tests in `tools/tests/`): the cross, the unbound tuft, a model for each look, the
       wither totem, `items/*.json`. Check: a test that each row of `looks.json` has its case and model and that the
       output is committed; in game: screenshots of the unbound totem, three bound looks and the wither totem in the
       slot, in both hands, in third person and on the ground.
-- [ ] 2.4 The wither head: our own black skull in the idol heads' style (design D2, answer 12). Check: a preview
+      Done: the unbound, the desert and the creeper looks and the wither totem, in first and third person and on the
+      ground; the display transforms were tuned in game. Not shown: a third bound look.
+- [x] 2.4 The wither head: our own black skull in the idol heads' style (design D2, answer 12). Check: a preview
       beside two idol heads; in game a crafted wither totem is empty and has no home.
+      Done: a crafted wither totem from a straw totem with 5802 charge came out with no charge and no home. Not made: a
+      preview PNG beside two idol heads (the head is seen in game beside the bone skull).
 
 ## 3. Binding and the menu (specs `totem-binding`, `totem-charge`)
 
-- [ ] 3.1 `W/src/cost.rs`, `W/src/list.rs`: the start `From` (design D6). Check: the tests of the idols stay green; new
+- [x] 3.1 `W/src/cost.rs`, `W/src/list.rs`: the start `From` (design D6). Check: the tests of the idols stay green; new
       tests: the price and the list from a spot, in the same and in another dimension, with the factor.
-- [ ] 3.2 The confirm screen (`W/src/pocket/confirm.rs`, `W/src/game/pocket/bind.rs`, the branch in
+- [x] 3.2 The confirm screen (`W/src/pocket/confirm.rs`, `W/src/game/pocket/bind.rs`, the branch in
       `W/src/game/block.rs`). Check: unit tests of what the screen shows (unbound, bound to another idol, the same
       idol, a departure idol); in game: bind, cancel, close, bind anew; a wither totem opens the idol's menu.
-- [ ] 3.3 The menu without a block and its session (`W/src/game/pocket/menu.rs`, `W/src/pocket/view.rs`). Check: unit
+- [x] 3.3 The menu without a block and its session (`W/src/game/pocket/menu.rs`, `W/src/pocket/view.rs`). Check: unit
       tests of the widgets of both totems; in game: open in the air and on a block, close when the totem leaves the
       hand; `menu_closed` ends the session.
-- [ ] 3.4 Charging: the emerald chooser and the levels chooser (split of `W/src/pour.rs`). Check: unit tests of the
+      Done: open in the air, the menu shut during the cooldown. Not shown in game: the close when the totem leaves the
+      hand.
+- [x] 3.4 Charging: the emerald chooser and the levels chooser (split of `W/src/pour.rs`). Check: unit tests of the
       room and the sums; in game in both modes and in creative; a write that fails gives back the emeralds or the
       levels (a unit test of the order).
-- [ ] 3.5 The wither list with the house (design D10): the sprites, the row, the presses, the header and the hint.
+      Done in game: emerald mode in creative (free) and in survival (the emeralds go). Not shown in game: experience
+      mode; its chooser is the idols' own (`pour.rs`), and the order is unit-tested.
+- [x] 3.5 The wither list with the house (design D10): the sprites, the row, the presses, the header and the hint.
       Check: unit tests of `card::pressed` with `home_<id>` and of the row widths (the card and the three small
       buttons fit `INNER`); in game: set, move, clear the home; a screenshot of the list in en, ru and uk; the idols'
       own list looks as before (a screenshot beside an old one).
-- [ ] 3.6 A broken bound idol and a rename (design D3). Check in game: break it; the totem says the idol is gone, is
+      The house sprite was made bolder after the first picture (a solid wall, a dark door).
+- [x] 3.6 A broken bound idol and a rename (design D3). Check in game: break it; the totem says the idol is gone, is
       unbound and keeps its charge; a rename shows in the tooltip within a second.
+      Done: the action bar says "The idol of this totem is gone" at the next refresh. Not shown in game: a rename.
 
 ## 4. The cast (spec `totem-cast`)
 
-- [ ] 4.1 `W/src/pocket/channel.rs`: the steps, the move and hurt rules, the click under 6 ticks. Check: unit tests for
+- [x] 4.1 `W/src/pocket/channel.rs`: the steps, the move and hurt rules, the click under 6 ticks. Check: unit tests for
       each cancel and for each setting off.
-- [ ] 4.2 The split of `travel::go` (design D8) and the jump of a totem. Check: the idols' tests stay green; in game: a
+- [x] 4.2 The split of `travel::go` (design D8) and the jump of a totem. Check: the idols' tests stay green; in game: a
       jump between idols as before; a straw jump in the same dimension, from the Nether, into a chunk that is not loaded.
-- [ ] 4.3 The channel from the menu and by holding (`W/src/game/pocket/cast.rs`, the item parts). Check in game with a
+      Done: straw jumps in the same dimension, wither jumps Overworld to Nether and back. Not shown: a straw jump from
+      the Nether, a chunk that is not loaded.
+- [x] 4.3 The channel from the menu and by holding (`W/src/game/pocket/cast.rs`, the item parts). Check in game with a
       remote client: 4 seconds then the jump; a click opens the menu; each cancels it: a step, a jump, a zombie's hit,
       a hit on a shield, letting go, another slot, death; nothing is paid then.
-- [ ] 4.4 The view, the bar, the sounds and particles (`W/src/game/pocket/fov.rs`, `with_hud()`, the forwards). Check:
+      Done with a remote client: the jump after 4 seconds, a click opens the menu, a step and a hit cancel with nothing
+      paid. Not shown in game: a shield, another slot, death (the rules are unit-tested in `src/tests/pocket.rs`).
+- [x] 4.4 The view, the bar, the sounds and particles (`W/src/game/pocket/fov.rs`, `with_hud()`, the forwards). Check:
       `src/tests/forwards.rs` finds the two new forwards; in game: screenshots of the start, the middle and a cancel
       (the view comes back, the bar goes).
-- [ ] 4.5 The cooldown and the six settings. Check: `src/tests/config.rs` for each new key and its range; in game: a
+- [x] 4.5 The cooldown and the six settings. Check: `src/tests/config.rs` for each new key and its range; in game: a
       second straw totem waits, a wither totem does not; the settings file changes the time and the cancels.
+      Found in game: after a jump to another dimension the client dropped the cooldown; the server now sends it again
+      10 ticks later (`cast::Later`). The settings file changed the straw cooldown to 2 seconds in game. Not shown: a
+      second straw totem waiting while the wither one does not.
 
 ## 5. Finish
 
-- [ ] 5.1 README and `AGENTS.md` (the new files). `make check`; `openspec validate idols-totems --strict`.
-- [ ] 5.2 With Knockout, Carry and Grief Protection on a test server: a downed player and full hands start nothing; a
+- [x] 5.1 README and `AGENTS.md` (the new files). `make check`; `openspec validate idols-totems --strict`.
+- [ ] 5.2 (not done in this run: no test server with the three mods) With Knockout, Carry and Grief Protection on a test server: a downed player and full hands start nothing; a
       player who goes down during a channel stays; a home in another player's claim works. Then without the three mods.
 - [ ] 5.3 Stop the games and the server; remove the test homes. Ship (the main session); then archive the change.

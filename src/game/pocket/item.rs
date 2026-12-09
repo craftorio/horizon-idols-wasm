@@ -52,8 +52,8 @@ impl mod_api::ItemPart for PocketItem {
         if hold { None } else { Some(InteractionResult::Consume) }
     }
 
-    /// Once a second, the held totem: a straw totem whose idol is gone is unbound (it keeps its charge), and the
-    /// tooltip follows a rename.
+    /// Once a second, the held totem: a straw totem whose idol is gone is unbound (it keeps its charge, and the action
+    /// bar says so), and the tooltip follows a rename.
     fn inventory_tick(&self, host: &mut dyn ServerHost, event: &mut InventoryTickEvent<'_>) {
         let second = super::super::state::with(|state| state.totems.ticks % 20 == 0);
         if !event.selected || !second {
@@ -71,8 +71,15 @@ impl mod_api::ItemPart for PocketItem {
         let held = refreshed(now.kind, now.held);
         if let Some(stack) = stack::made(now.kind, &now.stack, held)
             && let Some(living) = host.living(player.entity())
+            && living
+                .set_hand_item(host, mod_api::Hand::Main, Some(stack))
+                .is_ok_and(|done| done)
+            && now.kind == Kind::Straw
+            && now.held.bound.is_some()
+            && held.bound.is_none()
         {
-            let _ = living.set_hand_item(host, mod_api::Hand::Main, Some(stack));
+            // the spec: the holder reads that the totem's idol is gone
+            super::super::text::tell(host, player, cast::BOUND_GONE);
         }
     }
 

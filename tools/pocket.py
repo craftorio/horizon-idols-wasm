@@ -94,18 +94,17 @@ def tuft_picture():
 
 # The house of the wither totem's list (design D10): grey as the forget cross, yellow as a set star.
 HOUSE = ["...##...", "..####..", ".######.", "########", ".#....#.", ".#.##.#.", ".#.##.#.", ".######."]
-HOUSES = {"home": ((0xBF, 0xBF, 0xBF), (0x70, 0x70, 0x70)), "home_set": ((0xFF, 0xD6, 0x5A), (0x9C, 0x74, 0x10))}
+HOUSES = {"home": ((0xBF, 0xBF, 0xBF), (0x3F, 0x3F, 0x3F)), "home_set": ((0xFF, 0xD6, 0x5A), (0x6B, 0x4E, 0x08))}
 
 
 def house(light, dark):
-    """8 x 8: a roof, a wall and a door; the inside of the wall and the door in the dark tone."""
+    """8 x 8: a roof and a solid wall in the light tone, the door in the dark one, as bold as the star and the cross."""
     image = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
     for y, line in enumerate(HOUSE):
         for x, cell in enumerate(line):
-            if cell == "#":
-                image.putpixel((x, y), (dark if y >= 5 and 3 <= x <= 4 else light) + (255,))
-            elif y >= 4 and 1 < x < 6:
-                image.putpixel((x, y), dark + (255,))
+            door = y >= 5 and 3 <= x <= 4
+            if cell == "#" or (y >= 4 and 1 < x < 6):
+                image.putpixel((x, y), (dark if door else light) + (255,))
     return image
 
 
@@ -125,16 +124,16 @@ def display(height):
     """Upright in the fist like a torch, a little turned in the slot, small on the ground. The face looks north."""
     scale = round(min(0.7, 0.6 * 32 / height), 4)
     down = round(-(height / 2 - 8) * scale, 4)
-    hand = [0.55, 0.55, 0.55]
+    hand = [0.45, 0.45, 0.45]
     return {
         "gui": {"rotation": [20, 200, 0], "translation": [0, down, 0], "scale": [scale, scale, scale]},
-        "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.35, 0.35, 0.35]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.4, 0.4, 0.4]},
         "fixed": {"rotation": [0, 180, 0], "translation": [0, down, 0], "scale": [scale, scale, scale]},
         "head": {"rotation": [0, 180, 0], "translation": [0, 10, 0], "scale": [0.8, 0.8, 0.8]},
-        "thirdperson_righthand": {"rotation": [0, 180, 0], "translation": [0, 2, 1], "scale": hand},
-        "thirdperson_lefthand": {"rotation": [0, 180, 0], "translation": [0, 2, 1], "scale": hand},
-        "firstperson_righthand": {"rotation": [0, 160, 0], "translation": [0, 1, 0], "scale": [0.5, 0.5, 0.5]},
-        "firstperson_lefthand": {"rotation": [0, 200, 0], "translation": [0, 1, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 180, 0], "translation": [0, 3, 1], "scale": hand},
+        "thirdperson_lefthand": {"rotation": [75, 180, 0], "translation": [0, 3, 1], "scale": hand},
+        "firstperson_righthand": {"rotation": [0, 160, 0], "translation": [0, 3.5, -1], "scale": [0.32, 0.32, 0.32]},
+        "firstperson_lefthand": {"rotation": [0, 200, 0], "translation": [0, 3.5, -1], "scale": [0.32, 0.32, 0.32]},
     }
 
 
