@@ -57,7 +57,7 @@ It moved here from `craftorio/horizon-idols` at `8f98a8c` (the native mod, now f
 - `make wasm OUT=<folder>` builds `craftorio_idols.hmod` (craftorio-launcher's `scripts/horizon-wasm-mod.sh`; it needs
   `../horizon` and `../horizon-ui` beside this checkout, and leaves the checkout clean).
 - Two Horizon pins. `HORIZON_COMMIT` is our fork, which our own server and `make check` here build against.
-  `HORIZON_UPSTREAM_COMMIT` is plain upstream Horizon (gitlab.com/horizon-rust/horizon), which the GitHub release
+  `HORIZON_UPSTREAM_COMMIT` is plain upstream Horizon (github.com/horizon-rust/horizon), which the GitHub release
   is built against (`.github/workflows/release.yml`, `scripts/ci-sources.sh`): the releases are for the community,
   and upstream refuses a package that calls our fork's own functions (the owner, 2026-12-10). Use no fork-only call
   here; `horizon-ui` pins the same upstream commit.

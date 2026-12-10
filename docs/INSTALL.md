@@ -6,7 +6,7 @@ This page is written so that a person or an AI agent can follow it step by step.
 ## What you need
 
 - **Horizon**, the Minecraft Java Edition 26.3 client and server written in Rust
-  ([horizon-rust/horizon](https://gitlab.com/horizon-rust/horizon)). The mod does not run on Fabric, NeoForge or
+  ([horizon-rust/horizon](https://github.com/horizon-rust/horizon)). The mod does not run on Fabric, NeoForge or
   Forge. Each release of the mod is built for one commit of upstream Horizon `main`: the release notes name it
   ("Built for Horizon 7fc2a3d3f2b (upstream main, 2026-12-09)"). A newer Horizon may need a new build.
 - **One file**, `craftorio_idols.hmod` (mod id `craftorio_idols`). It is a WebAssembly mod: the same file works on
