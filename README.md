@@ -37,8 +37,8 @@ travel stones: every idol has a look of its land, the name of a place, and a hea
   andesite, a frog of mud bricks, piglins, dragons, villagers, a creeper and more.
 - **The idol pays, not the traveller.** Charge an idol with emeralds (or, on some servers, with experience levels),
   and everyone who uses it travels on that charge.
-- **Altars in the world**: a small shrine in every new village, and rare old ruins in the forests, swamps, plains,
-  mountains, snow, deserts, the Nether and the End.
+- **Altars in the world**: a small shrine in nearly every new village, and rare old ruins in the forests, swamps,
+  plains, mountains, snow, deserts, the Nether and the End.
 - **A clear list**: your starred idols first, then the nearest. Every row shows the cost and the distance.
 - **Names of places**, such as "Old Mill" or "Snail's House", read in English, Russian or Ukrainian.
 - **Safe**: no explosion breaks an idol, and an idol that is not yours fights back.
@@ -145,10 +145,11 @@ altars have the creeper and the skeleton idols.*
 *Left: a village altar at sunset, with a villager of smooth stone. Right: a purpur dragon on the outer islands of the
 End.*
 
-- **Every new village** gets a small altar beside a street, in its own style: plains, desert, savanna, snowy and
-  taiga. About one village idol in ten is an iron golem, and about one in ten is a rare villager or smith of
-  the village's own material: oak in the plains, stone in the taigas, sandstone in the deserts, terracotta in the
-  savannas. Copper and diamond villagers are rare too.
+- **Nearly every new village** gets a small altar beside a street, in its own style: plains, desert, savanna, snowy
+  and taiga. The village tries the altar first at each place for a house, but does not force it: a village with no
+  place big enough for it (5 by 3 blocks) has no altar. About one village idol in ten is an iron golem, and about
+  one in ten is a rare villager or smith of the village's own material: oak in the plains, stone in the taigas,
+  sandstone in the deserts, terracotta in the savannas. Copper and diamond villagers are rare too.
 - **Old altars in the wild** are rare, and each land has its own: pigs, cows and sheep in the plains, a fox or a wolf
   in the forests and taigas, a frog or, one in four, a witch in the swamps, a goat in the mountains, a polar bear in the snow, a desert idol in
   the sand, piglins of netherrack and blackstone in the Nether and dragons in the End. Overworld altars keep away from the spawn and from villages.
@@ -156,6 +157,8 @@ End.*
   find the creeper and the skeleton: a skeleton or a creeper of stone (the most common), a bone skeleton, and the rare
   plain skeleton and green creeper. Above y 0 the ruin is of cobblestone, below it of deepslate. They are rarer than
   the altars of the surface, never in water or lava, and not near the deep dark or the dripstone caves.
+  Tip: `/locate structure craftorio_idols:wild_deep` gives the corner of the altar's chunk. The altar is on a cave
+  floor below that point, 0 to 15 blocks to the east (+x) and to the south (+z).
 - **Swamp altars** come after the trees grow, so a mangrove never stands in their yard. They have their own spacing,
   so a swamp is not left without one.
 - **Idols of the world belong to nobody.** Everyone may use them, and they start with the energy of three emeralds.
