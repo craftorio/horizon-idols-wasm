@@ -8,11 +8,19 @@
 *A Mossy Cow Idol in an old altar of the plains, at sunset. The glowing heart says that the idol has fuel and can
 take you away.*
 
-**Stone idols that carry you across the world. Find them in villages and old ruins, learn them, charge them, and step
-from one to the next.**
+**Stone idols that take you across the world. Find them, learn them, travel between them.**
 
-Craftorio Idols is a mod for [Horizon](https://playhorizon.dev) (Minecraft Java Edition 26.3). It is our own take on
-travel stones: every idol has a look of its land, the name of a place, and a heart that shows how much fuel is left.
+A new take on Waystones for [Horizon](https://playhorizon.dev) (Minecraft Java Edition 26.3).
+
+Idols are old stone statues spread all over the world. Some stand in the middle of a village, some hide in forgotten
+ruins in a forest or a desert, and a few wait deep underground, in the dark of the caves.
+
+Every idol has a name and a place of its own, like "Old Mill" or "Snail's House". Find one, right-click it to learn
+it, and it joins your list. From then on you can travel to it from any other idol. The more you explore, the more
+places you can come back to.
+
+Travel is not free: an idol needs fuel. Its glowing heart shows how much is left, and when it goes dark, the idol needs
+to be charged again. Whoever charges it pays for everyone who travels from it.
 
 ## Contents
 
@@ -38,7 +46,7 @@ travel stones: every idol has a look of its land, the name of a place, and a hea
 - **The idol pays, not the traveller.** Charge an idol with emeralds (or, on some servers, with experience levels),
   and everyone who uses it travels on that charge.
 - **Altars in the world**: a small shrine in nearly every new village, and rare old ruins in the forests, swamps,
-  plains, mountains, snow, deserts, the Nether and the End.
+  plains, mountains, snow, deserts, the Nether and the End, and altars deep in the caves.
 - **A clear list**: your starred idols first, then the nearest. Every row shows the cost and the distance.
 - **Names of places**, such as "Old Mill" or "Snail's House", read in English, Russian or Ukrainian.
 - **Safe**: no explosion breaks an idol, and an idol that is not yours fights back.
